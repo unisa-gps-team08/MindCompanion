@@ -118,15 +118,21 @@ export function ElencoUtentiPage() {
   return (
     <section className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-5">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-          Elenco utenti
-        </h1>
-        <Link
-          href="/amministratore/utenti/nuovo"
-          className={buttonVariants({ variant: "default", size: "lg" })}
-        >
-          Aggiungi Nuovo Utente
-        </Link>
+        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Elenco utenti</h1>
+        <div className="flex flex-wrap items-center gap-3">
+          <Link
+            href="/amministratore/utenti/associazioni"
+            className={buttonVariants({ variant: "outline", size: "lg" })}
+          >
+            Gestisci associazioni
+          </Link>
+          <Link
+            href="/amministratore/utenti/nuovo"
+            className={buttonVariants({ variant: "default", size: "lg" })}
+          >
+            Aggiungi Nuovo Utente
+          </Link>
+        </div>
       </div>
 
       <section aria-label="Ricerca e filtro utenti" className="flex flex-col gap-3 sm:flex-row">
