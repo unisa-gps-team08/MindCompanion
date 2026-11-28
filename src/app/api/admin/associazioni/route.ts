@@ -8,6 +8,11 @@ import { richiediRuolo } from "@/lib/autorizzazione";
 const RUOLI_ASSOCIABILI = ["MEDICO", "NUTRIZIONISTA", "TUTORE"] as const;
 type RuoloAssociabile = (typeof RUOLI_ASSOCIABILI)[number];
 
+const CAMPI_RUOLO_SINGOLO: Record<Exclude<RuoloAssociabile, "TUTORE">, "medico" | "nutrizionista"> = {
+  MEDICO: "medico",
+  NUTRIZIONISTA: "nutrizionista",
+};
+
 function èRuoloAssociabile(valore: unknown): valore is RuoloAssociabile {
   return typeof valore === "string" && RUOLI_ASSOCIABILI.includes(valore as RuoloAssociabile);
 }
@@ -116,38 +121,26 @@ export async function POST(request: Request) {
       return Response.json({ errore: "L'utente selezionato non appartiene al ruolo richiesto." }, { status: 400 });
     }
 
-    let esito;
-    if (ruolo === "MEDICO") {
-      esito = await Paziente.updateOne(
-        { _id: pazienteId, medico: null },
-        { $set: { medico: utenteId } },
-      );
-      if (esito.modifiedCount === 0) {
-        const paziente = await Paziente.findById(pazienteId).select("medico").lean();
-        const messaggio = String(paziente?.medico ?? "") === utenteId
-          ? "Questo medico è già associato al paziente."
-          : "Il paziente ha già un medico associato. Rimuovi o sostituisci l'associazione esistente.";
-        return Response.json({ errore: messaggio }, { status: 409 });
-      }
-    } else if (ruolo === "NUTRIZIONISTA") {
-      esito = await Paziente.updateOne(
-        { _id: pazienteId, nutrizionista: null },
-        { $set: { nutrizionista: utenteId } },
-      );
-      if (esito.modifiedCount === 0) {
-        const paziente = await Paziente.findById(pazienteId).select("nutrizionista").lean();
-        const messaggio = String(paziente?.nutrizionista ?? "") === utenteId
-          ? "Questo nutrizionista è già associato al paziente."
-          : "Il paziente ha già un nutrizionista associato. Rimuovi o sostituisci l'associazione esistente.";
-        return Response.json({ errore: messaggio }, { status: 409 });
-      }
-    } else {
-      esito = await Paziente.updateOne(
+    if (ruolo === "TUTORE") {
+      const esito = await Paziente.updateOne(
         { _id: pazienteId, tutori: { $ne: utenteId } },
         { $addToSet: { tutori: utenteId } },
       );
       if (esito.modifiedCount === 0) {
         return Response.json({ errore: "Questo tutore è già associato al paziente." }, { status: 409 });
+      }
+    } else {
+      const campo = CAMPI_RUOLO_SINGOLO[ruolo];
+      const esito = await Paziente.updateOne(
+        { _id: pazienteId, [campo]: null },
+        { $set: { [campo]: utenteId } },
+      );
+      if (esito.modifiedCount === 0) {
+        const paziente = await Paziente.findById(pazienteId).select(campo).lean();
+        const messaggio = String(paziente?.[campo] ?? "") === utenteId
+          ? `Questo ${campo} è già associato al paziente.`
+          : `Il paziente ha già un ${campo} associato. Rimuovi o sostituisci l'associazione esistente.`;
+        return Response.json({ errore: messaggio }, { status: 409 });
       }
     }
 
