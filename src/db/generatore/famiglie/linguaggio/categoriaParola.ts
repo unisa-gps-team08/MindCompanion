@@ -13,14 +13,16 @@ import {
 import { PAROLE, type Parola } from "../../banche/parole";
 import { PARAMETRI_LIVELLO } from "../../configurazione";
 import { impronta, normalizza } from "../../normalizza";
-import { LIVELLI, type Casuale, type EsercizioGenerato, type FamigliaEsercizio, type Livello } from "../../tipi";
+import { type Casuale, type EsercizioGenerato, type Livello } from "../../tipi";
 import {
   TENTATIVI_FAMIGLIA,
   apertureAiuti,
   elencoTraVirgolette,
   esercizioAccettabile,
+  famigliaLinguaggio,
   familiaritaAmmessa,
   limitaDifficolta,
+  ultimoCandidato,
 } from "./comune";
 
 // CATEGORIA_PAROLA (#88): data una parola, il paziente sceglie la sua sottocategoria.
@@ -104,8 +106,7 @@ function genera(casuale: Casuale, livello: Livello): EsercizioGenerato {
     ultimo = costruisci(casuale, livello, parola, risposta, casuale.mescola([risposta, ...distrattori]));
     if (haRispostaAttesa(ultimo)) return ultimo;
   }
-  if (!ultimo) throw new Error(`CATEGORIA_PAROLA: banca insufficiente per il livello ${livello}`);
-  return ultimo;
+  return ultimoCandidato(ultimo, "CATEGORIA_PAROLA", livello);
 }
 
 /** Le opzioni che sono una categoria della parola stimolo, antenati compresi. */
@@ -164,12 +165,4 @@ function muta(esercizio: EsercizioGenerato, casuale: Casuale): EsercizioGenerato
   return genera(casuale, livello);
 }
 
-export const CATEGORIA_PAROLA: FamigliaEsercizio = {
-  tipo: "CATEGORIA_PAROLA",
-  area: "LINGUAGGIO",
-  livelliSupportati: LIVELLI,
-  genera,
-  risolvi,
-  stimaDifficolta,
-  muta,
-};
+export const CATEGORIA_PAROLA = famigliaLinguaggio("CATEGORIA_PAROLA", { genera, risolvi, stimaDifficolta, muta });

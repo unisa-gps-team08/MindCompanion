@@ -1,15 +1,19 @@
 import { contrariDi, gruppoDi } from "../../banche/indici";
-import { GRUPPI_SINONIMI, type GruppoSinonimi } from "../../banche/sinonimi";
+import { GRUPPI_SINONIMI } from "../../banche/sinonimi";
 import { PARAMETRI_LIVELLO } from "../../configurazione";
-import { impronta, normalizza } from "../../normalizza";
-import { LIVELLI, type Casuale, type EsercizioGenerato, type FamigliaEsercizio, type Livello } from "../../tipi";
+import { normalizza } from "../../normalizza";
+import { type Casuale, type EsercizioGenerato, type Livello } from "../../tipi";
 import {
   TENTATIVI_FAMIGLIA,
   apertureAiuti,
   esercizioAccettabile,
+  esercizioSuParola,
+  famigliaLinguaggio,
   familiaritaAmmessa,
   limitaDifficolta,
-  maiuscolaIniziale,
+  paroleScollegate,
+  sostituisciUnaOpzione,
+  ultimoCandidato,
 } from "./comune";
 
 // SINONIMO (#88): data una parola, il paziente sceglie quella con lo stesso significato.
@@ -17,18 +21,6 @@ import {
 
 const QUESITO = "Quale parola ha lo stesso significato?";
 const LIVELLO_CON_CONTRARIO = 4;
-
-/** Parole che possono fare da distrattore: stessa parte del discorso, né sinonimi né contrari. */
-function distrattoriComuni(gruppo: GruppoSinonimi, livello: Livello): string[] {
-  const contrari = contrariDi(gruppo);
-  return GRUPPI_SINONIMI.filter(
-    (altro) =>
-      altro !== gruppo &&
-      !contrari.includes(altro) &&
-      altro.parteDelDiscorso === gruppo.parteDelDiscorso &&
-      altro.familiarita <= PARAMETRI_LIVELLO[livello].familiaritaMassima,
-  ).flatMap((altro) => altro.parole);
-}
 
 function costruisci(
   casuale: Casuale,
@@ -40,22 +32,18 @@ function costruisci(
   const gruppo = gruppoDi(stimolo);
   const vicina = casuale.scegli(gruppo?.parole.filter((parola) => parola !== stimolo && parola !== risposta) ?? [stimolo]);
   const [primaApertura, secondaApertura] = apertureAiuti(casuale);
-  const testoStimolo = stimolo.toLocaleUpperCase("it");
-  const testiOpzioni = opzioni.map(maiuscolaIniziale);
-  return {
-    area: "LINGUAGGIO",
+  return esercizioSuParola({
     tipo: "SINONIMO",
-    livelloDifficolta: livello,
+    livello,
     quesito: QUESITO,
-    stimolo: testoStimolo,
-    opzioniRisposta: testiOpzioni,
-    rispostaCorretta: maiuscolaIniziale(risposta),
+    stimolo,
+    risposta,
+    opzioni,
     aiuti: [
       `${primaApertura} Prova a usare «${stimolo}» in una frase.`,
       `${secondaApertura} Ha un significato vicino a «${vicina}».`,
     ],
-    chiave: impronta("SINONIMO", testoStimolo, ...testiOpzioni.map(normalizza).sort()),
-  };
+  });
 }
 
 function genera(casuale: Casuale, livello: Livello): EsercizioGenerato {
@@ -74,14 +62,13 @@ function genera(casuale: Casuale, livello: Livello): EsercizioGenerato {
     const gruppo = casuale.scegli(candidati);
     const [stimolo, risposta] = casuale.campiona(gruppo.parole, 2);
     const contrario = conContrario ? [casuale.scegli(casuale.scegli(contrariDi(gruppo)).parole)] : [];
-    const altri = distrattoriComuni(gruppo, livello);
+    const altri = paroleScollegate(gruppo, livello);
     if (altri.length < servono - contrario.length) continue;
     const distrattori = [...contrario, ...casuale.campiona(altri, servono - contrario.length)];
     ultimo = costruisci(casuale, livello, stimolo, risposta, casuale.mescola([risposta, ...distrattori]));
     if (esercizioAccettabile(ultimo, risolvi)) return ultimo;
   }
-  if (!ultimo) throw new Error(`SINONIMO: banca insufficiente per il livello ${livello}`);
-  return ultimo;
+  return ultimoCandidato(ultimo, "SINONIMO", livello);
 }
 
 /** Le opzioni che stanno nel gruppo di sinonimi dello stimolo. */
@@ -123,25 +110,17 @@ function muta(esercizio: EsercizioGenerato, casuale: Casuale): EsercizioGenerato
       const gruppoOpzione = gruppoDi(opzione);
       return opzione !== risposta && (gruppoOpzione === undefined || !contrari.includes(gruppoOpzione));
     });
-    const nuove = distrattoriComuni(gruppo, livello).filter((parola) => !opzioni.includes(normalizza(parola)));
-    for (let tentativo = 0; tentativo < TENTATIVI_FAMIGLIA && sostituibili.length > 0 && nuove.length > 0; tentativo++) {
-      const sostituita = casuale.scegli(sostituibili);
-      const nuova = casuale.scegli(nuove);
-      const mutate = opzioni.map((opzione) => (opzione === sostituita ? nuova : opzione));
-      const mutato = costruisci(casuale, livello, stimolo, risposta, mutate);
-      if (mutato.chiave !== esercizio.chiave && esercizioAccettabile(mutato, risolvi)) return mutato;
-    }
+    const mutato = sostituisciUnaOpzione(
+      esercizio,
+      casuale,
+      { opzioni, sostituibili, candidate: paroleScollegate(gruppo, livello) },
+      (nuove) => costruisci(casuale, livello, stimolo, risposta, nuove),
+      risolvi,
+    );
+    if (mutato) return mutato;
   }
   // Nessuna variante univoca a portata: un esercizio nuovo dello stesso tipo e livello.
   return genera(casuale, livello);
 }
 
-export const SINONIMO: FamigliaEsercizio = {
-  tipo: "SINONIMO",
-  area: "LINGUAGGIO",
-  livelliSupportati: LIVELLI,
-  genera,
-  risolvi,
-  stimaDifficolta,
-  muta,
-};
+export const SINONIMO = famigliaLinguaggio("SINONIMO", { genera, risolvi, stimaDifficolta, muta });

@@ -70,14 +70,7 @@ export type EsercizioGenerato = {
  * Ciò che il paziente può vedere di un esercizio: niente risposta corretta, niente chiave e
  * solo gli aiuti già sbloccati. È l'unica forma con cui un esercizio esce dal server.
  */
-export type EsercizioPaziente = {
-  area: AreaCognitiva;
-  tipo: TipoEsercizio;
-  livelloDifficolta: Livello;
-  quesito: string;
-  stimolo?: string;
-  memorizzazione?: Memorizzazione;
-  opzioniRisposta: readonly string[];
+export type EsercizioPaziente = Omit<EsercizioGenerato, "rispostaCorretta" | "aiuti" | "chiave"> & {
   aiuti: readonly string[];
 };
 

@@ -2,13 +2,16 @@ import { proverbiConPrefisso } from "../../banche/indici";
 import { PROVERBI, type Proverbio } from "../../banche/proverbi";
 import { PARAMETRI_LIVELLO } from "../../configurazione";
 import { impronta, normalizza } from "../../normalizza";
-import { LIVELLI, type Casuale, type EsercizioGenerato, type FamigliaEsercizio, type Livello } from "../../tipi";
+import { type Casuale, type EsercizioGenerato, type Livello } from "../../tipi";
 import {
   TENTATIVI_FAMIGLIA,
   apertureAiuti,
   esercizioAccettabile,
+  famigliaLinguaggio,
   familiaritaAmmessa,
   limitaDifficolta,
+  sostituisciUnaOpzione,
+  ultimoCandidato,
 } from "./comune";
 
 // COMPLETA_PROVERBIO (#88): il paziente sceglie la parola che completa il proverbio.
@@ -72,8 +75,7 @@ function genera(casuale: Casuale, livello: Livello): EsercizioGenerato {
     ultimo = costruisci(casuale, livello, proverbio, casuale.mescola([proverbio.completamento, ...distrattori]));
     if (esercizioAccettabile(ultimo, risolvi)) return ultimo;
   }
-  if (!ultimo) throw new Error(`COMPLETA_PROVERBIO: banca insufficiente per il livello ${livello}`);
-  return ultimo;
+  return ultimoCandidato(ultimo, "COMPLETA_PROVERBIO", livello);
 }
 
 /**
@@ -109,35 +111,23 @@ function stimaDifficolta(esercizio: EsercizioGenerato): number {
 function muta(esercizio: EsercizioGenerato, casuale: Casuale): EsercizioGenerato {
   const livello = esercizio.livelloDifficolta;
   const proverbio = proverbioDi(esercizio);
-  if (proverbio) {
-    const opzioni = esercizio.opzioniRisposta;
-    const presenti = new Set(opzioni.map(normalizza));
-    const sostituibili = opzioni.filter((opzione) => normalizza(opzione) !== normalizza(proverbio.completamento));
-    const nuove = completamentiAltrui(proverbio, livello >= LIVELLO_STESSA_FORMA).filter(
-      (completamento) => !presenti.has(normalizza(completamento)),
+  const mutato =
+    proverbio &&
+    sostituisciUnaOpzione(
+      esercizio,
+      casuale,
+      {
+        opzioni: esercizio.opzioniRisposta,
+        sostituibili: esercizio.opzioniRisposta.filter(
+          (opzione) => normalizza(opzione) !== normalizza(proverbio.completamento),
+        ),
+        candidate: completamentiAltrui(proverbio, livello >= LIVELLO_STESSA_FORMA),
+      },
+      (nuove) => costruisci(casuale, livello, proverbio, nuove),
+      risolvi,
     );
-    for (let tentativo = 0; tentativo < TENTATIVI_FAMIGLIA && sostituibili.length > 0 && nuove.length > 0; tentativo++) {
-      const sostituita = casuale.scegli(sostituibili);
-      const nuova = casuale.scegli(nuove);
-      const mutato = costruisci(
-        casuale,
-        livello,
-        proverbio,
-        opzioni.map((opzione) => (opzione === sostituita ? nuova : opzione)),
-      );
-      if (mutato.chiave !== esercizio.chiave && esercizioAccettabile(mutato, risolvi)) return mutato;
-    }
-  }
-  // Nessuna variante univoca a portata: un esercizio nuovo dello stesso tipo e livello.
-  return genera(casuale, livello);
+  // Senza una variante univoca a portata: un esercizio nuovo dello stesso tipo e livello.
+  return mutato ?? genera(casuale, livello);
 }
 
-export const COMPLETA_PROVERBIO: FamigliaEsercizio = {
-  tipo: "COMPLETA_PROVERBIO",
-  area: "LINGUAGGIO",
-  livelliSupportati: LIVELLI,
-  genera,
-  risolvi,
-  stimaDifficolta,
-  muta,
-};
+export const COMPLETA_PROVERBIO = famigliaLinguaggio("COMPLETA_PROVERBIO", { genera, risolvi, stimaDifficolta, muta });

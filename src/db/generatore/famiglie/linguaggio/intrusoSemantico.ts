@@ -12,15 +12,17 @@ import {
 import type { Parola } from "../../banche/parole";
 import { PARAMETRI_LIVELLO, type DistanzaCategorie } from "../../configurazione";
 import { impronta, normalizza } from "../../normalizza";
-import { LIVELLI, type Casuale, type EsercizioGenerato, type FamigliaEsercizio, type Livello } from "../../tipi";
+import { type Casuale, type EsercizioGenerato, type Livello } from "../../tipi";
 import {
   TENTATIVI_FAMIGLIA,
   apertureAiuti,
   elencoTraVirgolette,
   esercizioAccettabile,
+  famigliaLinguaggio,
   familiaritaAmmessa,
   limitaDifficolta,
   maiuscolaIniziale,
+  ultimoCandidato,
 } from "./comune";
 
 // INTRUSO_SEMANTICO (#88): tra le opzioni, tutte le parole tranne una appartengono a una
@@ -120,8 +122,7 @@ function genera(casuale: Casuale, livello: Livello): EsercizioGenerato {
     ultimo = costruisci(casuale, livello, casuale.mescola([...gruppo, intruso]), intruso);
     if (haRispostaAttesa(ultimo)) return ultimo;
   }
-  if (!ultimo) throw new Error(`INTRUSO_SEMANTICO: banca insufficiente per il livello ${livello}`);
-  return ultimo;
+  return ultimoCandidato(ultimo, "INTRUSO_SEMANTICO", livello);
 }
 
 /**
@@ -179,12 +180,4 @@ function muta(esercizio: EsercizioGenerato, casuale: Casuale): EsercizioGenerato
   return genera(casuale, livello);
 }
 
-export const INTRUSO_SEMANTICO: FamigliaEsercizio = {
-  tipo: "INTRUSO_SEMANTICO",
-  area: "LINGUAGGIO",
-  livelliSupportati: LIVELLI,
-  genera,
-  risolvi,
-  stimaDifficolta,
-  muta,
-};
+export const INTRUSO_SEMANTICO = famigliaLinguaggio("INTRUSO_SEMANTICO", { genera, risolvi, stimaDifficolta, muta });
