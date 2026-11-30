@@ -15,12 +15,20 @@ export function contaParole(testo: string): number {
   return normalizzato === "" ? 0 : normalizzato.split(" ").length;
 }
 
+// "\" e "|" dentro una parte vengono protetti: così impronta("a|b", "c") e
+// impronta("a", "b|c") non producono lo stesso testo da cui calcolare l'hash.
+function proteggiSeparatore(parte: string): string {
+  return parte.replace(/\\/g, "\\\\").replace(/\|/g, "\\|");
+}
+
 /**
  * Impronta FNV-1a a 32 bit, in esadecimale, delle parti normalizzate unite da "|".
  * È la `chiave` di un esercizio: due esercizi con lo stesso contenuto hanno la stessa chiave.
+ * Con 32 bit due contenuti diversi possono collidere: il caso è rarissimo e al massimo
+ * fa scartare come duplicato un esercizio valido, che viene rigenerato.
  */
 export function impronta(...parti: readonly string[]): string {
-  const byte = new TextEncoder().encode(parti.map(normalizza).join("|"));
+  const byte = new TextEncoder().encode(parti.map((parte) => proteggiSeparatore(normalizza(parte))).join("|"));
   let hash = FNV_OFFSET;
   for (const b of byte) {
     hash ^= b;
