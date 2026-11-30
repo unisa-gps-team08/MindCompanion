@@ -1,5 +1,5 @@
 // Temi che non devono mai comparire negli esercizi (validatore V5): malattia, morte, lutto,
-// ospedale, farmaci, violenza, denaro perso. Prime voci: #88 completa l'elenco.
+// ospedale, farmaci, violenza, denaro perso.
 // Una parola è vietata solo come parola intera, dopo normalizza.
 
 export const PAROLE_VIETATE: readonly string[] = [
@@ -23,4 +23,23 @@ export const PAROLE_VIETATE: readonly string[] = [
   "debiti",
   "rapina",
   "furto",
+  "ladro",
+  "truffa",
+  "cimitero",
+  "tomba",
+  "bara",
+  "sangue",
+  "ferita",
+  "dolore",
+  "incidente",
+  "ambulanza",
+  "guerra",
+  "bomba",
+  "veleno",
+  "medicine",
+  "malattie",
+  "ospedali",
+  "povertà",
+  "fallimento",
+  "solitudine",
 ];
