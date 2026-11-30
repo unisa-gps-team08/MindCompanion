@@ -84,7 +84,12 @@ function validaStruttura(esercizio: EsercizioGenerato, famiglia: FamigliaEserciz
   return true;
 }
 
-/** V2: testi brevi e una sola azione (RNF_USA_3, RNF_USA_5, RNF_USA_6). */
+/**
+ * V2: testi brevi e una sola azione (RNF_USA_3, RNF_USA_5, RNF_USA_6).
+ * "Una sola azione" si approssima con un solo "?" o ":" in fondo al quesito: è un controllo
+ * sulla forma, non sul significato. Per questo i quesiti sono frasi fisse scritte nelle famiglie,
+ * mai composte da parti variabili, e i dati dell'esercizio stanno nello stimolo e nelle opzioni.
+ */
 function validaLeggibilita(esercizio: EsercizioGenerato): boolean {
   const quesito = esercizio.quesito.trim();
   const segniFinali = quesito.match(/[?:]/g) ?? [];
