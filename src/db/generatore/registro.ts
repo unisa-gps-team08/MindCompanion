@@ -1,11 +1,17 @@
 import { CATEGORIA_PAROLA } from "./famiglie/linguaggio/categoriaParola";
+import { COMPLETA_PROVERBIO } from "./famiglie/linguaggio/completaProverbio";
+import { CONTRARIO } from "./famiglie/linguaggio/contrario";
 import { INTRUSO_SEMANTICO } from "./famiglie/linguaggio/intrusoSemantico";
+import { SINONIMO } from "./famiglie/linguaggio/sinonimo";
 import type { AreaCognitiva, FamigliaEsercizio, Livello, TipoEsercizio } from "./tipi";
 
 // Ogni famiglia di #88, #89 e #90 aggiunge qui una riga, senza altre modifiche al nucleo.
 export const FAMIGLIE: readonly FamigliaEsercizio[] = [
   // Linguaggio (#88)
   INTRUSO_SEMANTICO,
+  SINONIMO,
+  CONTRARIO,
+  COMPLETA_PROVERBIO,
   CATEGORIA_PAROLA,
 ];
 

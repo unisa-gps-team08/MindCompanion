@@ -1,6 +1,9 @@
 import { normalizza } from "../normalizza";
 import { CATEGORIE, type Categoria, type IdCategoria } from "./categorie";
+import { CONTRARI } from "./contrari";
 import { PAROLE, type Familiarita, type Parola } from "./parole";
+import { PROVERBI, type Proverbio } from "./proverbi";
+import { GRUPPI_SINONIMI, type GruppoSinonimi } from "./sinonimi";
 
 // Indici sulle banche (#88), calcolati una sola volta al primo uso: le famiglie li interrogano
 // a ogni gene, migliaia di volte per sessione.
@@ -11,6 +14,9 @@ type Indici = {
   parole: ReadonlyMap<string, Parola>;
   conAntenati: ReadonlyMap<string, ReadonlySet<string>>;
   paroleDiCategoria: ReadonlyMap<string, readonly Parola[]>;
+  gruppiPerParola: ReadonlyMap<string, GruppoSinonimi>;
+  contrari: ReadonlyMap<string, readonly GruppoSinonimi[]>;
+  proverbiPerPrefisso: ReadonlyMap<string, readonly Proverbio[]>;
 };
 
 let indici: Indici | undefined;
@@ -34,7 +40,32 @@ function costruisciIndici(): Indici {
   for (const parola of PAROLE) {
     for (const id of parola.categorie) paroleDiCategoria.set(id, [...(paroleDiCategoria.get(id) ?? []), parola]);
   }
-  return { categorie, categoriePerNome, parole, conAntenati, paroleDiCategoria };
+  const gruppi = new Map(GRUPPI_SINONIMI.map((gruppo) => [gruppo.id, gruppo]));
+  const gruppiPerParola = new Map(
+    GRUPPI_SINONIMI.flatMap((gruppo) => gruppo.parole.map((parola) => [normalizza(parola), gruppo] as const)),
+  );
+  const contrari = new Map<string, GruppoSinonimi[]>();
+  for (const { gruppoA, gruppoB } of CONTRARI) {
+    const [primo, secondo] = [gruppi.get(gruppoA), gruppi.get(gruppoB)];
+    if (!primo || !secondo) throw new Error(`Coppia di contrari con un gruppo inesistente: ${gruppoA}, ${gruppoB}`);
+    contrari.set(primo.id, [...(contrari.get(primo.id) ?? []), secondo]);
+    contrari.set(secondo.id, [...(contrari.get(secondo.id) ?? []), primo]);
+  }
+  const proverbiPerPrefisso = new Map<string, Proverbio[]>();
+  for (const proverbio of PROVERBI) {
+    const chiave = normalizza(proverbio.prefisso);
+    proverbiPerPrefisso.set(chiave, [...(proverbiPerPrefisso.get(chiave) ?? []), proverbio]);
+  }
+  return {
+    categorie,
+    categoriePerNome,
+    parole,
+    conAntenati,
+    paroleDiCategoria,
+    gruppiPerParola,
+    contrari,
+    proverbiPerPrefisso,
+  };
 }
 
 function leggiIndici(): Indici {
@@ -92,4 +123,19 @@ export function paroleDi(id: IdCategoria | string, minima: Familiarita, massima:
   return (leggiIndici().paroleDiCategoria.get(id) ?? []).filter(
     (parola) => parola.familiarita >= minima && parola.familiarita <= massima,
   );
+}
+
+/** Gruppo di sinonimi che contiene la parola, confrontata dopo normalizza. */
+export function gruppoDi(parola: string): GruppoSinonimi | undefined {
+  return leggiIndici().gruppiPerParola.get(normalizza(parola));
+}
+
+/** Gruppi contrari al gruppo indicato, in entrambi i sensi delle coppie. */
+export function contrariDi(gruppo: GruppoSinonimi): readonly GruppoSinonimi[] {
+  return leggiIndici().contrari.get(gruppo.id) ?? [];
+}
+
+/** Proverbi con il prefisso indicato, confrontato dopo normalizza. */
+export function proverbiConPrefisso(prefisso: string): readonly Proverbio[] {
+  return leggiIndici().proverbiPerPrefisso.get(normalizza(prefisso)) ?? [];
 }
