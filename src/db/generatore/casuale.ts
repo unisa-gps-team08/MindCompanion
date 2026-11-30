@@ -5,8 +5,9 @@ import type { Casuale } from "./tipi";
 // Il seme di produzione arriva da node:crypto (#87, G1.4).
 
 function controllaIntero(valore: number, nome: string): void {
-  if (!Number.isInteger(valore)) {
-    throw new RangeError(`${nome} deve essere un numero intero.`);
+  // isSafeInteger e non isInteger: oltre 2^53 i calcoli su interi perdono precisione.
+  if (!Number.isSafeInteger(valore)) {
+    throw new RangeError(`${nome} deve essere un numero intero sicuro.`);
   }
 }
 
