@@ -63,7 +63,9 @@ e workflow (`.github/`). Segui l'architettura approvata dal team.
 - Architettura stratificata chiusa dell'SDD: View (`src/app/**/page.tsx`,
   `src/components/`) → Controller (`src/app/api/`) → Model (`src/db/`) →
   MongoDB. Il Model (GestioneDatiPersistenti dell'SDD) comprende le entità in
-  `src/db/models/` e i servizi `connect.ts`, `crittografia.ts` e `password.ts`.
+  `src/db/models/`, i servizi `connect.ts`, `crittografia.ts` e `password.ts` e
+  il Generatore Esercizi in `src/db/generatore/`, che non accede al database ma
+  sta nel Model perché soluzioni e banche non arrivino mai alla View.
   La View non importa nulla da `@/db/`; solo il Model accede al database.
 - Il controllo del ruolo avviene sempre lato server, nella route. Nascondere un
   pulsante nella View non basta.
