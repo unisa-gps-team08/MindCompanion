@@ -26,18 +26,25 @@ import {
   AREE_COGNITIVE,
   ErroreGenerazione,
   type EsercizioGenerato,
+  type EsercizioPaziente,
   type Individuo,
   type OpzioniGenerazione,
   type StatisticheGenerazione,
 } from "./tipi";
-import { validaSessione } from "./validatori";
+import { validaSessione, validaUnivocita } from "./validatori";
 
 // Ciclo evolutivo del Generatore Esercizi (#87). È l'unico punto d'ingresso per la sessione
 // di stimolazione (#102): gli altri file del modulo restano dettagli interni.
 
 export { validaUnivocita } from "./validatori";
 export { ErroreGenerazione } from "./tipi";
-export type { EsercizioGenerato, OpzioniGenerazione, PrestazioniPerArea, StatisticheGenerazione } from "./tipi";
+export type {
+  EsercizioGenerato,
+  EsercizioPaziente,
+  OpzioniGenerazione,
+  PrestazioniPerArea,
+  StatisticheGenerazione,
+} from "./tipi";
 
 export type RisultatoGenerazione = {
   esercizi: EsercizioGenerato[];
@@ -166,4 +173,30 @@ export function verificaRisposta(esercizio: EsercizioGenerato, risposta: string)
 /** `getAiuto` del class diagram: l'aiuto 1 o 2; `undefined` per altri valori. */
 export function getAiuto(esercizio: EsercizioGenerato, livelloAiuto: number): string | undefined {
   return livelloAiuto === 1 || livelloAiuto === 2 ? esercizio.aiuti[livelloAiuto - 1] : undefined;
+}
+
+/** `haRispostaUnivoca` del class diagram: l'esercizio ha una e una sola risposta esatta (V3). */
+export function haRispostaUnivoca(esercizio: EsercizioGenerato): boolean {
+  return validaUnivocita(esercizio);
+}
+
+/**
+ * Proiezione dell'esercizio per il paziente, con i primi `aiutiSbloccati` aiuti (da 0 a 2).
+ * I campi si copiano uno per uno: un campo aggiunto in futuro a `EsercizioGenerato` non esce
+ * dal server finché non viene aggiunto qui di proposito.
+ */
+export function vistaPaziente(esercizio: EsercizioGenerato, aiutiSbloccati = 0): EsercizioPaziente {
+  const sbloccati = Math.min(2, Math.max(0, Math.trunc(aiutiSbloccati)));
+  return {
+    area: esercizio.area,
+    tipo: esercizio.tipo,
+    livelloDifficolta: esercizio.livelloDifficolta,
+    quesito: esercizio.quesito,
+    ...(esercizio.stimolo === undefined ? {} : { stimolo: esercizio.stimolo }),
+    ...(esercizio.memorizzazione === undefined
+      ? {}
+      : { memorizzazione: { elementi: [...esercizio.memorizzazione.elementi], secondi: esercizio.memorizzazione.secondi } }),
+    opzioniRisposta: [...esercizio.opzioniRisposta],
+    aiuti: esercizio.aiuti.slice(0, sbloccati),
+  };
 }

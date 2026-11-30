@@ -66,6 +66,21 @@ export type EsercizioGenerato = {
   chiave: string;
 };
 
+/**
+ * Ciò che il paziente può vedere di un esercizio: niente risposta corretta, niente chiave e
+ * solo gli aiuti già sbloccati. È l'unica forma con cui un esercizio esce dal server.
+ */
+export type EsercizioPaziente = {
+  area: AreaCognitiva;
+  tipo: TipoEsercizio;
+  livelloDifficolta: Livello;
+  quesito: string;
+  stimolo?: string;
+  memorizzazione?: Memorizzazione;
+  opzioniRisposta: readonly string[];
+  aiuti: readonly string[];
+};
+
 /** Accuratezza recente del paziente per area, da 0 a 1. Un'area senza dati vale 0,5. */
 export type PrestazioniPerArea = Partial<Record<AreaCognitiva, number>>;
 

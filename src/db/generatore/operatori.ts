@@ -19,7 +19,7 @@ import {
   type MotivoScarto,
   type Obiettivi,
 } from "./tipi";
-import { validaEsercizio } from "./validatori";
+import { validaEsercizio, validaNonDuplicato } from "./validatori";
 
 // Operatori genetici (#87): creazione di geni e individui, selezione, crossover, mutazione e
 // riparazione. Ogni gene che esce da qui ha superato V1–V5, e ogni individuo V6: i vincoli
@@ -77,8 +77,9 @@ function accettaGene(
     contesto.scarti[esito.motivo]++;
     return undefined;
   }
-  if (chiaviPresenti.has(esercizio.chiave)) {
-    contesto.scarti.DUPLICATO++;
+  const duplicato = validaNonDuplicato(esercizio, chiaviPresenti);
+  if (!duplicato.valido) {
+    contesto.scarti[duplicato.motivo]++;
     return undefined;
   }
   return esercizio;
