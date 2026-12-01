@@ -108,7 +108,9 @@ Prima di avviare Claude, [`agente.yml`](../.github/workflows/agente.yml) esegue
 Lo script recupera fino a cinque issue dello stesso repository, dando priorità
 ai riferimenti `#N` nel commento e aggiungendo quelli presenti nelle clausole
 come `Closes #N` della descrizione della PR. Segnala le issue omesse,
-troncate o indisponibili.
+troncate o indisponibili. Claude legge le altre issue con `gh issue view N`,
+l'unico comando `gh` consentito. Sulle issue resta in sola lettura: non
+modifica file e non esegue comandi git.
 
 Lo script legge anche gli esiti di lint, build e test di integrazione
 dall'ultimo tentativo del run CI più recente associato alla stessa PR e al
