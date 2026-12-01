@@ -3,8 +3,10 @@ import { COMPLETA_PROVERBIO } from "./famiglie/linguaggio/completaProverbio";
 import { CONTRARIO } from "./famiglie/linguaggio/contrario";
 import { INTRUSO_SEMANTICO } from "./famiglie/linguaggio/intrusoSemantico";
 import { SINONIMO } from "./famiglie/linguaggio/sinonimo";
+import { ABBINAMENTO_COPPIE } from "./famiglie/memoria/abbinamentoCoppie";
 import { PAROLA_ASSENTE } from "./famiglie/memoria/parolaAssente";
 import { PAROLA_PRESENTE } from "./famiglie/memoria/parolaPresente";
+import { POSIZIONE_PAROLA } from "./famiglie/memoria/posizioneParola";
 import { SEQUENZA_CIFRE } from "./famiglie/memoria/sequenzaCifre";
 import type { AreaCognitiva, FamigliaEsercizio, Livello, TipoEsercizio } from "./tipi";
 
@@ -20,6 +22,8 @@ export const FAMIGLIE: readonly FamigliaEsercizio[] = [
   PAROLA_PRESENTE,
   PAROLA_ASSENTE,
   SEQUENZA_CIFRE,
+  ABBINAMENTO_COPPIE,
+  POSIZIONE_PAROLA,
 ];
 
 /** Famiglie di un'area che supportano il livello indicato. */
