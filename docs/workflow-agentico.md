@@ -72,8 +72,8 @@ che funzionano sia l'installazione dell'app sia l'accesso con l'abbonamento.
    genera solo nuovi file di test e lavora senza accedere al branch
    dell'implementazione. Un job separato esegue `verify-project` sul checkout
    con la patch e riporta l'esito di lint e build nella PR. Esegui i nuovi
-   test prima del merge. Il test automatico di integrazione nel job `build`
-   della PR riguarda `/api/health`.
+   test prima della review. Il job obbligatorio `build` della PR esegue
+   `pnpm test` e fallisce se un test della suite fallisce.
 5. Quando il commit dei test è visibile, rendi la PR pronta per la revisione.
    **CI** e **Agente revisore** si avviano da `ready_for_review`. Leggi il
    commento di Claude, verifica il check `build` e ottieni l'approvazione di un

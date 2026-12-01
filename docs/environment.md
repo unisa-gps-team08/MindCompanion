@@ -44,10 +44,10 @@ Compose aggiorna i sorgenti nel container e ricostruisce l'immagine se cambiano 
 
 ## Build e test in locale
 
-Usa il servizio `web` per eseguire la build di produzione di Next.js e il test di integrazione. Compose avvia MongoDB e fornisce `MONGODB_URI` al container di test.
+Usa il servizio `web` per eseguire la build di produzione di Next.js e la suite di test. Compose avvia MongoDB e fornisce `MONGODB_URI` al container di test.
 
 ```sh
-docker compose run --build --rm -T web sh -c 'pnpm build && pnpm test:integration'
+docker compose run --build --rm -T web sh -c 'pnpm build && pnpm test'
 ```
 
 Per verificare separatamente il `Dockerfile`, esegui lo stesso comando di build dell'immagine usato nella CI.

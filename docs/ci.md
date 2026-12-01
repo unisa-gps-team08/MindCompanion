@@ -24,7 +24,9 @@ Sulle pull request il controllo delle dipendenze fa parte del job `build`.
 | **Semgrep** applica le regole OWASP ai sorgenti TypeScript (`.ts`, `.tsx`, `.mts` e `.cts`). Le segnalazioni fanno fallire il job. | Apri la regola, il file e la riga indicati nel log. Correggi il codice o discuti con il revisore perché la segnalazione è un falso positivo. |
 | **Audit delle dipendenze** controlla con `pnpm audit` le versioni registrate in `pnpm-lock.yaml` e fallisce per vulnerabilità alte o critiche. | Individua la dipendenza coinvolta, anche se transitiva. Concorda la modifica con il team, aggiorna il lockfile nella PR dedicata e ripeti audit, build e test. |
 | **Build Next.js** usa Node.js 24, installa le versioni del lockfile con `pnpm install --frozen-lockfile`, poi esegue `pnpm lint` e `pnpm build`, che include il controllo TypeScript. | Tieni `package.json` e `pnpm-lock.yaml` allineati. Risolvi gli errori di lint, di tipo, di import o di compilazione riportati nel log. |
-| **Test di integrazione** avvia la build di produzione di Next.js con un MongoDB 8.0 temporaneo. Verifica che `GET /api/health` restituisca HTTP `200` e `{"status":"ok"}`. | Assicurati che `MONGODB_URI` punti all'istanza di test e che l'endpoint raggiunga MongoDB prima di rispondere. Usa dati fittizi nel database di test. |
+| **Suite di test** esegue con `pnpm test` i test presenti sotto `tests/`. I test d'integrazione usano la build di produzione di Next.js e un MongoDB 8.0 temporaneo. | Leggi il log del test fallito e correggi il comportamento. Usa dati fittizi e un `MONGODB_URI` rivolto al database di test. |
+
+Un test fallito fa fallire il check obbligatorio `build`. Una funzionalità priva di un test dedicato può essere unita se i controlli e le approvazioni richiesti risultano soddisfatti.
 
 ## Prima di aprire una pull request
 
@@ -40,7 +42,7 @@ pnpm build
 
 Se le modifiche sono già in un commit, aggiorna il riferimento con `git fetch origin` ed esegui `git diff --check origin/main...HEAD` per controllare il diff di una pull request verso `main`.
 
-Lo [script di verifica usato in CI](../.github/scripts/verify-project) esegue `pnpm install --frozen-lockfile`, `pnpm lint` e `pnpm build`. Il [test di integrazione](../tests/integration/health.test.mjs) richiede una build già pronta e un database di test raggiungibile. Consulta la [guida dell'ambiente di sviluppo](environment.md#build-e-test-in-locale) per eseguirlo in locale.
+Lo [script di verifica usato in CI](../.github/scripts/verify-project) esegue `pnpm install --frozen-lockfile`, `pnpm lint` e `pnpm build`. La CI esegue poi `pnpm test`. I test d'integrazione richiedono una build già pronta e un database di test raggiungibile. Consulta la [guida dell'ambiente di sviluppo](environment.md#build-e-test-in-locale) per eseguirli in locale.
 
 ## SonarCloud e falsi positivi
 
