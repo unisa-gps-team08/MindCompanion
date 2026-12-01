@@ -15,6 +15,8 @@ export type ParametriLivello = {
   elementiDaMemorizzare: number;
   secondiMemorizzazione: number;
   simboliDaContare: number;
+  /** Caratteri dei codici di CONFRONTO_CODICI (#89). */
+  caratteriCodice: number;
   numeri: { min: number; max: number; operazioni: 1 | 2; euro: boolean; centesimi: boolean };
 };
 
@@ -27,6 +29,7 @@ export const PARAMETRI_LIVELLO: Readonly<Record<Livello, ParametriLivello>> = {
     elementiDaMemorizzare: 3,
     secondiMemorizzazione: 12,
     simboliDaContare: 8,
+    caratteriCodice: 3,
     numeri: { min: 1, max: 10, operazioni: 1, euro: false, centesimi: false },
   },
   2: {
@@ -37,6 +40,7 @@ export const PARAMETRI_LIVELLO: Readonly<Record<Livello, ParametriLivello>> = {
     elementiDaMemorizzare: 4,
     secondiMemorizzazione: 14,
     simboliDaContare: 10,
+    caratteriCodice: 4,
     numeri: { min: 1, max: 20, operazioni: 1, euro: false, centesimi: false },
   },
   3: {
@@ -47,6 +51,7 @@ export const PARAMETRI_LIVELLO: Readonly<Record<Livello, ParametriLivello>> = {
     elementiDaMemorizzare: 5,
     secondiMemorizzazione: 15,
     simboliDaContare: 12,
+    caratteriCodice: 5,
     numeri: { min: 1, max: 50, operazioni: 1, euro: true, centesimi: false },
   },
   4: {
@@ -57,6 +62,7 @@ export const PARAMETRI_LIVELLO: Readonly<Record<Livello, ParametriLivello>> = {
     elementiDaMemorizzare: 6,
     secondiMemorizzazione: 15,
     simboliDaContare: 15,
+    caratteriCodice: 6,
     numeri: { min: 1, max: 100, operazioni: 2, euro: false, centesimi: false },
   },
   5: {
@@ -67,6 +73,7 @@ export const PARAMETRI_LIVELLO: Readonly<Record<Livello, ParametriLivello>> = {
     elementiDaMemorizzare: 7,
     secondiMemorizzazione: 14,
     simboliDaContare: 18,
+    caratteriCodice: 7,
     numeri: { min: 1, max: 100, operazioni: 1, euro: true, centesimi: true },
   },
 };
