@@ -6,6 +6,7 @@ import { Avviso } from "@/components/Avviso";
 import { CampoPassword } from "@/components/CampoPassword";
 import { Button } from "@/components/ui/button";
 import {
+  LUNGHEZZA_MASSIMA_PASSWORD,
   LUNGHEZZA_MINIMA_PASSWORD,
   type CambioPassword,
   type ErroriCambioPassword,
@@ -13,19 +14,27 @@ import {
 
 const VALORI_INIZIALI: CambioPassword = { passwordAttuale: "", nuovaPassword: "", confermaPassword: "" };
 
-const CAMPI: { nome: keyof CambioPassword; etichetta: string; autoComplete: string; minLength?: number }[] = [
+const CAMPI: {
+  nome: keyof CambioPassword;
+  etichetta: string;
+  autoComplete: string;
+  minLength?: number;
+  maxLength?: number;
+}[] = [
   { nome: "passwordAttuale", etichetta: "Password attuale", autoComplete: "current-password" },
   {
     nome: "nuovaPassword",
-    etichetta: `Nuova password (almeno ${LUNGHEZZA_MINIMA_PASSWORD} caratteri)`,
+    etichetta: `Nuova password (da ${LUNGHEZZA_MINIMA_PASSWORD} a ${LUNGHEZZA_MASSIMA_PASSWORD} caratteri)`,
     autoComplete: "new-password",
     minLength: LUNGHEZZA_MINIMA_PASSWORD,
+    maxLength: LUNGHEZZA_MASSIMA_PASSWORD,
   },
   {
     nome: "confermaPassword",
     etichetta: "Conferma nuova password",
     autoComplete: "new-password",
     minLength: LUNGHEZZA_MINIMA_PASSWORD,
+    maxLength: LUNGHEZZA_MASSIMA_PASSWORD,
   },
 ];
 
@@ -89,13 +98,14 @@ export function CambiaPasswordForm() {
 
   return (
     <form onSubmit={conferma} className="flex flex-col gap-5">
-      {CAMPI.map(({ nome, etichetta, autoComplete, minLength }) => (
+      {CAMPI.map(({ nome, etichetta, autoComplete, minLength, maxLength }) => (
         <CampoPassword
           key={`${nome}-${versione}`}
           nome={nome}
           etichetta={etichetta}
           autoComplete={autoComplete}
           minLength={minLength}
+          maxLength={maxLength}
           valore={valori[nome]}
           errore={errori[nome]}
           onCambia={(valore) => setValori((precedenti) => ({ ...precedenti, [nome]: valore }))}
