@@ -1,3 +1,8 @@
+import { CALCOLO_QUOTIDIANO } from "./famiglie/attenzione/calcoloQuotidiano";
+import { CONFRONTO_CODICI } from "./famiglie/attenzione/confrontoCodici";
+import { CONTA_SIMBOLI } from "./famiglie/attenzione/contaSimboli";
+import { GIORNI_E_MESI } from "./famiglie/attenzione/giorniEMesi";
+import { SEQUENZA_NUMERICA } from "./famiglie/attenzione/sequenzaNumerica";
 import { CATEGORIA_PAROLA } from "./famiglie/linguaggio/categoriaParola";
 import { COMPLETA_PROVERBIO } from "./famiglie/linguaggio/completaProverbio";
 import { CONTRARIO } from "./famiglie/linguaggio/contrario";
@@ -13,6 +18,12 @@ export const FAMIGLIE: readonly FamigliaEsercizio[] = [
   CONTRARIO,
   COMPLETA_PROVERBIO,
   CATEGORIA_PAROLA,
+  // Attenzione (#89)
+  CONTA_SIMBOLI,
+  SEQUENZA_NUMERICA,
+  CALCOLO_QUOTIDIANO,
+  GIORNI_E_MESI,
+  CONFRONTO_CODICI,
 ];
 
 /** Famiglie di un'area che supportano il livello indicato. */
