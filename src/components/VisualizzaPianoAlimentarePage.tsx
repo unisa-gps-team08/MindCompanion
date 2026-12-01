@@ -12,36 +12,61 @@ import type { PianoAlimentareDettaglio } from "@/lib/pianoAlimentare";
 
 type Esito =
   | { tipo: "piano"; piano: PianoAlimentareDettaglio }
-  | { tipo: "assente" }
+  | { tipo: "assente"; messaggio: string }
   | { tipo: "negato"; messaggio: string }
   | { tipo: "errore"; messaggio: string };
 
 type Risposta = { piano?: PianoAlimentareDettaglio; pianoAssente?: boolean; errore?: string };
 
-type VisualizzaPianoAlimentarePageProps = {
-  pazienteId: string;
-  /** Base dell'API del ruolo, es. "/api/nutritionist/patients". */
-  endpointApiBase: string;
-  /** Scheda del paziente da cui si arriva, es. "/nutrizionista/pazienti/<id>". */
-  percorsoScheda: string;
-  /** Solo il nutrizionista crea, modifica ed elimina il piano. */
-  gestionePiano: boolean;
-};
+type EndpointPiano =
+  | {
+      /** Endpoint completo dell'API (es. "/api/patient/meal-plan"); sostituisce l'URL composto. */
+      endpointApi: string;
+      endpointApiBase?: string;
+      pazienteId?: string;
+    }
+  | {
+      endpointApi?: undefined;
+      /** Base dell'API del ruolo, es. "/api/nutritionist/patients". */
+      endpointApiBase: string;
+      pazienteId: string;
+    };
+
+type AzioniPiano =
+  | {
+      /** Solo il nutrizionista crea, modifica ed elimina il piano. */
+      gestionePiano: true;
+      pazienteId: string;
+      /** Scheda del paziente da cui si arriva, es. "/nutrizionista/pazienti/<id>". */
+      percorsoScheda: string;
+    }
+  | {
+      gestionePiano: false;
+      percorsoScheda?: string;
+    };
+
+type VisualizzaPianoAlimentarePageProps = EndpointPiano & AzioniPiano;
 
 async function leggiEsito(risposta: Response): Promise<Esito> {
   const dati = (await risposta.json().catch(() => ({}))) as Risposta;
   if (risposta.ok && dati.piano) return { tipo: "piano", piano: dati.piano };
-  if (risposta.status === 404 && dati.pianoAssente) return { tipo: "assente" };
+  if (risposta.status === 404 && dati.pianoAssente) {
+    return {
+      tipo: "assente",
+      messaggio: dati.errore ?? "Non è ancora disponibile un piano alimentare.",
+    };
+  }
   if (risposta.status === 403) {
-    return { tipo: "negato", messaggio: dati.errore ?? "Accesso negato a questo paziente." };
+    return { tipo: "negato", messaggio: dati.errore ?? "Accesso negato a questo piano alimentare." };
   }
   return { tipo: "errore", messaggio: dati.errore ?? "Impossibile caricare il piano alimentare." };
 }
 
-// VisualizzaPianoAlimentarePage (RF_NT_7, SC_NT_4): legge il piano dall'API del ruolo e lo
-// mostra; pensata per essere riusata da paziente e tutore con un altro endpoint.
+// VisualizzaPianoAlimentarePage (RF_NT_7, RF_PZ_3, RF_TT_1): legge il piano dall'API del ruolo
+// e lo mostra nelle viste giornaliera e settimanale.
 export function VisualizzaPianoAlimentarePage({
   pazienteId,
+  endpointApi,
   endpointApiBase,
   percorsoScheda,
   gestionePiano,
@@ -52,22 +77,26 @@ export function VisualizzaPianoAlimentarePage({
   // Dopo ModificaPianoAlimentare (RF_NT_4) il form torna qui con ?esito=modificato: si mostra
   // il toast una volta e si toglie il parametro, così un ricaricamento non lo ripete.
   const [toast, setToast] = useState<DatiToast | null>(() =>
-    parametri.get("esito") === "modificato"
+    gestionePiano && parametri.get("esito") === "modificato"
       ? { id: Date.now(), tipo: "successo", messaggio: "Piano alimentare aggiornato." }
       : null,
   );
   const chiudiToast = useCallback(() => setToast(null), []);
   useEffect(() => {
-    if (parametri.get("esito") === "modificato") router.replace(pathname, { scroll: false });
-  }, [parametri, pathname, router]);
+    if (gestionePiano && parametri.get("esito") === "modificato") {
+      router.replace(pathname, { scroll: false });
+    }
+  }, [gestionePiano, parametri, pathname, router]);
   const [tentativo, setTentativo] = useState(0);
   const [stato, setStato] = useState<{ chiave: string; esito: Esito } | null>(null);
-  const chiave = `${endpointApiBase}|${pazienteId}|${tentativo}`;
+  const urlPiano =
+    endpointApi ?? `${endpointApiBase}/${encodeURIComponent(pazienteId ?? "")}/meal-plan`;
+  const chiave = `${urlPiano}|${tentativo}`;
   const esito = stato?.chiave === chiave ? stato.esito : null;
 
   useEffect(() => {
     const controller = new AbortController();
-    fetch(`${endpointApiBase}/${encodeURIComponent(pazienteId)}/meal-plan`, {
+    fetch(urlPiano, {
       cache: "no-store",
       signal: controller.signal,
     })
@@ -86,7 +115,7 @@ export function VisualizzaPianoAlimentarePage({
         });
       });
     return () => controller.abort();
-  }, [chiave, endpointApiBase, pazienteId, router]);
+  }, [chiave, router, urlPiano]);
 
   if (!esito) {
     return (
@@ -118,8 +147,8 @@ export function VisualizzaPianoAlimentarePage({
   if (esito.tipo === "assente") {
     return (
       <div className="flex flex-col items-start gap-4 rounded-xl border bg-card p-6">
-        <p className="text-lg">Il paziente non ha ancora un piano alimentare.</p>
-        {gestionePiano && (
+        <p className="text-lg">{esito.messaggio}</p>
+        {gestionePiano && percorsoScheda && (
           <Link href={`${percorsoScheda}/piano-alimentare/nuovo`} className={buttonVariants({ className: "h-11 px-4 text-base" })}>
             Crea piano alimentare
           </Link>
@@ -133,7 +162,7 @@ export function VisualizzaPianoAlimentarePage({
       tipo="errore"
       azione={
         esito.tipo === "errore" ? (
-          <Button variant="outline" className="h-11 px-4 text-base" onClick={() => setTentativo((n) => n + 1)}>
+          <Button variant="outline" className="h-11 px-4 text-[1em]" onClick={() => setTentativo((n) => n + 1)}>
             Riprova
           </Button>
         ) : undefined

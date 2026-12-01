@@ -39,12 +39,12 @@ type DettaglioPianoAlimentareProps = {
   piano: PianoAlimentareDettaglio;
   /** Modifica ed Elimina sono solo del nutrizionista (RF_NT_4, RF_NT_5). */
   mostraAzioni: boolean;
-  pazienteId: string;
+  pazienteId?: string;
   /** Scheda del paziente: da qui parte la modifica e qui si torna dopo l'eliminazione. */
-  percorsoScheda: string;
+  percorsoScheda?: string;
 };
 
-// Contenuto di VisualizzaPianoAlimentarePage (RF_NT_7, SC_NT_4): vista giornaliera o
+// Contenuto di VisualizzaPianoAlimentarePage (RF_NT_7, RF_PZ_3, RF_TT_1): vista giornaliera o
 // settimanale dello stesso piano, raccomandazioni e azioni del nutrizionista.
 export function DettaglioPianoAlimentare({ piano, mostraAzioni, pazienteId, percorsoScheda }: DettaglioPianoAlimentareProps) {
   const pastiPerChiave = useMemo(
@@ -64,12 +64,12 @@ export function DettaglioPianoAlimentare({ piano, mostraAzioni, pazienteId, perc
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-base text-muted-foreground">
+        <p className="text-[1em] text-muted-foreground">
           Creato il {FORMATO_DATA.format(new Date(piano.dataCreazione))}
           {piano.dataUltimaModifica &&
             ` · ultima modifica il ${FORMATO_DATA.format(new Date(piano.dataUltimaModifica))}`}
         </p>
-        {mostraAzioni && (
+        {mostraAzioni && pazienteId && percorsoScheda && (
           <div className="flex gap-2">
             <Link href={`${percorsoScheda}/piano-alimentare/modifica`} className={buttonVariants({ variant: "outline", className: "h-11 px-4 text-base" })}>
               <Pencil aria-hidden="true" />
@@ -87,7 +87,7 @@ export function DettaglioPianoAlimentare({ piano, mostraAzioni, pazienteId, perc
             type="button"
             variant={vista === valore ? "default" : "ghost"}
             aria-pressed={vista === valore}
-            className="h-11 px-4 text-base"
+            className="h-11 px-4 text-[1em]"
             onClick={() => setVista(valore)}
           >
             {valore === "giornaliera" ? "Vista giornaliera" : "Vista settimanale"}

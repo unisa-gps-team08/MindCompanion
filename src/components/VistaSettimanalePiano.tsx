@@ -12,12 +12,12 @@ type VistaSettimanalePianoProps = {
   pastiPerChiave: ReadonlyMap<string, PastoInserito>;
 };
 
-// Vista settimanale del piano (SC_NT_4): una tabella giorni × pasti. Su schermi stretti
-// scorre in orizzontale dentro il suo riquadro, senza allargare la pagina.
+// Vista settimanale del piano (SC_NT_4, SC_PZ_2): una tabella giorni × pasti. Su schermi
+// stretti scorre in orizzontale dentro il suo riquadro, senza allargare la pagina.
 export function VistaSettimanalePiano({ pastiPerChiave }: VistaSettimanalePianoProps) {
   return (
     <div className="overflow-x-auto rounded-xl border bg-card [contain:inline-size]">
-      <table className="w-full min-w-[48rem] border-collapse text-left text-base">
+      <table className="w-full min-w-[48rem] border-collapse text-left text-[1em]">
         <caption className="sr-only">Piano alimentare della settimana, giorni per pasti</caption>
         <thead>
           <tr className="border-b bg-muted">
