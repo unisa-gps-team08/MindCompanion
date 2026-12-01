@@ -80,8 +80,9 @@ function domandaPerLivello(casuale: Casuale, livello: Livello): Domanda {
     case 4:
       return testa ? crea("GIORNO", -casuale.intero(2, 3)) : crea("MESE", 2);
     case 5:
-      // Niente 7 giorni: si tornerebbe al giorno di partenza, già nominato nello stimolo e nell'aiuto.
-      return testa ? crea("GIORNO", casuale.scegli([5, 6, 8, 9, 10])) : crea("MESE", casuale.intero(3, 4));
+      // Niente 7 giorni (si torna al giorno di partenza, nominato nell'aiuto) né 8 (si arriva al
+      // giorno dopo la partenza, nominato nel secondo aiuto): V4 li scarterebbe sempre.
+      return testa ? crea("GIORNO", casuale.scegli([5, 6, 9, 10])) : crea("MESE", casuale.intero(3, 4));
   }
 }
 
