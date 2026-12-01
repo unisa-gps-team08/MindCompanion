@@ -1,3 +1,5 @@
+import { CONFRONTO_CODICI } from "./famiglie/attenzione/confrontoCodici";
+import { CONTA_SIMBOLI } from "./famiglie/attenzione/contaSimboli";
 import { CATEGORIA_PAROLA } from "./famiglie/linguaggio/categoriaParola";
 import { COMPLETA_PROVERBIO } from "./famiglie/linguaggio/completaProverbio";
 import { CONTRARIO } from "./famiglie/linguaggio/contrario";
@@ -13,6 +15,9 @@ export const FAMIGLIE: readonly FamigliaEsercizio[] = [
   CONTRARIO,
   COMPLETA_PROVERBIO,
   CATEGORIA_PAROLA,
+  // Attenzione (#89)
+  CONTA_SIMBOLI,
+  CONFRONTO_CODICI,
 ];
 
 /** Famiglie di un'area che supportano il livello indicato. */
