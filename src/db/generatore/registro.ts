@@ -3,6 +3,9 @@ import { COMPLETA_PROVERBIO } from "./famiglie/linguaggio/completaProverbio";
 import { CONTRARIO } from "./famiglie/linguaggio/contrario";
 import { INTRUSO_SEMANTICO } from "./famiglie/linguaggio/intrusoSemantico";
 import { SINONIMO } from "./famiglie/linguaggio/sinonimo";
+import { PAROLA_ASSENTE } from "./famiglie/memoria/parolaAssente";
+import { PAROLA_PRESENTE } from "./famiglie/memoria/parolaPresente";
+import { SEQUENZA_CIFRE } from "./famiglie/memoria/sequenzaCifre";
 import type { AreaCognitiva, FamigliaEsercizio, Livello, TipoEsercizio } from "./tipi";
 
 // Ogni famiglia di #88, #89 e #90 aggiunge qui una riga, senza altre modifiche al nucleo.
@@ -13,6 +16,10 @@ export const FAMIGLIE: readonly FamigliaEsercizio[] = [
   CONTRARIO,
   COMPLETA_PROVERBIO,
   CATEGORIA_PAROLA,
+  // Memoria (#90)
+  PAROLA_PRESENTE,
+  PAROLA_ASSENTE,
+  SEQUENZA_CIFRE,
 ];
 
 /** Famiglie di un'area che supportano il livello indicato. */
