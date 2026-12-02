@@ -11,7 +11,6 @@ const execFileAsync = promisify(execFile);
 
 // Dati fittizi definiti nel seed condiviso (src/db/setup/seed/).
 const ID_PAZIENTE_SEED = "665000000000000000000005";
-const ID_PIANO_STIMOLAZIONE_SEED = "665000000000000000000101";
 const EMAIL_ADMIN_SEED = "admin@mindcompanion.test";
 const EMAIL_PAZIENTE_SEED = "paziente@mindcompanion.test";
 const EMAIL_ALTRO_PAZIENTE_SEED = "paziente2@mindcompanion.test";
@@ -85,25 +84,6 @@ test(
 
     const db = connessione.db;
     const pazienteId = new mongoose.Types.ObjectId(ID_PAZIENTE_SEED);
-    const pianoStimolazioneId = new mongoose.Types.ObjectId(ID_PIANO_STIMOLAZIONE_SEED);
-
-    // Inserisce anche una sessione di stimolazione collegata al paziente per verificarne la pulizia.
-    await db.collection("sessioniStimolazione").insertOne({
-      paziente: pazienteId,
-      piano: pianoStimolazioneId,
-      data: new Date("2026-11-03T10:00:00Z"),
-      stato: "COMPLETATA",
-      livelloDifficolta: 2,
-      esercizi: [
-        {
-          area: "MEMORIA",
-          livelloDifficolta: 2,
-          quesito: "Domanda fittizia di regressione",
-          opzioniRisposta: ["A", "B"],
-          rispostaCorretta: "A",
-        },
-      ],
-    });
 
     const port = process.env.DELETE_TEST_PORT ?? "3911";
     const baseUrl = `http://127.0.0.1:${port}`;
@@ -124,11 +104,11 @@ test(
     await effettuaLogin(baseUrl, EMAIL_PAZIENTE_SEED);
     const cookieAdmin = await effettuaLogin(baseUrl, EMAIL_ADMIN_SEED);
 
-    // Precondizioni: utente, piano di stimolazione, piano alimentare, sessioni presenti prima del DELETE.
+    // Precondizioni: utente, piano di stimolazione, piano alimentare, 8 sessioni del seed presenti prima del DELETE.
     assert.equal(await db.collection("utenti").countDocuments({ _id: pazienteId }), 1);
     assert.equal(await db.collection("pianiStimolazione").countDocuments({ paziente: pazienteId }), 1);
     assert.equal(await db.collection("pianiAlimentari").countDocuments({ paziente: pazienteId }), 1);
-    assert.equal(await db.collection("sessioniStimolazione").countDocuments({ paziente: pazienteId }), 1);
+    assert.equal(await db.collection("sessioniStimolazione").countDocuments({ paziente: pazienteId }), 8);
     assert.equal(await db.collection("sessioniAccesso").countDocuments({ utente: pazienteId }), 1);
 
     const rispostaDelete = await fetch(`${baseUrl}/api/admin/users/${ID_PAZIENTE_SEED}`, {

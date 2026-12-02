@@ -1,0 +1,128 @@
+// Tipi e calcolo dell'andamento del paziente condivisi tra Model, Controller e View.
+// Questo modulo non importa nulla da @/db/ per rispettare l'architettura stratificata chiusa.
+
+export const STATI_SESSIONE = ["IN_SVOLGIMENTO", "SOSPESA", "COMPLETATA", "INTERROTTA"] as const;
+export type StatoSessione = (typeof STATI_SESSIONE)[number];
+
+/** Proiezione minima di una sessione necessaria a calcolare l'andamento (RF_PZ_2, RF_MD_2, RF_TT_2). */
+export type SessionePerAndamento = {
+  id?: string;
+  data: Date | string;
+  stato: StatoSessione;
+  punteggio: number | null;
+  livelloDifficolta: number;
+};
+
+/** Punto cronologico della serie storica dei punteggi. */
+export type PuntoSerieAndamento = {
+  sessioneId?: string;
+  data: string;
+  punteggio: number;
+  livelloDifficolta: number;
+};
+
+/** Indicatori aggregati dell'andamento di un paziente sulle sessioni svolte. */
+export type AndamentoPaziente = {
+  numeroSessioniCompletate: number;
+  frequenzaSettimanale: number;
+  punteggioMedio: number | null;
+  livelloAttuale: number | null;
+  serieStorica: PuntoSerieAndamento[];
+};
+
+const GIORNI_FINESTRA_FREQUENZA = 28;
+const SETTIMANE_FINESTRA_FREQUENZA = 4;
+const MS_PER_GIORNO = 86_400_000;
+
+type SessioneNormalizzata = {
+  id?: string;
+  data: Date;
+  timestamp: number;
+  stato: StatoSessione;
+  punteggio: number | null;
+  livelloDifficolta: number;
+};
+
+function toDataValida(valore: Date | string): Date | null {
+  const data = valore instanceof Date ? new Date(valore.getTime()) : new Date(valore);
+  return Number.isNaN(data.getTime()) ? null : data;
+}
+
+function normalizzaSessioni(sessioni: readonly SessionePerAndamento[]): SessioneNormalizzata[] {
+  const risultato: SessioneNormalizzata[] = [];
+  for (const sessione of sessioni) {
+    const data = toDataValida(sessione.data);
+    if (!data) continue;
+    risultato.push({
+      ...(sessione.id ? { id: sessione.id } : {}),
+      data,
+      timestamp: data.getTime(),
+      stato: sessione.stato,
+      punteggio: sessione.punteggio,
+      livelloDifficolta: sessione.livelloDifficolta,
+    });
+  }
+  return risultato;
+}
+
+function isPunteggioValido(valore: number | null): valore is number {
+  return typeof valore === "number" && Number.isFinite(valore);
+}
+
+/**
+ * Calcola gli indicatori di andamento del paziente a partire dalle sue sessioni:
+ * - numero di sessioni completate;
+ * - frequenza settimanale media sulle ultime 4 settimane (28 giorni fino a `riferimento`);
+ * - punteggio medio arrotondato all'intero (o `null` senza sessioni completate con punteggio);
+ * - livello di difficoltà della sessione più recente (preferendo le completate);
+ * - serie storica dei punteggi ordinata cronologicamente in modo crescente.
+ */
+export function calcolaAndamento(
+  sessioni: readonly SessionePerAndamento[],
+  riferimento: Date = new Date(),
+): AndamentoPaziente {
+  const normalizzate = normalizzaSessioni(sessioni);
+  const completate = normalizzate.filter((sessione) => sessione.stato === "COMPLETATA");
+  const numeroSessioniCompletate = completate.length;
+
+  const fineFinestra = Number.isNaN(riferimento.getTime()) ? Date.now() : riferimento.getTime();
+  const inizioFinestra = fineFinestra - GIORNI_FINESTRA_FREQUENZA * MS_PER_GIORNO;
+  const sessioniUltimeQuattroSettimane = completate.filter(
+    (sessione) => sessione.timestamp >= inizioFinestra && sessione.timestamp <= fineFinestra,
+  ).length;
+  const frequenzaSettimanale =
+    Math.round((sessioniUltimeQuattroSettimane / SETTIMANE_FINESTRA_FREQUENZA) * 10) / 10;
+
+  const completateConPunteggio = completate.filter((sessione) => isPunteggioValido(sessione.punteggio));
+  const punteggioMedio =
+    completateConPunteggio.length === 0
+      ? null
+      : Math.round(
+          completateConPunteggio.reduce(
+            (somma, sessione) => somma + (sessione.punteggio as number),
+            0,
+          ) / completateConPunteggio.length,
+        );
+
+  const riferimentoLivello = [...(completate.length > 0 ? completate : normalizzate)].sort(
+    (a, b) => b.timestamp - a.timestamp,
+  )[0];
+  const livelloAttuale = riferimentoLivello ? riferimentoLivello.livelloDifficolta : null;
+
+  const serieStorica: PuntoSerieAndamento[] = [...completateConPunteggio]
+    .sort((a, b) => a.timestamp - b.timestamp)
+    .map((sessione) => ({
+      ...(sessione.id ? { sessioneId: sessione.id } : {}),
+      data: sessione.data.toISOString(),
+      punteggio: sessione.punteggio as number,
+      livelloDifficolta: sessione.livelloDifficolta,
+    }));
+
+  return {
+    numeroSessioniCompletate,
+    frequenzaSettimanale,
+    punteggioMedio,
+    livelloAttuale,
+    serieStorica,
+  };
+}
