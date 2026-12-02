@@ -43,8 +43,7 @@ AES-256-GCM e li salva come `enc:v1:` seguito dai dati in base64.
 - La chiave è `CHIAVE_CIFRATURA` (32 byte in base64), obbligatoria in
   produzione. In sviluppo, se manca, app e seed usano la stessa chiave derivata
   fissa: non serve configurare niente.
-- Per ora sono cifrati i campi di `pianiAlimentari`. Questionari e sessioni si
-  aggiungono, con `campiCifrati`, quando vengono implementati.
+- Sono già cifrati i campi di `pianiAlimentari` e `sessioniStimolazione` (`punteggio` e `esercizi.risposte`, serializzati in JSON). I questionari si aggiungono, con `campiCifrati`, quando vengono implementati.
 
 ## Come si aggiorna il database
 
@@ -74,9 +73,7 @@ Tutti hanno la password fittizia `mindcompanion`, valida solo in locale.
 | `paziente@mindcompanion.test` | PAZIENTE, associato a medico, nutrizionista e tutore |
 | `paziente2@mindcompanion.test` | PAZIENTE, senza associazioni |
 
-Il seed contiene anche, per il primo paziente, un piano di stimolazione attivo e
-un piano alimentare con cinque pasti, e il centro "Il Girasole" di Nocera
-Inferiore con due attività.
+Il seed contiene anche, per il primo paziente, un piano di stimolazione attivo, otto sessioni di stimolazione distribuite su tre settimane (sette completate e una interrotta) e un piano alimentare con cinque pasti, oltre al centro "Il Girasole" di Nocera Inferiore con due attività.
 
 ## Regole
 

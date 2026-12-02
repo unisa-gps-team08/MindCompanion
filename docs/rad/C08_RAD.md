@@ -1244,6 +1244,8 @@ L'activity diagram del sistema proposto è composta dalle seguenti attività pri
 
 ![Class Diagram](images/fig_24.png)
 
+> **Nota di allineamento all'SDD 4.2:** in `RispostaEsercizio` l'attributo `rispostaFornita` corrisponde a `rispostaData` nell'SDD e nei sequence diagram (`SD_UC_PZ_1`). In `Esercizio` sono inoltre presenti gli attributi del Generatore Esercizi (`tipo`, `stimolo`, `memorizzazione`, `aiuti`, `chiave`) e in `SessioneStimolazione` i metodi `getChiaviRecenti` e `getPrestazioniRecenti` descritti nella sezione 4.2 dell'SDD.
+
 ### 3.4.6 Modello dinamico
 
 #### 3.4.6.1 Statechart Diagram
