@@ -1,18 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useCallback, useEffect, useState } from "react";
 import { ClipboardList, Plus } from "lucide-react";
 import { Avviso } from "@/components/Avviso";
-import { InviaQuestionarioButton } from "@/components/InviaQuestionarioButton";
+import { SezioneQuestionari } from "@/components/SezioneQuestionari";
+import { ToastEsito, type DatiToast } from "@/components/ToastEsito";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import {
-  ETICHETTE_STATO_QUESTIONARIO,
-  type DestinatarioQuestionario,
-  type RiepilogoQuestionario,
-} from "@/lib/questionario";
+import type { DestinatarioQuestionario, RiepilogoQuestionario, StatoQuestionario } from "@/lib/questionario";
 
 type ElencoQuestionariPazienteProps = {
   /** Endpoint dei questionari del paziente, es. /api/doctor/patients/{id}/questionnaires. */
@@ -33,23 +30,26 @@ type RispostaElenco = {
   errore?: string;
 };
 
-const FORMATO_DATA = new Intl.DateTimeFormat("it-IT", { day: "2-digit", month: "2-digit", year: "numeric" });
-const formattaData = (iso: string) => FORMATO_DATA.format(new Date(iso));
+const nelloStato = (questionari: readonly RiepilogoQuestionario[], stato: StatoQuestionario) =>
+  questionari.filter((questionario) => questionario.stato === stato);
 
-function descrizioneDate(questionario: RiepilogoQuestionario) {
-  const parti = [`creato il ${formattaData(questionario.dataCreazione)}`];
-  if (questionario.dataInvio) parti.push(`inviato il ${formattaData(questionario.dataInvio)}`);
-  if (questionario.dataCompletamento) parti.push(`completato il ${formattaData(questionario.dataCompletamento)}`);
-  return parti.join(", ");
-}
-
-// Questionari di un paziente con stato e date (RF_MD_7, RF_MD_9; comune a RF_NT_3): da qui se ne
+// Questionari di un paziente divisi per stato (RF_MD_7, RF_MD_9; comune a RF_NT_3): da qui se ne
 // crea uno nuovo e si inviano quelli ancora in stato "Creato".
 export function ElencoQuestionariPaziente({ endpointApi, percorsoNuovo, etichettaCrea, appenaCreato }: ElencoQuestionariPazienteProps) {
   const router = useRouter();
+  const percorso = usePathname();
   const [stato, setStato] = useState<Stato>({ fase: "caricamento" });
   const [aggiornamento, setAggiornamento] = useState(0);
-  const [inviato, setInviato] = useState(false);
+  // Il toast scompare da solo: ogni creazione o invio ha la sua conferma.
+  const [toast, setToast] = useState<DatiToast | null>(() =>
+    appenaCreato ? { id: Date.now(), tipo: "successo", messaggio: "Questionario salvato. Ora puoi inviarlo." } : null,
+  );
+  const chiudiToast = useCallback(() => setToast(null), []);
+
+  // Tolto il parametro dall'indirizzo, ricaricando la pagina il toast non ricompare.
+  useEffect(() => {
+    if (appenaCreato) router.replace(percorso, { scroll: false });
+  }, [appenaCreato, percorso, router]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -73,17 +73,17 @@ export function ElencoQuestionariPaziente({ endpointApi, percorsoNuovo, etichett
     return () => controller.abort();
   }, [endpointApi, aggiornamento, router]);
 
+  function questionarioInviato() {
+    setToast({ id: Date.now(), tipo: "successo", messaggio: "Questionario inviato: ora è da completare." });
+    setAggiornamento((n) => n + 1);
+  }
+
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-6">
       <Link href={percorsoNuovo} className={buttonVariants({ className: "h-11 self-start px-4 text-base" })}>
         <Plus aria-hidden="true" />
         {etichettaCrea}
       </Link>
-
-      {appenaCreato && !inviato && (
-        <Avviso tipo="successo">Questionario salvato. Ora puoi inviarlo al destinatario.</Avviso>
-      )}
-      {inviato && <Avviso tipo="successo">Questionario inviato: ora è da completare.</Avviso>}
 
       {stato.fase === "caricamento" && <Skeleton className="h-24 w-full rounded-xl" />}
       {stato.fase === "errore" && (
@@ -97,33 +97,28 @@ export function ElencoQuestionariPaziente({ endpointApi, percorsoNuovo, etichett
           Nessun questionario per questo paziente.
         </p>
       )}
-      {stato.fase === "pronto" && stato.questionari.length > 0 && (
-        <ul className="flex flex-col gap-3">
-          {stato.questionari.map((questionario) => (
-            <li key={questionario.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card p-4 shadow-xs">
-              <div className="flex flex-col gap-1">
-                <span className="text-base font-semibold">
-                  {questionario.numeroDomande} {questionario.numeroDomande === 1 ? "domanda" : "domande"}
-                  <span className="ml-3 rounded-full bg-secondary px-2.5 py-0.5 text-sm font-medium text-secondary-foreground">
-                    {ETICHETTE_STATO_QUESTIONARIO[questionario.stato]}
-                  </span>
-                </span>
-                <span className="text-sm text-muted-foreground">{descrizioneDate(questionario)}</span>
-              </div>
-              {questionario.stato === "CREATO" && (
-                <InviaQuestionarioButton
-                  endpointInvio={`${endpointApi}/${questionario.id}/send`}
-                  destinatari={stato.destinatari}
-                  onInviato={() => {
-                    setInviato(true);
-                    setAggiornamento((n) => n + 1);
-                  }}
-                />
-              )}
-            </li>
-          ))}
-        </ul>
+      {stato.fase === "pronto" && (
+        <>
+          <SezioneQuestionari
+            titolo="Da inviare"
+            descrizione="Creati ma non ancora inviati: puoi ancora sceglierne il destinatario."
+            questionari={nelloStato(stato.questionari, "CREATO")}
+            invio={{ endpointApi, destinatari: stato.destinatari, onInviato: questionarioInviato }}
+          />
+          <SezioneQuestionari
+            titolo="Da completare"
+            descrizione="Inviati: il destinatario non li ha ancora compilati e inviati."
+            questionari={nelloStato(stato.questionari, "DA_COMPLETARE")}
+          />
+          <SezioneQuestionari
+            titolo="Completati"
+            descrizione="Compilati e inviati dal destinatario."
+            questionari={nelloStato(stato.questionari, "COMPLETATO")}
+          />
+        </>
       )}
+
+      <ToastEsito toast={toast} onChiudi={chiudiToast} />
     </div>
   );
 }
