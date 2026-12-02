@@ -77,7 +77,7 @@ jobs:
         env:
           MONGODB_URI: mongodb://127.0.0.1:${{ job.services.mongodb.ports[27017] }}/mindcompanion_ci
           NEXT_TELEMETRY_DISABLED: '1'
-        run: pnpm test:integration
+        run: pnpm test
       - name: Costruisci l'immagine Docker web
         run: docker build --tag mindcompanion-web:ci .
 
