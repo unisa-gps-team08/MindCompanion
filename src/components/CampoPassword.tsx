@@ -10,6 +10,7 @@ type CampoPasswordProps = {
   valore: string;
   errore?: string;
   minLength?: number;
+  maxLength?: number;
   onCambia: (valore: string) => void;
 };
 
@@ -21,6 +22,7 @@ export function CampoPassword({
   valore,
   errore,
   minLength,
+  maxLength,
   onCambia,
 }: CampoPasswordProps) {
   const [visibile, setVisibile] = useState(false);
@@ -39,6 +41,7 @@ export function CampoPassword({
           required
           autoComplete={autoComplete}
           minLength={minLength}
+          maxLength={maxLength}
           value={valore}
           onChange={(e) => onCambia(e.target.value)}
           aria-invalid={errore ? true : undefined}

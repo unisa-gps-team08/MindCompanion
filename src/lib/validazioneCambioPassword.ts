@@ -1,6 +1,10 @@
-// Regole della password scelta dall'utente (RNF_FUN_5).
+// Regole della password scelta dall'utente (RF_UE_3, RNF_FUN_5): da 8 a 16 caratteri.
 export const LUNGHEZZA_MINIMA_PASSWORD = 8;
-const LUNGHEZZA_MASSIMA_PASSWORD = 128;
+export const LUNGHEZZA_MASSIMA_PASSWORD = 16;
+// La password attuale non si confronta con il limite di 16: una scelta prima di questo limite
+// può essere più lunga e l'utente deve poterla sostituire. Il tetto evita solo di calcolare
+// l'hash di testi enormi.
+const LUNGHEZZA_MASSIMA_PASSWORD_ATTUALE = 128;
 
 export type CambioPassword = {
   passwordAttuale: string;
@@ -31,8 +35,7 @@ export function validaCambioPassword(dati: unknown): EsitoValidazioneCambioPassw
 
   if (!valori.passwordAttuale) {
     errori.passwordAttuale = "Inserisci la password attuale.";
-  } else if (valori.passwordAttuale.length > LUNGHEZZA_MASSIMA_PASSWORD) {
-    // Nessuna password valida supera il limite: si evita di calcolare l'hash di testi enormi.
+  } else if (valori.passwordAttuale.length > LUNGHEZZA_MASSIMA_PASSWORD_ATTUALE) {
     errori.passwordAttuale = "La password attuale non è corretta.";
   }
   if (
