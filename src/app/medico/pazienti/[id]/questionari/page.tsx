@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { ElencoQuestionariPaziente } from "@/components/ElencoQuestionariPaziente";
+import { ElencoQuestionariInformativi } from "@/components/ElencoQuestionariInformativi";
 import { Skeleton } from "@/components/ui/skeleton";
 
 type ParametriPagina = {
@@ -16,12 +16,7 @@ async function ContenutoQuestionari({ params, searchParams }: ParametriPagina) {
       <Link href={`/medico/pazienti/${pazienteId}`} className="inline-flex min-h-11 items-center self-start text-lg underline underline-offset-4">
         ← Torna alla scheda del paziente
       </Link>
-      <ElencoQuestionariPaziente
-        endpointApi={`/api/doctor/patients/${pazienteId}/questionnaires`}
-        percorsoNuovo={`/medico/pazienti/${pazienteId}/questionari/nuovo`}
-        etichettaCrea="Crea questionario informativo"
-        appenaCreato={esito === "creato"}
-      />
+      <ElencoQuestionariInformativi pazienteId={id} appenaCreato={esito === "creato"} />
     </>
   );
 }

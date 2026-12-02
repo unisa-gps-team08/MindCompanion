@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { ClipboardList, Plus } from "lucide-react";
 import { Avviso } from "@/components/Avviso";
 import { SezioneQuestionari } from "@/components/SezioneQuestionari";
@@ -17,6 +17,12 @@ type ElencoQuestionariPazienteProps = {
   percorsoNuovo: string;
   etichettaCrea: string;
   appenaCreato: boolean;
+  /** Pulsante di invio di un questionario in stato "Creato", con il nome del RAD per ogni ruolo. */
+  pulsanteInvio: (
+    questionario: RiepilogoQuestionario,
+    destinatari: readonly DestinatarioQuestionario[],
+    onInviato: () => void,
+  ) => ReactNode;
 };
 
 type Stato =
@@ -35,7 +41,13 @@ const nelloStato = (questionari: readonly RiepilogoQuestionario[], stato: StatoQ
 
 // Questionari di un paziente divisi per stato (RF_MD_7, RF_MD_9; comune a RF_NT_3): da qui se ne
 // crea uno nuovo e si inviano quelli ancora in stato "Creato".
-export function ElencoQuestionariPaziente({ endpointApi, percorsoNuovo, etichettaCrea, appenaCreato }: ElencoQuestionariPazienteProps) {
+export function ElencoQuestionariPaziente({
+  endpointApi,
+  percorsoNuovo,
+  etichettaCrea,
+  appenaCreato,
+  pulsanteInvio,
+}: ElencoQuestionariPazienteProps) {
   const router = useRouter();
   const percorso = usePathname();
   const [stato, setStato] = useState<Stato>({ fase: "caricamento" });
@@ -78,6 +90,8 @@ export function ElencoQuestionariPaziente({ endpointApi, percorsoNuovo, etichett
     setAggiornamento((n) => n + 1);
   }
 
+  const destinatari = stato.fase === "pronto" ? stato.destinatari : [];
+
   return (
     <div className="flex flex-col gap-6">
       <Link href={percorsoNuovo} className={buttonVariants({ className: "h-11 self-start px-4 text-base" })}>
@@ -103,7 +117,7 @@ export function ElencoQuestionariPaziente({ endpointApi, percorsoNuovo, etichett
             titolo="Da inviare"
             descrizione="Creati ma non ancora inviati: puoi ancora sceglierne il destinatario."
             questionari={nelloStato(stato.questionari, "CREATO")}
-            invio={{ endpointApi, destinatari: stato.destinatari, onInviato: questionarioInviato }}
+            pulsanteInvio={(questionario) => pulsanteInvio(questionario, destinatari, questionarioInviato)}
           />
           <SezioneQuestionari
             titolo="Da completare"

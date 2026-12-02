@@ -1,16 +1,12 @@
-import { InviaQuestionarioButton } from "@/components/InviaQuestionarioButton";
-import type { DestinatarioQuestionario, RiepilogoQuestionario } from "@/lib/questionario";
+import type { ReactNode } from "react";
+import type { RiepilogoQuestionario } from "@/lib/questionario";
 
 type SezioneQuestionariProps = {
   titolo: string;
   descrizione: string;
   questionari: readonly RiepilogoQuestionario[];
-  /** Presente solo nella sezione "Da inviare": endpoint base e destinatari per il pulsante. */
-  invio?: {
-    endpointApi: string;
-    destinatari: readonly DestinatarioQuestionario[];
-    onInviato: () => void;
-  };
+  /** Solo nella sezione "Da inviare": disegna il pulsante di invio del questionario. */
+  pulsanteInvio?: (questionario: RiepilogoQuestionario) => ReactNode;
 };
 
 const FORMATO_DATA = new Intl.DateTimeFormat("it-IT", { day: "2-digit", month: "2-digit", year: "numeric" });
@@ -25,7 +21,7 @@ function descrizioneDate(questionario: RiepilogoQuestionario) {
 
 // Gruppo di questionari nello stesso stato dello statechart (Creato, Da completare, Completato),
 // così il medico vede subito quali deve ancora inviare.
-export function SezioneQuestionari({ titolo, descrizione, questionari, invio }: SezioneQuestionariProps) {
+export function SezioneQuestionari({ titolo, descrizione, questionari, pulsanteInvio }: SezioneQuestionariProps) {
   if (questionari.length === 0) return null;
   const idTitolo = `sezione-${titolo.toLowerCase().replaceAll(" ", "-")}`;
 
@@ -52,13 +48,7 @@ export function SezioneQuestionari({ titolo, descrizione, questionari, invio }: 
               </span>
               <span className="text-sm text-muted-foreground">{descrizioneDate(questionario)}</span>
             </div>
-            {invio && (
-              <InviaQuestionarioButton
-                endpointInvio={`${invio.endpointApi}/${questionario.id}/send`}
-                destinatari={invio.destinatari}
-                onInviato={invio.onInviato}
-              />
-            )}
+            {pulsanteInvio?.(questionario)}
           </li>
         ))}
       </ul>
