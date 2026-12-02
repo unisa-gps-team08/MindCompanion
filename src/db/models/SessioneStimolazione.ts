@@ -19,6 +19,7 @@ import {
   avvia,
   salvaAvanzamento,
   salvaRisposteConfermate,
+  type RispostaAvanzamentoInput,
 } from "../sessioneStimolazione/comandi";
 import { completa, riprendi, sospendi } from "../sessioneStimolazione/transizioni";
 import {
@@ -64,6 +65,7 @@ export type {
   EsitoRipresaSessione,
   LivelloAiuto,
   ParametriAvvioSessione,
+  RispostaAvanzamentoInput,
   RispostaDaSalvare,
   RispostaEsercizio,
   RispostaEsercizioInput,

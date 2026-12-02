@@ -1,13 +1,16 @@
 import { Types } from "mongoose";
 import { LIVELLI, NUMERO_ESERCIZI_MAX, NUMERO_ESERCIZI_MIN } from "@/db/generatore/tipi";
 import type { StatoSessione } from "@/lib/andamento";
+import { verificaRisposta } from "./calcoli";
 import {
   ErroreTransizioneSessione,
   isEsercizioConcluso,
   verificaInSvolgimento,
+  verificaLivelloAiuto,
   verificaTransizione,
 } from "./cicloVita";
 import {
+  isLivelloAiutoValido,
   normalizzaRispostaInput,
   type RispostaEsercizio,
   type RispostaEsercizioInput,
@@ -23,8 +26,18 @@ import {
 import {
   SessioneStimolazione,
   leggiRisposteSubdocumento,
+  toCompatibileDaSubdocumento,
   type DocumentoSessioneStimolazione,
+  type EsercizioSubdocumentoCompatibile,
 } from "./schema";
+
+/**
+ * Ingresso per `salvaAvanzamento`: mantiene la compatibilità con `RispostaEsercizioInput`
+ * consentendo anche di omettere `corretta`, sempre verificata/calcolata tramite `verificaRisposta`.
+ */
+export type RispostaAvanzamentoInput = Omit<RispostaEsercizioInput, "corretta"> & {
+  corretta?: boolean;
+};
 
 function trovaIndiceEsercizio(
   esercizi: DocumentoSessioneStimolazione["esercizi"],
@@ -51,6 +64,45 @@ function isStessaRisposta(prima: RispostaEsercizio, seconda: RispostaEsercizio):
     prima.confermata === seconda.confermata &&
     prima.dataOra.getTime() === seconda.dataOra.getTime()
   );
+}
+
+function validaECalcolaRisposta(
+  esercizio: EsercizioSubdocumentoCompatibile,
+  risposteEsistenti: readonly RispostaEsercizio[],
+  risposta: RispostaAvanzamentoInput,
+  stato: StatoSessione,
+  operazione: string,
+): RispostaEsercizio {
+  if (typeof risposta.rispostaData !== "string") {
+    throw new Error("Il campo rispostaData deve essere una stringa.");
+  }
+  if (risposta.corretta !== undefined && typeof risposta.corretta !== "boolean") {
+    throw new Error("Il campo corretta deve essere booleano.");
+  }
+  if (!isLivelloAiutoValido(risposta.livelloAiuto)) {
+    throw new Error("Il livelloAiuto deve essere compreso tra 0 e 2.");
+  }
+  if (typeof risposta.confermata !== "boolean") {
+    throw new Error("Il campo confermata deve essere booleano.");
+  }
+
+  verificaLivelloAiuto(risposteEsistenti, risposta.livelloAiuto, stato, operazione);
+
+  const correttaEffettiva = verificaRisposta(
+    toCompatibileDaSubdocumento(esercizio),
+    risposta.rispostaData,
+  );
+  if (risposta.corretta !== undefined && risposta.corretta !== correttaEffettiva) {
+    throw new Error("Il campo corretta non è coerente con la risposta fornita per l'esercizio.");
+  }
+
+  return normalizzaRispostaInput({
+    rispostaData: risposta.rispostaData,
+    corretta: correttaEffettiva,
+    livelloAiuto: risposta.livelloAiuto,
+    confermata: risposta.confermata,
+    dataOra: risposta.dataOra,
+  });
 }
 
 /**
@@ -113,15 +165,17 @@ export async function avvia(
 /**
  * salvaAvanzamento(risposta) del class diagram (RF_PZ_1, RNF_AFF_1):
  * registra in modo progressivo e cifrato la risposta a un esercizio mentre la sessione è
- * `IN_SVOLGIMENTO` e l'esercizio non è ancora concluso.
+ * `IN_SVOLGIMENTO` e l'esercizio non è ancora concluso, verificando che `livelloAiuto` rispetti
+ * gli errori confermati precedenti e che `corretta` sia coerente con `verificaRisposta`.
  */
 export async function salvaAvanzamento(
   sessioneId: string,
   esercizioId: string | number,
-  risposta: RispostaEsercizioInput,
+  risposta: RispostaAvanzamentoInput,
 ): Promise<SessioneStimolazioneDettaglio> {
   const documento = await trovaSessioneOBattiErrore(sessioneId);
-  verificaInSvolgimento(documento.stato as StatoSessione, "salvaAvanzamento");
+  const stato = documento.stato as StatoSessione;
+  verificaInSvolgimento(stato, "salvaAvanzamento");
 
   const indice = trovaIndiceEsercizio(documento.esercizi, esercizioId);
   const esercizio = documento.esercizi[indice];
@@ -130,12 +184,19 @@ export async function salvaAvanzamento(
   if (isEsercizioConcluso(risposteEsistenti)) {
     throw new ErroreTransizioneSessione(
       "L'esercizio è già stato concluso e non accetta ulteriori risposte.",
-      documento.stato as StatoSessione,
+      stato,
       "salvaAvanzamento",
     );
   }
 
-  esercizio.set("risposte", [...risposteEsistenti, normalizzaRispostaInput(risposta)]);
+  const rispostaNormalizzata = validaECalcolaRisposta(
+    esercizio,
+    risposteEsistenti,
+    risposta,
+    stato,
+    "salvaAvanzamento",
+  );
+  esercizio.set("risposte", [...risposteEsistenti, rispostaNormalizzata]);
   documento.markModified("esercizi");
   await documento.save();
   return mappaSessioneDettaglio(documento);
@@ -151,7 +212,8 @@ export async function salvaRisposteConfermate(
   risposte: readonly RispostaDaSalvare[] = [],
 ): Promise<SessioneStimolazioneDettaglio> {
   const documento = await trovaSessioneOBattiErrore(sessioneId);
-  verificaTransizione(documento.stato as StatoSessione, "INTERROTTA", "salvaRisposteConfermate");
+  const stato = documento.stato as StatoSessione;
+  verificaTransizione(stato, "INTERROTTA", "salvaRisposteConfermate");
 
   const confermatePerIndice: RispostaEsercizio[][] = documento.esercizi.map((esercizio) =>
     leggiRisposteSubdocumento(esercizio).filter((risposta) => risposta.confermata),
@@ -163,9 +225,24 @@ export async function salvaRisposteConfermate(
     if (!rispostaNormalizzata.confermata) continue;
 
     const esistenti = confermatePerIndice[indice];
-    if (!esistenti.some((risposta) => isStessaRisposta(risposta, rispostaNormalizzata))) {
-      esistenti.push(rispostaNormalizzata);
+    if (esistenti.some((risposta) => isStessaRisposta(risposta, rispostaNormalizzata))) {
+      continue;
     }
+    if (isEsercizioConcluso(esistenti)) {
+      throw new ErroreTransizioneSessione(
+        "L'esercizio è già stato concluso e non accetta ulteriori risposte.",
+        stato,
+        "salvaRisposteConfermate",
+      );
+    }
+    const rispostaValidata = validaECalcolaRisposta(
+      documento.esercizi[indice],
+      esistenti,
+      rispostaNormalizzata,
+      stato,
+      "salvaRisposteConfermate",
+    );
+    esistenti.push(rispostaValidata);
   }
 
   documento.esercizi.forEach((esercizio, indice) => {

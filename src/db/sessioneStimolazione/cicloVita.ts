@@ -82,3 +82,28 @@ export function trovaIndicePrimoEsercizioNonConcluso(
 ): number {
   return esercizi.findIndex((esercizio) => !isEsercizioConcluso(esercizio.risposte));
 }
+
+/** Restituisce il numero di risposte confermate errate già registrate sull'esercizio. */
+export function contaErroriConfermati(risposte: readonly RispostaEsercizio[]): number {
+  return risposte.filter((risposta) => risposta.confermata && !risposta.corretta).length;
+}
+
+/**
+ * Impone la regola dello statechart (`aiuti++` a ogni risposta errata confermata):
+ * `livelloAiuto` del tentativo deve coincidere con il numero di errori confermati precedenti.
+ */
+export function verificaLivelloAiuto(
+  risposteEsistenti: readonly RispostaEsercizio[],
+  livelloAiuto: number,
+  stato: StatoSessione,
+  operazione: string,
+): void {
+  const livelloAtteso = contaErroriConfermati(risposteEsistenti);
+  if (livelloAiuto !== livelloAtteso) {
+    throw new ErroreTransizioneSessione(
+      `Livello di aiuto non coerente con lo statechart durante ${operazione}: atteso ${livelloAtteso}, ricevuto ${livelloAiuto}.`,
+      stato,
+      operazione,
+    );
+  }
+}

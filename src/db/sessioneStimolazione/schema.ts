@@ -100,7 +100,24 @@ export type DatiEsercizioSchema = InferSchemaType<typeof esercizioSchema> & {
 };
 export type SubdocumentoEsercizio = HydratedDocument<DatiEsercizioSchema, MetodiEsercizio>;
 
-function toCompatibileDaSubdocumento(doc: DatiEsercizioSchema): EsercizioCompatibile {
+export type EsercizioSubdocumentoCompatibile = Pick<
+  DatiEsercizioSchema,
+  | "area"
+  | "tipo"
+  | "livelloDifficolta"
+  | "quesito"
+  | "stimolo"
+  | "memorizzazione"
+  | "opzioniRisposta"
+  | "rispostaCorretta"
+  | "aiuti"
+  | "chiave"
+>;
+
+/** Converte un subdocumento esercizio Mongoose nel contratto `EsercizioCompatibile` per il Generatore. */
+export function toCompatibileDaSubdocumento(
+  doc: EsercizioSubdocumentoCompatibile,
+): EsercizioCompatibile {
   return {
     area: doc.area as AreaCognitiva,
     tipo: doc.tipo as TipoEsercizio,
