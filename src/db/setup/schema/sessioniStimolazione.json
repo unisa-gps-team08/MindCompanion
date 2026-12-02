@@ -1,6 +1,7 @@
 {
   "collezione": "sessioniStimolazione",
   "descrizione": "SessioneStimolazione con Esercizio (5..20) e RispostaEsercizio incorporati. Restano legate al paziente anche se il piano viene eliminato (RF_MD_10): piano diventa null.",
+  "campiCifrati": ["punteggio", "esercizi.risposte"],
   "validatore": {
     "$jsonSchema": {
       "bsonType": "object",
@@ -10,23 +11,81 @@
         "piano": { "bsonType": ["objectId", "null"] },
         "data": { "bsonType": "date" },
         "stato": { "enum": ["IN_SVOLGIMENTO", "SOSPESA", "COMPLETATA", "INTERROTTA"] },
-        "punteggio": { "description": "Dato sanitario: cifrato con AES-256 dal Servizio Crittografia." },
+        "punteggio": {
+          "bsonType": ["string", "null"],
+          "pattern": "^enc:v1:",
+          "description": "Dato sanitario cifrato con AES-256 (null se la sessione non è completata)."
+        },
         "livelloDifficolta": { "bsonType": "number", "minimum": 1, "maximum": 5 },
         "esercizi": {
           "bsonType": "array",
+          "minItems": 5,
           "maxItems": 20,
           "items": {
             "bsonType": "object",
-            "required": ["area", "livelloDifficolta", "quesito", "opzioniRisposta", "rispostaCorretta"],
+            "required": [
+              "area",
+              "tipo",
+              "livelloDifficolta",
+              "quesito",
+              "opzioniRisposta",
+              "rispostaCorretta",
+              "aiuti",
+              "chiave"
+            ],
             "properties": {
               "area": { "enum": ["MEMORIA", "ATTENZIONE", "LINGUAGGIO"] },
+              "tipo": {
+                "enum": [
+                  "INTRUSO_SEMANTICO",
+                  "SINONIMO",
+                  "CONTRARIO",
+                  "COMPLETA_PROVERBIO",
+                  "CATEGORIA_PAROLA",
+                  "CONTA_SIMBOLI",
+                  "SEQUENZA_NUMERICA",
+                  "CALCOLO_QUOTIDIANO",
+                  "GIORNI_E_MESI",
+                  "CONFRONTO_CODICI",
+                  "PAROLA_PRESENTE",
+                  "PAROLA_ASSENTE",
+                  "POSIZIONE_PAROLA",
+                  "ABBINAMENTO_COPPIE",
+                  "SEQUENZA_CIFRE"
+                ]
+              },
               "livelloDifficolta": { "bsonType": "number", "minimum": 1, "maximum": 5 },
               "quesito": { "bsonType": "string" },
-              "opzioniRisposta": { "bsonType": "array", "items": { "bsonType": "string" } },
+              "stimolo": { "bsonType": "string" },
+              "memorizzazione": {
+                "bsonType": "object",
+                "required": ["elementi", "secondi"],
+                "properties": {
+                  "elementi": {
+                    "bsonType": "array",
+                    "minItems": 1,
+                    "items": { "bsonType": "string" }
+                  },
+                  "secondi": { "bsonType": "number", "minimum": 1 }
+                }
+              },
+              "opzioniRisposta": {
+                "bsonType": "array",
+                "minItems": 2,
+                "items": { "bsonType": "string" }
+              },
               "rispostaCorretta": { "bsonType": "string" },
+              "aiuti": {
+                "bsonType": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": { "bsonType": "string" }
+              },
+              "chiave": { "bsonType": "string", "minLength": 1 },
               "risposte": {
                 "bsonType": "array",
-                "description": "RispostaEsercizio: dati sanitari, cifrati con AES-256 dal Servizio Crittografia."
+                "items": { "bsonType": "string", "pattern": "^enc:v1:" },
+                "description": "RispostaEsercizio: dati sanitari serializzati in JSON e cifrati con AES-256."
               }
             }
           }

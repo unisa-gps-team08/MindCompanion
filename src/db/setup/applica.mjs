@@ -32,13 +32,21 @@ function getChiave() {
 }
 
 function cifra(testo) {
+  if (typeof testo === "string" && testo.startsWith("enc:v1:")) return testo;
   const iv = randomBytes(12);
   const cifrario = createCipheriv("aes-256-gcm", getChiave(), iv);
   const cifrato = Buffer.concat([cifrario.update(testo, "utf8"), cifrario.final()]);
   return "enc:v1:" + Buffer.concat([iv, cifrario.getAuthTag(), cifrato]).toString("base64");
 }
 
-/** Cifra il campo indicato da un percorso come "pasti.alimenti", attraversando gli array. */
+function cifraValore(valore) {
+  if (valore == null) return valore;
+  if (typeof valore === "string") return cifra(valore);
+  if (typeof valore === "number" || typeof valore === "boolean") return cifra(String(valore));
+  return cifra(JSON.stringify(valore));
+}
+
+/** Cifra il campo indicato da un percorso come "pasti.alimenti" o "esercizi.risposte", attraversando gli array. */
 function cifraPercorso(oggetto, percorso) {
   if (oggetto == null) return;
   if (Array.isArray(oggetto)) {
@@ -48,10 +56,10 @@ function cifraPercorso(oggetto, percorso) {
   const [campo, ...resto] = percorso.split(".");
   if (resto.length > 0) {
     cifraPercorso(oggetto[campo], resto.join("."));
-  } else if (typeof oggetto[campo] === "string") {
-    oggetto[campo] = cifra(oggetto[campo]);
   } else if (Array.isArray(oggetto[campo])) {
-    oggetto[campo] = oggetto[campo].map(cifra);
+    oggetto[campo] = oggetto[campo].map(cifraValore);
+  } else if (oggetto[campo] !== undefined && oggetto[campo] !== null) {
+    oggetto[campo] = cifraValore(oggetto[campo]);
   }
 }
 
