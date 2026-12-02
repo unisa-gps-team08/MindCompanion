@@ -1,6 +1,7 @@
+import { creaPianoAlimentareGET } from "@/app/api/_condiviso/pazientiAssociati";
 import { connectDB } from "@/db/connect";
 import { Paziente } from "@/db/models/Paziente";
-import { elimina, leggiPianoAlimentare, modifica, PianoAlimentare, salvaPiano } from "@/db/models/PianoAlimentare";
+import { elimina, modifica, PianoAlimentare, salvaPiano } from "@/db/models/PianoAlimentare";
 import { richiediRuolo, type EsitoAutorizzazione } from "@/lib/autorizzazione";
 import { validaPianoAlimentare, type EsitoValidazionePiano } from "@/lib/validazionePianoAlimentare";
 
@@ -104,43 +105,9 @@ export async function POST(request: Request, { params }: Contesto) {
   }
 }
 
-// I dati sanitari del piano non vanno in cache.
-const INTESTAZIONI_NO_CACHE = { "Cache-Control": "no-store" };
-
 // VisualizzaPianoAlimentareControl (RF_NT_7): il nutrizionista associato legge il piano
 // decifrato del paziente; 404 con pianoAssente se il paziente non ha ancora un piano.
-export async function GET(_request: Request, { params }: Contesto) {
-  const { utente, risposta } = await richiediRuolo("NUTRIZIONISTA");
-  if (risposta) return risposta;
-
-  const { id } = await params;
-  if (!REGEX_ID.test(id)) {
-    return Response.json({ errore: MESSAGGIO_PAZIENTE_NON_ASSOCIATO }, { status: 403, headers: INTESTAZIONI_NO_CACHE });
-  }
-
-  try {
-    await connectDB();
-    if (!(await Paziente.exists({ _id: id, nutrizionista: utente._id }))) {
-      return Response.json({ errore: MESSAGGIO_PAZIENTE_NON_ASSOCIATO }, { status: 403, headers: INTESTAZIONI_NO_CACHE });
-    }
-
-    // Due letture distinte: l'associazione sta nella collezione utenti, il piano in
-    // pianiAlimentari. Lo stesso controllo precede la creazione (POST).
-    const piano = await leggiPianoAlimentare(id);
-    if (!piano) {
-      return Response.json(
-        { errore: MESSAGGIO_PIANO_ASSENTE, pianoAssente: true },
-        { status: 404, headers: INTESTAZIONI_NO_CACHE },
-      );
-    }
-    return Response.json({ piano }, { headers: INTESTAZIONI_NO_CACHE });
-  } catch {
-    return Response.json(
-      { errore: "Servizio non disponibile, riprova più tardi." },
-      { status: 503, headers: INTESTAZIONI_NO_CACHE },
-    );
-  }
-}
+export const GET = creaPianoAlimentareGET({ ruolo: "NUTRIZIONISTA", campo: "nutrizionista" });
 
 // ModificaPianoAlimentareControl (RF_NT_4): il nutrizionista associato sostituisce il piano del
 // paziente. Con dati non validi risponde 400 e il piano salvato resta invariato.

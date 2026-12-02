@@ -1,9 +1,11 @@
 import { connectDB } from "@/db/connect";
 import {
   cercaPazientiAssociati,
+  Paziente,
   trovaPazienteAssociato,
   type CampoAssociazionePaziente,
 } from "@/db/models/Paziente";
+import { leggiPianoAlimentare } from "@/db/models/PianoAlimentare";
 import type { Ruolo } from "@/db/models/Utente";
 import { richiediRuolo } from "@/lib/autorizzazione";
 import { validaRicercaPazienti } from "@/lib/validazioneRicercaPazienti";
@@ -14,11 +16,20 @@ type Associazione = { ruolo: Ruolo; campo: CampoAssociazionePaziente };
 type ContestoRoute = { params: Promise<{ id: string }> };
 
 const INTESTAZIONI_NO_CACHE = { "Cache-Control": "no-store" };
+const REGEX_ID = /^[a-f0-9]{24}$/i;
 
 function risposta503() {
   return Response.json(
     { errore: "Servizio non disponibile, riprova più tardi." },
     { status: 503, headers: INTESTAZIONI_NO_CACHE },
+  );
+}
+
+// 403 identico per id non valido, paziente inesistente o non associato: non rivela se esiste.
+function rispostaAccessoNegato() {
+  return Response.json(
+    { errore: "Accesso negato: il paziente non è associato al tuo profilo." },
+    { status: 403, headers: INTESTAZIONI_NO_CACHE },
   );
 }
 
@@ -59,14 +70,40 @@ export function creaSchedaPazienteGET({ ruolo, campo }: Associazione) {
       const { id } = await params;
       await connectDB();
       const paziente = await trovaPazienteAssociato(campo, utente._id.toString(), id);
-      if (!paziente) {
-        return Response.json(
-          { errore: "Accesso negato: il paziente non è associato al tuo profilo." },
-          { status: 403, headers: INTESTAZIONI_NO_CACHE },
-        );
-      }
+      if (!paziente) return rispostaAccessoNegato();
 
       return Response.json({ paziente }, { headers: INTESTAZIONI_NO_CACHE });
+    } catch {
+      return risposta503();
+    }
+  };
+}
+
+/**
+ * Handler GET del piano alimentare del paziente (RF_NT_7, RF_TT_1): piano decifrato solo se il
+ * paziente è associato all'utente autenticato; 404 con `pianoAssente` se non ha ancora un piano.
+ * I dati sanitari non vanno in cache (RNF_FUN_4).
+ */
+export function creaPianoAlimentareGET({ ruolo, campo }: Associazione) {
+  return async function GET(_request: Request, { params }: ContestoRoute) {
+    const { utente, risposta } = await richiediRuolo(ruolo);
+    if (risposta) return risposta;
+
+    const { id } = await params;
+    if (!REGEX_ID.test(id)) return rispostaAccessoNegato();
+
+    try {
+      await connectDB();
+      if (!(await Paziente.exists({ _id: id, [campo]: utente._id }))) return rispostaAccessoNegato();
+
+      const piano = await leggiPianoAlimentare(id);
+      if (!piano) {
+        return Response.json(
+          { errore: "Il paziente non ha ancora un piano alimentare.", pianoAssente: true },
+          { status: 404, headers: INTESTAZIONI_NO_CACHE },
+        );
+      }
+      return Response.json({ piano }, { headers: INTESTAZIONI_NO_CACHE });
     } catch {
       return risposta503();
     }
