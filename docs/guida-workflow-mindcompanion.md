@@ -35,7 +35,7 @@ Lo [script di verifica](../.github/scripts/verify-project) è già presente. Ese
 bash .github/scripts/verify-project
 ```
 
-Lo script installa le dipendenze dal lockfile ed esegue lint e build. Il job `build` delle PR esegue anche `pnpm test:integration`, che copre `/api/health`. Per aggiungere l’esecuzione automatica dei test dei casi d’uso serve una PR del team. Vedi la [guida CI](ci.md).
+Lo script installa le dipendenze dal lockfile ed esegue lint e build. Il job obbligatorio `build` delle PR esegue anche `pnpm test` e fallisce quando fallisce un test della suite. Vedi la [guida CI](ci.md).
 
 ## 2. Apri l’issue con il modulo
 

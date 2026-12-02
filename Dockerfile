@@ -13,7 +13,7 @@ RUN pnpm install --frozen-lockfile --ignore-scripts
 COPY --chown=node:node tsconfig.json next.config.ts postcss.config.mjs eslint.config.mjs ./
 COPY --chown=node:node src/ ./src/
 COPY --chown=node:node public/ ./public/
-COPY --chown=node:node tests/integration/health.test.mjs ./tests/integration/
+COPY --chown=node:node tests/ ./tests/
 
 EXPOSE 3000
 CMD ["pnpm", "dev", "--hostname", "0.0.0.0"]

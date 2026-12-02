@@ -37,7 +37,7 @@ Esegui i comandi dalla radice della repository.
 | Cambiare la porta | `APP_PORT=3001` nel file `.env` | L'app risponde su [127.0.0.1:3001](http://127.0.0.1:3001). Il file `.env` è escluso da Git. |
 | Controllare i servizi | `docker compose ps` | Stato e salute di `web` e `mongodb`. |
 | Leggere i log | `docker compose logs --tail 100 web mongodb` | Ultime 100 righe di log di ciascun servizio. |
-| Eseguire build e test di integrazione | `docker compose run --build --rm -T web sh -c 'pnpm build && pnpm test:integration'` | Build di produzione e test di `/api/health` con il MongoDB di Compose. |
+| Eseguire build e test | `docker compose run --build --rm -T web sh -c 'pnpm build && pnpm test'` | Build di produzione e suite di test con il MongoDB di Compose. |
 | Costruire l'immagine come in CI | `docker build --tag mindcompanion-web:ci .` | Verifica il `Dockerfile` e i pattern di `.dockerignore`. |
 | Riapplicare schema e seed del database | `docker compose run --rm db-setup` | Aggiorna struttura e dati fittizi condivisi da `src/db/setup/`. Succede anche a ogni `docker compose up`. Dettagli nel [README del setup](src/db/setup/README.md). |
 | Ripartire con il database pulito | `docker compose run --rm db-setup node src/db/setup/applica.mjs --reset` | Cancella i dati locali e riapplica schema e seed. |
@@ -62,7 +62,7 @@ Installa pnpm con `npm install --global pnpm@10.33.2`. Dettagli nella
 | Eseguire il lint | `pnpm lint` | ESLint. |
 | Fare la build di produzione | `pnpm build` | Include il controllo dei tipi TypeScript. |
 | Avviare la build di produzione | `pnpm start` | Dopo `pnpm build`, su `localhost:3000`. |
-| Eseguire il test di integrazione | `pnpm test:integration` | Richiede `pnpm build` e un `MONGODB_URI` verso un database di test. Avvia Next.js sulla porta `3910`, modificabile con `HEALTH_TEST_PORT`. |
+| Eseguire la suite di test | `pnpm test` | I test d'integrazione richiedono `pnpm build` e un `MONGODB_URI` verso un database di test. |
 | Verificare come la CI | `bash .github/scripts/verify-project` | Installa le dipendenze, esegue lint e build. |
 | Controllare il diff | `git diff --check HEAD` | Per una PR già in commit: `git fetch origin`, poi `git diff --check origin/main...HEAD`. |
 | Controllare le vulnerabilità | `pnpm audit --audit-level high` | Fallisce per vulnerabilità alte o critiche. |
@@ -78,7 +78,7 @@ completa è in [Prima di aprire una pull request](docs/ci.md#prima-di-aprire-una
 | Aggiungere una route API | `src/app/api/<nome>/route.ts` | Chiama i metodi pubblici dei model per accedere ai dati. [`api/health`](src/app/api/health/route.ts) verifica direttamente la connessione a MongoDB. |
 | Connettersi a MongoDB | [`src/db/connect.ts`](src/db/connect.ts) | `connectDB()` legge `MONGODB_URI` e riusa la connessione aperta. Lancia un errore se la variabile manca o se MongoDB non risponde entro 3 secondi. |
 | Aggiungere un model Mongoose | `src/db/models/`, un file per model | Nome e campi dal class diagram. Segui il [README dei model](src/db/models/README.md). |
-| Consultare i test di integrazione | `tests/integration/` | `pnpm test:integration` esegue solo [`health.test.mjs`](tests/integration/health.test.mjs) con `node:test`. Per includere altri file serve modificare lo script in `package.json` con una PR del team. |
+| Eseguire i soli test d'integrazione | `pnpm test:integration` | Esegue con `node:test` i file di test sotto `tests/integration/`. |
 | Usare i componenti UI | `src/components/ui/` | Componenti shadcn configurati in [`components.json`](components.json). La utility `cn` è in `src/lib/utils.ts`. |
 | Aggiungere asset statici | `public/` | Serviti dalla radice del sito. |
 | Importare un modulo | `@/…` | L'alias `@/*` punta a `src/*`. |
@@ -129,7 +129,7 @@ revisore non produce il report o OAuth è scaduto, consulta
 
 | Quando | Cosa parte |
 | --- | --- |
-| PR aperta, riaperta, aggiornata o resa pronta per la revisione | Job `build` con Gitleaks, controlli Git e Python, Semgrep, audit delle dipendenze, lint, build, test di integrazione con un MongoDB temporaneo e build dell'immagine web. SonarCloud, se configurato, sulle PR interne verso `main`. |
+| PR aperta, riaperta, aggiornata o resa pronta per la revisione | Job `build` con Gitleaks, controlli Git e Python, Semgrep, audit delle dipendenze, lint, build, suite di test con un MongoDB temporaneo e build dell'immagine web. SonarCloud, se configurato, sulle PR interne verso `main`. |
 | Push su `main` | Analisi SonarCloud del ramo principale, se configurato. |
 | Ogni giorno alle 07:17, ora di Roma | Workflow [Audit giornaliero delle dipendenze](.github/workflows/dependency-audit.yml) sul ramo predefinito `main`. Gli esiti sono nella scheda **Actions**. |
 

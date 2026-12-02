@@ -21,8 +21,9 @@ importa e non contiene regole proprie.
 | `pnpm lint`                      | ESLint                                       |
 
 Un task è chiuso solo se `pnpm lint`, `pnpm build` e i test previsti passano.
-`pnpm test:integration` esegue il test di `/api/health` con `node:test`.
-La scelta di un runner per la suite applicativa richiede una decisione del team.
+`pnpm test` esegue con `node:test` i file `*.test.*` sotto `tests/` con estensioni
+JavaScript o TypeScript supportate da Node.js. `pnpm test:integration` limita
+l'esecuzione a `tests/integration/`. Un nuovo runner richiede una decisione del team.
 
 ## Commit
 
@@ -139,7 +140,7 @@ Mai committare `.env*` o token. Usa dati fittizi in esempi e fixture.
 
 - Il job `build` delle pull request esegue `pnpm audit --audit-level high`,
   `.github/scripts/verify-project` per installazione, lint e build, e
-  `pnpm test:integration` con MongoDB. L'audit giornaliero su `main` è un
+  `pnpm test` con MongoDB. L'audit giornaliero su `main` è un
   workflow separato. Dettagli nella [guida CI](docs/ci.md).
 - Prima del merge servono test eseguiti e revisione umana della PR da parte di
   un code owner diverso dall'autore.
