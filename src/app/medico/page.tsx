@@ -1,5 +1,11 @@
-import { AreaProvvisoria } from "@/components/AreaProvvisoria";
+import { ElencoPazientiPage } from "@/components/ElencoPazientiPage";
 
+// Pagina iniziale dell'area medico: VisualizzaElencoPazientiAssociati (RF_MD_3).
 export default function AreaMedicoPage() {
-  return <AreaProvvisoria titolo="Area medico" />;
+  return (
+    <ElencoPazientiPage
+      endpointApi="/api/doctor/patients"
+      percorsoBaseScheda="/medico/pazienti"
+    />
+  );
 }
