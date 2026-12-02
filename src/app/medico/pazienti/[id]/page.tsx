@@ -1,30 +1,15 @@
-import { Suspense } from "react";
-import { SchedaPazientePage } from "@/components/SchedaPazientePage";
-import { Skeleton } from "@/components/ui/skeleton";
+import { SchedaPazienteAssociatoPage } from "@/components/SchedaPazienteAssociatoPage";
 
-type ParametriPagina = { params: Promise<{ id: string }> };
-
-async function ContenutoScheda({ params }: ParametriPagina) {
-  const { id } = await params;
-
+// Scheda anagrafica del paziente associato al medico (RF_MD_3). Le azioni (andamento, piano di
+// stimolazione, questionari) le aggiungono i rispettivi requisiti.
+export default function SchedaPazienteMedicoPage({ params }: { params: Promise<{ id: string }> }) {
   return (
-    <SchedaPazientePage
-      pazienteId={id}
+    <SchedaPazienteAssociatoPage
+      params={params}
       endpointApiBase="/api/doctor/patients"
       percorsoElenco="/medico"
       percorsoBaseScheda="/medico/pazienti"
-      etichettaElenco="I miei pazienti"
       azioni={[]}
     />
-  );
-}
-
-// Scheda anagrafica del paziente associato (RF_MD_3). Le azioni (andamento, piano alimentare,
-// questionari) le aggiungono i rispettivi requisiti; l'API verifica l'associazione.
-export default function SchedaPazienteMedicoPage({ params }: ParametriPagina) {
-  return (
-    <Suspense fallback={<Skeleton className="h-52 w-full rounded-xl" />}>
-      <ContenutoScheda params={params} />
-    </Suspense>
   );
 }
