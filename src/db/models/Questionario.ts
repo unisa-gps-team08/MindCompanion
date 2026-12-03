@@ -7,6 +7,7 @@ import {
   type Model,
 } from "mongoose";
 import { cifra, decifra } from "@/db/crittografia";
+import { risposteVuote, type QuestionarioDaCompilare } from "@/lib/compilazioneQuestionario";
 import {
   STATI_QUESTIONARIO,
   TIPI_QUESTIONARIO,
@@ -186,4 +187,126 @@ export async function elencoQuestionari(
     .sort({ dataCreazione: -1 })
     .lean<DocumentoRiepilogo[]>();
   return documenti.map(mappaRiepilogo);
+}
+
+const PATTERN_OBJECT_ID = /^[0-9a-fA-F]{24}$/;
+const TIPO_INFORMATIVO: TipoQuestionario = "QUESTIONARIO_INFORMATIVO";
+
+// Questionario informativo che il destinatario può ancora compilare: inviato a lui, non completato.
+function filtroCompilabile(questionarioId: string, destinatarioId: string) {
+  return {
+    _id: new Types.ObjectId(questionarioId),
+    tipo: TIPO_INFORMATIVO,
+    destinatari: new Types.ObjectId(destinatarioId),
+    stato: "DA_COMPLETARE" as const,
+  };
+}
+
+const sonoIdValidi = (...id: string[]) => id.every((valore) => PATTERN_OBJECT_ID.test(valore));
+
+/**
+ * leggiQuestionarioDestinatario (RF_TT_8): domande e ultima bozza decifrata, oppure le risposte
+ * inviate se il questionario è già COMPLETATO. Restituisce null se l'id non è valido, il
+ * questionario non esiste, non è informativo, non è stato inviato o l'utente non è tra i
+ * destinatari: il chiamante risponde 403 in tutti questi casi, senza distinguerli.
+ */
+export async function leggiQuestionarioDestinatario(
+  questionarioId: string,
+  destinatarioId: string,
+): Promise<QuestionarioDaCompilare | null> {
+  if (!sonoIdValidi(questionarioId, destinatarioId)) return null;
+
+  const documento = await Questionario.findOne({
+    _id: new Types.ObjectId(questionarioId),
+    tipo: TIPO_INFORMATIVO,
+    destinatari: new Types.ObjectId(destinatarioId),
+    stato: { $in: ["DA_COMPLETARE", "COMPLETATO"] },
+  });
+  if (!documento) return null;
+
+  const domande = Array.from(documento.domande, (domanda) => ({
+    testo: domanda.testo,
+    obbligatoria: domanda.obbligatoria,
+    ...(domanda.opzioni && domanda.opzioni.length > 0 ? { opzioni: Array.from(domanda.opzioni) } : {}),
+  }));
+  // I getter decifrano le risposte in lettura (RNF_FUN_4).
+  const salvate = documento.stato === "COMPLETATO" ? documento.risposte : documento.bozzaRisposte;
+  const risposte = salvate ? Array.from(salvate) : [];
+  // Una bozza più corta delle domande (o assente) si completa con risposte vuote.
+  const base = risposteVuote(domande);
+
+  return {
+    id: documento._id.toString(),
+    pazienteId: documento.paziente.toString(),
+    stato: documento.stato as StatoQuestionario,
+    domande,
+    risposte: base.map((vuota, indice) => risposte[indice] ?? vuota),
+    dataInvio: documento.dataInvio ? documento.dataInvio.toISOString() : null,
+    dataCompletamento: documento.dataCompletamento ? documento.dataCompletamento.toISOString() : null,
+  };
+}
+
+/**
+ * elencoQuestionariDestinatario (RF_TT_8): questionari informativi del paziente inviati al
+ * destinatario, dal più recente. Come l'elenco del medico, non legge risposte né bozza.
+ */
+export async function elencoQuestionariDestinatario(
+  destinatarioId: string,
+  pazienteId: string,
+): Promise<RiepilogoQuestionario[]> {
+  if (!sonoIdValidi(destinatarioId, pazienteId)) return [];
+
+  const documenti = await Questionario.find({
+    paziente: new Types.ObjectId(pazienteId),
+    tipo: TIPO_INFORMATIVO,
+    destinatari: new Types.ObjectId(destinatarioId),
+    stato: { $in: ["DA_COMPLETARE", "COMPLETATO"] },
+  })
+    .select("stato domande dataCreazione dataInvio dataCompletamento")
+    .sort({ dataInvio: -1 })
+    .lean<DocumentoRiepilogo[]>();
+  return documenti.map(mappaRiepilogo);
+}
+
+/**
+ * salvaBozzaRisposte (RF_TT_8, passi 5.a1-5.a2): salva le risposte cifrate come bozza; lo stato
+ * resta DA_COMPLETARE. Restituisce false se il questionario non è più compilabile, per esempio
+ * perché è stato completato nel frattempo. Le risposte si cifrano qui in modo esplicito: cifra()
+ * non cifra due volte, quindi il setter dello schema, se interviene, non cambia il risultato.
+ */
+export async function salvaBozzaRisposte(
+  questionarioId: string,
+  destinatarioId: string,
+  risposte: string[],
+): Promise<boolean> {
+  if (!sonoIdValidi(questionarioId, destinatarioId)) return false;
+
+  const esito = await Questionario.updateOne(filtroCompilabile(questionarioId, destinatarioId), {
+    $set: { bozzaRisposte: risposte.map((risposta) => cifra(risposta)) },
+  });
+  return esito.matchedCount === 1;
+}
+
+/**
+ * completaQuestionario (RF_TT_8, passi 6-7; statechart: Da completare → Completato): salva le
+ * risposte cifrate, imposta stato COMPLETATO e data di completamento ed elimina la bozza.
+ * L'aggiornamento è condizionato allo stato DA_COMPLETARE: con due invii contemporanei vince
+ * uno solo, l'altro riceve false e il chiamante risponde 409 (6.a1-6.a2).
+ */
+export async function completaQuestionario(
+  questionarioId: string,
+  destinatarioId: string,
+  risposte: string[],
+): Promise<boolean> {
+  if (!sonoIdValidi(questionarioId, destinatarioId)) return false;
+
+  const esito = await Questionario.updateOne(filtroCompilabile(questionarioId, destinatarioId), {
+    $set: {
+      risposte: risposte.map((risposta) => cifra(risposta)),
+      stato: "COMPLETATO",
+      dataCompletamento: new Date(),
+    },
+    $unset: { bozzaRisposte: "" },
+  });
+  return esito.modifiedCount === 1;
 }
