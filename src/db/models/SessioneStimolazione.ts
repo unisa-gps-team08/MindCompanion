@@ -21,7 +21,11 @@ import {
   salvaRisposteConfermate,
   type RispostaAvanzamentoInput,
 } from "../sessioneStimolazione/comandi";
-import { completa, riprendi, sospendi } from "../sessioneStimolazione/transizioni";
+import {
+  completa,
+  riprendi,
+  sospendi,
+} from "../sessioneStimolazione/transizioni";
 import {
   LIVELLI_AIUTO,
   type LivelloAiuto,
@@ -98,7 +102,11 @@ export async function getChiaviRecenti(
   pazienteId: string,
   numeroSessioni = 5,
 ): Promise<string[]> {
-  if (!isObjectIdValido(pazienteId) || !Number.isInteger(numeroSessioni) || numeroSessioni <= 0) {
+  if (
+    !isObjectIdValido(pazienteId) ||
+    !Number.isInteger(numeroSessioni) ||
+    numeroSessioni <= 0
+  ) {
     return [];
   }
 
@@ -130,7 +138,11 @@ export async function getPrestazioniRecenti(
   pazienteId: string,
   numeroSessioni = 5,
 ): Promise<PrestazioniPerArea> {
-  if (!isObjectIdValido(pazienteId) || !Number.isInteger(numeroSessioni) || numeroSessioni <= 0) {
+  if (
+    !isObjectIdValido(pazienteId) ||
+    !Number.isInteger(numeroSessioni) ||
+    numeroSessioni <= 0
+  ) {
     return { MEMORIA: 0.5, ATTENZIONE: 0.5, LINGUAGGIO: 0.5 };
   }
 

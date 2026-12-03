@@ -34,7 +34,8 @@ function validaDataOra(valore: unknown): Date {
   if (!(valore instanceof Date) && typeof valore !== "string") {
     throw new Error("La data e ora della risposta non è valida.");
   }
-  const data = valore instanceof Date ? new Date(valore.getTime()) : new Date(valore);
+  const data =
+    valore instanceof Date ? new Date(valore.getTime()) : new Date(valore);
   if (Number.isNaN(data.getTime())) {
     throw new Error("La data e ora della risposta non è valida.");
   }
@@ -42,7 +43,9 @@ function validaDataOra(valore: unknown): Date {
 }
 
 /** Valida e normalizza una `RispostaEsercizio` in ingresso prima della cifratura o elaborazione. */
-export function normalizzaRispostaInput(input: RispostaEsercizioInput): RispostaEsercizio {
+export function normalizzaRispostaInput(
+  input: RispostaEsercizioInput,
+): RispostaEsercizio {
   if (typeof input.rispostaData !== "string") {
     throw new Error("Il campo rispostaData deve essere una stringa.");
   }
@@ -92,7 +95,9 @@ export function cifraPunteggio(valore: unknown): string | null | undefined {
   }
   const numero = typeof valore === "number" ? valore : Number(valore);
   if (!Number.isFinite(numero) || numero < 0 || numero > 100) {
-    throw new Error("Punteggio di sessione non valido: deve essere compreso tra 0 e 100.");
+    throw new Error(
+      "Punteggio di sessione non valido: deve essere compreso tra 0 e 100.",
+    );
   }
   return cifra(String(numero));
 }
@@ -144,7 +149,9 @@ export function decifraRispostaEsercizio(valore: unknown): RispostaEsercizio {
 }
 
 /** Setter Mongoose per `esercizi.risposte`: cifra ogni risposta in stringa AES-256. */
-export function cifraListaRisposte(valori: unknown): string[] | null | undefined {
+export function cifraListaRisposte(
+  valori: unknown,
+): string[] | null | undefined {
   if (valori == null) return valori as null | undefined;
   if (!Array.isArray(valori)) {
     throw new Error("Elenco risposte non valido.");

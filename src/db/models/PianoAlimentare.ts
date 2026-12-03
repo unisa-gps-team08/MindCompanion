@@ -1,4 +1,10 @@
-import { Schema, model, models, type InferSchemaType, type Model } from "mongoose";
+import {
+  Schema,
+  model,
+  models,
+  type InferSchemaType,
+  type Model,
+} from "mongoose";
 import { cifra, decifra } from "@/db/crittografia";
 import {
   GIORNI_SETTIMANA,
@@ -30,7 +36,10 @@ function decifraLista(valori: string[] | null | undefined) {
   return valori == null ? valori : Array.from(valori, decifra);
 }
 
-const OPZIONI_GETTER = { toJSON: { getters: true }, toObject: { getters: true } };
+const OPZIONI_GETTER = {
+  toJSON: { getters: true },
+  toObject: { getters: true },
+};
 
 /** Pasto: composizione di PianoAlimentare, incorporato nel documento del piano. */
 const pastoSchema = new Schema(
@@ -46,11 +55,24 @@ const pastoSchema = new Schema(
 const pianoAlimentareSchema = new Schema(
   {
     // unique: al massimo un piano alimentare per paziente (associazione segue 0..1).
-    paziente: { type: Schema.Types.ObjectId, ref: "Paziente", required: true, unique: true },
+    paziente: {
+      type: Schema.Types.ObjectId,
+      ref: "Paziente",
+      required: true,
+      unique: true,
+    },
     dataCreazione: { type: Date, required: true, default: Date.now },
     dataUltimaModifica: { type: Date, default: null },
-    raccomandazioniIdriche: { type: String, set: cifraTesto, get: decifraTesto },
-    raccomandazioniNutrizionali: { type: String, set: cifraTesto, get: decifraTesto },
+    raccomandazioniIdriche: {
+      type: String,
+      set: cifraTesto,
+      get: decifraTesto,
+    },
+    raccomandazioniNutrizionali: {
+      type: String,
+      set: cifraTesto,
+      get: decifraTesto,
+    },
     pasti: {
       type: [pastoSchema],
       validate: {
@@ -104,8 +126,12 @@ export async function leggiPianoAlimentare(
   return {
     id: documento._id.toString(),
     dataCreazione: piano.dataCreazione.toISOString(),
-    dataUltimaModifica: piano.dataUltimaModifica ? piano.dataUltimaModifica.toISOString() : null,
-    ...(piano.raccomandazioniIdriche ? { raccomandazioniIdriche: piano.raccomandazioniIdriche } : {}),
+    dataUltimaModifica: piano.dataUltimaModifica
+      ? piano.dataUltimaModifica.toISOString()
+      : null,
+    ...(piano.raccomandazioniIdriche
+      ? { raccomandazioniIdriche: piano.raccomandazioniIdriche }
+      : {}),
     ...(piano.raccomandazioniNutrizionali
       ? { raccomandazioniNutrizionali: piano.raccomandazioniNutrizionali }
       : {}),

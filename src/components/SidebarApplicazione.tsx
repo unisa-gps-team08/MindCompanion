@@ -17,10 +17,7 @@ import {
 } from "@/components/ui/sidebar";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getAreaRuolo } from "@/lib/aree";
-import {
-  VOCI_MENU_PER_RUOLO,
-  type ProfiloUtente,
-} from "@/lib/navigazione";
+import { VOCI_MENU_PER_RUOLO, type ProfiloUtente } from "@/lib/navigazione";
 import { cn } from "@/lib/utils";
 
 type SidebarApplicazioneProps = ComponentProps<typeof Sidebar> & {
@@ -28,7 +25,11 @@ type SidebarApplicazioneProps = ComponentProps<typeof Sidebar> & {
   inCaricamento: boolean;
 };
 
-const LARGHEZZE_SKELETON = ["max-w-[75%]", "max-w-[60%]", "max-w-[85%]"] as const;
+const LARGHEZZE_SKELETON = [
+  "max-w-[75%]",
+  "max-w-[60%]",
+  "max-w-[85%]",
+] as const;
 
 // Skeleton deterministico: evita SidebarMenuSkeleton (che usa Math.random) con cacheComponents attivo.
 function RigaMenuSkeleton({ larghezza }: { larghezza: string }) {

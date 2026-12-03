@@ -27,11 +27,21 @@ type ConteggiPerArea = Record<AreaCognitiva, number>;
  * Controlla livello e numero di esercizi del piano (RF_MD_1).
  * Lancia `ErroreGenerazione("PARAMETRI_NON_VALIDI")` se non sono interi ammessi.
  */
-export function validaParametri(livello: number, numero: number): asserts livello is Livello {
+export function validaParametri(
+  livello: number,
+  numero: number,
+): asserts livello is Livello {
   if (!(LIVELLI as readonly number[]).includes(livello)) {
-    throw new ErroreGenerazione("PARAMETRI_NON_VALIDI", "Il livello deve essere un intero da 1 a 5.");
+    throw new ErroreGenerazione(
+      "PARAMETRI_NON_VALIDI",
+      "Il livello deve essere un intero da 1 a 5.",
+    );
   }
-  if (!Number.isInteger(numero) || numero < NUMERO_ESERCIZI_MIN || numero > NUMERO_ESERCIZI_MAX) {
+  if (
+    !Number.isInteger(numero) ||
+    numero < NUMERO_ESERCIZI_MIN ||
+    numero > NUMERO_ESERCIZI_MAX
+  ) {
     throw new ErroreGenerazione(
       "PARAMETRI_NON_VALIDI",
       `Il numero di esercizi deve essere un intero da ${NUMERO_ESERCIZI_MIN} a ${NUMERO_ESERCIZI_MAX}.`,
@@ -40,9 +50,13 @@ export function validaParametri(livello: number, numero: number): asserts livell
 }
 
 /** Accuratezza di un'area tra 0 e 1; 0,5 se manca o non è un numero valido. */
-function prestazione(prestazioni: PrestazioniPerArea | undefined, area: AreaCognitiva): number {
+function prestazione(
+  prestazioni: PrestazioniPerArea | undefined,
+  area: AreaCognitiva,
+): number {
   const valore = prestazioni?.[area];
-  if (valore === undefined || !Number.isFinite(valore)) return PRESTAZIONE_NEUTRA;
+  if (valore === undefined || !Number.isFinite(valore))
+    return PRESTAZIONE_NEUTRA;
   return Math.min(1, Math.max(0, valore));
 }
 
@@ -55,7 +69,10 @@ function areaEstrema(
   let scelta: AreaCognitiva | undefined;
   for (const area of AREE_COGNITIVE) {
     if (!ammessa(area)) continue;
-    if (scelta === undefined || (piuAlto ? valori[area] > valori[scelta] : valori[area] < valori[scelta])) {
+    if (
+      scelta === undefined ||
+      (piuAlto ? valori[area] > valori[scelta] : valori[area] < valori[scelta])
+    ) {
       scelta = area;
     }
   }
@@ -66,10 +83,17 @@ function areaEstrema(
  * Quote per area con il metodo dei resti maggiori: peso 1,5 − p, almeno 1 prova per area,
  * nessuna area oltre ceil(n / 2). Senza prestazioni: n = 10 → 4/3/3, n = 5 → 2/2/1.
  */
-function calcolaQuote(numero: number, prestazioni: PrestazioniPerArea | undefined): ConteggiPerArea {
+function calcolaQuote(
+  numero: number,
+  prestazioni: PrestazioniPerArea | undefined,
+): ConteggiPerArea {
   const pesi = {} as ConteggiPerArea;
-  for (const area of AREE_COGNITIVE) pesi[area] = 1.5 - prestazione(prestazioni, area);
-  const totalePesi = AREE_COGNITIVE.reduce((somma, area) => somma + pesi[area], 0);
+  for (const area of AREE_COGNITIVE)
+    pesi[area] = 1.5 - prestazione(prestazioni, area);
+  const totalePesi = AREE_COGNITIVE.reduce(
+    (somma, area) => somma + pesi[area],
+    0,
+  );
 
   const quote = {} as ConteggiPerArea;
   const resti = {} as ConteggiPerArea;
@@ -79,7 +103,8 @@ function calcolaQuote(numero: number, prestazioni: PrestazioniPerArea | undefine
     resti[area] = esatta - quote[area];
   }
 
-  let daAssegnare = numero - AREE_COGNITIVE.reduce((somma, area) => somma + quote[area], 0);
+  let daAssegnare =
+    numero - AREE_COGNITIVE.reduce((somma, area) => somma + quote[area], 0);
   const assegnate = new Set<AreaCognitiva>();
   while (daAssegnare > 0) {
     const area = areaEstrema(resti, (a) => !assegnate.has(a), true);
@@ -92,7 +117,11 @@ function calcolaQuote(numero: number, prestazioni: PrestazioniPerArea | undefine
   const massimo = Math.ceil(numero / 2);
   for (const area of AREE_COGNITIVE) {
     while (quote[area] < 1) {
-      const donatrice = areaEstrema(quote, (a) => a !== area && quote[a] > 1, true);
+      const donatrice = areaEstrema(
+        quote,
+        (a) => a !== area && quote[a] > 1,
+        true,
+      );
       if (donatrice === undefined) break;
       quote[donatrice]--;
       quote[area]++;
@@ -100,7 +129,11 @@ function calcolaQuote(numero: number, prestazioni: PrestazioniPerArea | undefine
   }
   for (const area of AREE_COGNITIVE) {
     while (quote[area] > massimo) {
-      const ricevente = areaEstrema(quote, (a) => a !== area && quote[a] < massimo, false);
+      const ricevente = areaEstrema(
+        quote,
+        (a) => a !== area && quote[a] < massimo,
+        false,
+      );
       if (ricevente === undefined) break;
       quote[area]--;
       quote[ricevente]++;
@@ -126,7 +159,10 @@ export function calcolaObiettivi(
   validaParametri(livello, numero);
   const difficolta = {} as ConteggiPerArea;
   for (const area of AREE_COGNITIVE) {
-    difficolta[area] = difficoltaObiettivo(livello, prestazione(prestazioni, area));
+    difficolta[area] = difficoltaObiettivo(
+      livello,
+      prestazione(prestazioni, area),
+    );
   }
   return { quote: calcolaQuote(numero, prestazioni), difficolta };
 }
@@ -135,12 +171,22 @@ export function calcolaObiettivi(
  * Vero se i conteggi rimasti si possono mettere in fila senza due aree uguali vicine,
  * sapendo che il primo non può essere dell'area `precedente`.
  */
-function ordinabile(conteggi: ConteggiPerArea, precedente: AreaCognitiva | undefined): boolean {
-  const totale = AREE_COGNITIVE.reduce((somma, area) => somma + conteggi[area], 0);
+function ordinabile(
+  conteggi: ConteggiPerArea,
+  precedente: AreaCognitiva | undefined,
+): boolean {
+  const totale = AREE_COGNITIVE.reduce(
+    (somma, area) => somma + conteggi[area],
+    0,
+  );
   const massimo = Math.max(...AREE_COGNITIVE.map((area) => conteggi[area]));
   if (massimo > Math.ceil(totale / 2)) return false;
   // Con un totale dispari l'area più numerosa deve aprire la fila: non può essere la precedente.
-  return !(precedente && totale % 2 === 1 && conteggi[precedente] === (totale + 1) / 2);
+  return !(
+    precedente &&
+    totale % 2 === 1 &&
+    conteggi[precedente] === (totale + 1) / 2
+  );
 }
 
 /**
@@ -154,7 +200,8 @@ export function ordinaSessione(
 ): EsercizioGenerato[] {
   const rimasti = [...esercizi];
   const conteggi = {} as ConteggiPerArea;
-  for (const area of AREE_COGNITIVE) conteggi[area] = rimasti.filter((e) => e.area === area).length;
+  for (const area of AREE_COGNITIVE)
+    conteggi[area] = rimasti.filter((e) => e.area === area).length;
 
   const ordinati: EsercizioGenerato[] = [];
   const estrai = (indice: number) => {
@@ -165,7 +212,11 @@ export function ordinaSessione(
 
   // Riscaldamento: il più facile tra quelli che lasciano ordinabile il resto della sessione.
   const candidati = rimasti
-    .map((esercizio, indice) => ({ indice, stima: stimaDifficolta(esercizio), area: esercizio.area }))
+    .map((esercizio, indice) => ({
+      indice,
+      stima: stimaDifficolta(esercizio),
+      area: esercizio.area,
+    }))
     .filter(({ area }) => {
       const dopo = { ...conteggi, [area]: conteggi[area] - 1 };
       return ordinabile(dopo, area);

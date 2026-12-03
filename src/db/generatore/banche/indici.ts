@@ -21,40 +21,65 @@ type Indici = {
 
 let indici: Indici | undefined;
 
-function antenati(id: string, categorie: ReadonlyMap<string, Categoria>): string[] {
+function antenati(
+  id: string,
+  categorie: ReadonlyMap<string, Categoria>,
+): string[] {
   const catena: string[] = [];
-  for (let corrente = categorie.get(id); corrente; corrente = corrente.padre ? categorie.get(corrente.padre) : undefined) {
+  for (
+    let corrente = categorie.get(id);
+    corrente;
+    corrente = corrente.padre ? categorie.get(corrente.padre) : undefined
+  ) {
     catena.push(corrente.id);
   }
   return catena;
 }
 
 function costruisciIndici(): Indici {
-  const categorie = new Map<string, Categoria>(CATEGORIE.map((categoria) => [categoria.id, categoria]));
-  const categoriePerNome = new Map<string, Categoria>(CATEGORIE.map((categoria) => [normalizza(categoria.nome), categoria]));
-  const parole = new Map(PAROLE.map((parola) => [normalizza(parola.parola), parola]));
+  const categorie = new Map<string, Categoria>(
+    CATEGORIE.map((categoria) => [categoria.id, categoria]),
+  );
+  const categoriePerNome = new Map<string, Categoria>(
+    CATEGORIE.map((categoria) => [normalizza(categoria.nome), categoria]),
+  );
+  const parole = new Map(
+    PAROLE.map((parola) => [normalizza(parola.parola), parola]),
+  );
   const conAntenati = new Map(
-    PAROLE.map((parola) => [parola.parola, new Set(parola.categorie.flatMap((id) => antenati(id, categorie)))]),
+    PAROLE.map((parola) => [
+      parola.parola,
+      new Set(parola.categorie.flatMap((id) => antenati(id, categorie))),
+    ]),
   );
   const paroleDiCategoria = new Map<string, Parola[]>();
   for (const parola of PAROLE) {
-    for (const id of parola.categorie) paroleDiCategoria.set(id, [...(paroleDiCategoria.get(id) ?? []), parola]);
+    for (const id of parola.categorie)
+      paroleDiCategoria.set(id, [...(paroleDiCategoria.get(id) ?? []), parola]);
   }
   const gruppi = new Map(GRUPPI_SINONIMI.map((gruppo) => [gruppo.id, gruppo]));
   const gruppiPerParola = new Map(
-    GRUPPI_SINONIMI.flatMap((gruppo) => gruppo.parole.map((parola) => [normalizza(parola), gruppo] as const)),
+    GRUPPI_SINONIMI.flatMap((gruppo) =>
+      gruppo.parole.map((parola) => [normalizza(parola), gruppo] as const),
+    ),
   );
   const contrari = new Map<string, GruppoSinonimi[]>();
   for (const { gruppoA, gruppoB } of CONTRARI) {
     const [primo, secondo] = [gruppi.get(gruppoA), gruppi.get(gruppoB)];
-    if (!primo || !secondo) throw new Error(`Coppia di contrari con un gruppo inesistente: ${gruppoA}, ${gruppoB}`);
+    if (!primo || !secondo)
+      throw new Error(
+        `Coppia di contrari con un gruppo inesistente: ${gruppoA}, ${gruppoB}`,
+      );
     contrari.set(primo.id, [...(contrari.get(primo.id) ?? []), secondo]);
     contrari.set(secondo.id, [...(contrari.get(secondo.id) ?? []), primo]);
   }
   const proverbiPerPrefisso = new Map<string, Proverbio[]>();
   for (const proverbio of PROVERBI) {
     const chiave = normalizza(proverbio.prefisso);
-    proverbiPerPrefisso.set(chiave, [...(proverbiPerPrefisso.get(chiave) ?? []), proverbio]);
+    proverbiPerPrefisso.set(chiave, [
+      ...(proverbiPerPrefisso.get(chiave) ?? []),
+      proverbio,
+    ]);
   }
   return {
     categorie,
@@ -93,7 +118,9 @@ export function sottocategorie(): Categoria[] {
 /** Sottocategorie con lo stesso padre, esclusa quella indicata. */
 export function sorelle(id: string): Categoria[] {
   const padre = categoria(id).padre;
-  return sottocategorie().filter((altra) => altra.padre === padre && altra.id !== id);
+  return sottocategorie().filter(
+    (altra) => altra.padre === padre && altra.id !== id,
+  );
 }
 
 /** Area (categoria senza padre) a cui appartiene la categoria. */
@@ -119,7 +146,11 @@ export function radiciDi(parola: Parola): Set<string> {
 }
 
 /** Parole di una sottocategoria con familiarità compresa tra `minima` e `massima`. */
-export function paroleDi(id: IdCategoria | string, minima: Familiarita, massima: Familiarita): Parola[] {
+export function paroleDi(
+  id: IdCategoria | string,
+  minima: Familiarita,
+  massima: Familiarita,
+): Parola[] {
   return (leggiIndici().paroleDiCategoria.get(id) ?? []).filter(
     (parola) => parola.familiarita >= minima && parola.familiarita <= massima,
   );

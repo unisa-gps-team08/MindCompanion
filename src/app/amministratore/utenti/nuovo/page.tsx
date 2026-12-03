@@ -10,7 +10,10 @@ export default function InserisciUtentePage() {
         className="print:hidden"
         titolo="Aggiungi nuovo utente"
         descrizione="Inserisci i dati anagrafici e il ruolo. La password temporanea la genera il sistema."
-        indietro={{ href: "/amministratore", etichetta: "Torna all'area amministratore" }}
+        indietro={{
+          href: "/amministratore",
+          etichetta: "Torna all'area amministratore",
+        }}
       />
       <InserisciUtenteForm />
     </section>

@@ -11,15 +11,22 @@ export type GruppoSinonimi = {
   parteDelDiscorso: ParteDelDiscorso;
 };
 
-const gruppo = (familiarita: Familiarita, parteDelDiscorso: ParteDelDiscorso, ...parole: string[]): GruppoSinonimi => ({
+const gruppo = (
+  familiarita: Familiarita,
+  parteDelDiscorso: ParteDelDiscorso,
+  ...parole: string[]
+): GruppoSinonimi => ({
   id: parole[0].toUpperCase(),
   parole,
   familiarita,
   parteDelDiscorso,
 });
-const aggettivo = (familiarita: Familiarita, ...parole: string[]) => gruppo(familiarita, "AGGETTIVO", ...parole);
-const verbo = (familiarita: Familiarita, ...parole: string[]) => gruppo(familiarita, "VERBO", ...parole);
-const nome = (familiarita: Familiarita, ...parole: string[]) => gruppo(familiarita, "NOME", ...parole);
+const aggettivo = (familiarita: Familiarita, ...parole: string[]) =>
+  gruppo(familiarita, "AGGETTIVO", ...parole);
+const verbo = (familiarita: Familiarita, ...parole: string[]) =>
+  gruppo(familiarita, "VERBO", ...parole);
+const nome = (familiarita: Familiarita, ...parole: string[]) =>
+  gruppo(familiarita, "NOME", ...parole);
 
 export const GRUPPI_SINONIMI: readonly GruppoSinonimi[] = [
   // Aggettivi

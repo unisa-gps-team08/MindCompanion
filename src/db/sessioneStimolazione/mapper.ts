@@ -7,7 +7,11 @@ import type {
   TipoEsercizio,
 } from "@/db/generatore/tipi";
 import type { StatoSessione } from "@/lib/andamento";
-import { decifraPunteggio, type RispostaEsercizio, type RispostaEsercizioInput } from "./crittografiaSessione";
+import {
+  decifraPunteggio,
+  type RispostaEsercizio,
+  type RispostaEsercizioInput,
+} from "./crittografiaSessione";
 import {
   SessioneStimolazione,
   leggiRisposteSubdocumento,

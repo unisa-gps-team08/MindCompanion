@@ -4,7 +4,18 @@
   "validatore": {
     "$jsonSchema": {
       "bsonType": "object",
-      "required": ["nome", "indirizzo", "comune", "provincia", "regione", "telefono", "email", "fonte", "dataUltimaVerifica", "amministratore"],
+      "required": [
+        "nome",
+        "indirizzo",
+        "comune",
+        "provincia",
+        "regione",
+        "telefono",
+        "email",
+        "fonte",
+        "dataUltimaVerifica",
+        "amministratore"
+      ],
       "properties": {
         "nome": { "bsonType": "string", "minLength": 1 },
         "indirizzo": { "bsonType": "string", "minLength": 1 },

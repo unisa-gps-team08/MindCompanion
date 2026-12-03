@@ -31,12 +31,16 @@ export function ElencoUtentiPage() {
   const [inCaricamento, setInCaricamento] = useState(true);
   const [errore, setErrore] = useState<string | null>(null);
   const [tentativo, setTentativo] = useState(0);
-  const [utenteDaEliminare, setUtenteDaEliminare] = useState<UtenteAnagrafico | null>(null);
+  const [utenteDaEliminare, setUtenteDaEliminare] =
+    useState<UtenteAnagrafico | null>(null);
   const [toast, setToast] = useState<DatiToast | null>(null);
 
   // Debounce della ricerca testuale per evitare una chiamata API a ogni singolo carattere.
   useEffect(() => {
-    const timer = window.setTimeout(() => setSearchApplicata(search), RITARDO_RICERCA_MS);
+    const timer = window.setTimeout(
+      () => setSearchApplicata(search),
+      RITARDO_RICERCA_MS,
+    );
     return () => window.clearTimeout(timer);
   }, [search]);
 
@@ -53,19 +57,26 @@ export function ElencoUtentiPage() {
       });
 
       try {
-        const risposta = await fetch(`/api/admin/users?${parametri.toString()}`, {
-          cache: "no-store",
-          signal: controller.signal,
-        });
+        const risposta = await fetch(
+          `/api/admin/users?${parametri.toString()}`,
+          {
+            cache: "no-store",
+            signal: controller.signal,
+          },
+        );
 
         if (risposta.status === 401) {
           router.replace("/login");
           return;
         }
 
-        const dati = (await risposta.json().catch(() => ({}))) as RispostaElencoUtenti;
+        const dati = (await risposta
+          .json()
+          .catch(() => ({}))) as RispostaElencoUtenti;
         if (!risposta.ok || !Array.isArray(dati.utenti)) {
-          setErrore(dati.errore ?? "Impossibile caricare l'elenco degli utenti.");
+          setErrore(
+            dati.errore ?? "Impossibile caricare l'elenco degli utenti.",
+          );
           setInCaricamento(false);
           return;
         }
@@ -74,7 +85,9 @@ export function ElencoUtentiPage() {
         setInCaricamento(false);
       } catch (err: unknown) {
         if (err instanceof DOMException && err.name === "AbortError") return;
-        setErrore("Servizio non raggiungibile, controlla la connessione e riprova.");
+        setErrore(
+          "Servizio non raggiungibile, controlla la connessione e riprova.",
+        );
         setInCaricamento(false);
       }
     }
@@ -106,7 +119,10 @@ export function ElencoUtentiPage() {
     });
   }
 
-  function gestisciUtenteNonTrovato(nonTrovato: UtenteAnagrafico, messaggio: string) {
+  function gestisciUtenteNonTrovato(
+    nonTrovato: UtenteAnagrafico,
+    messaggio: string,
+  ) {
     setUtenteDaEliminare(null);
     setUtenti((precedenti) => precedenti.filter((u) => u.id !== nonTrovato.id));
     setTentativo((precedente) => precedente + 1);
@@ -118,7 +134,9 @@ export function ElencoUtentiPage() {
   return (
     <section className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-5">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Elenco utenti</h1>
+        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+          Elenco utenti
+        </h1>
         <div className="flex flex-wrap items-center gap-3">
           <Link
             href="/amministratore/utenti/associazioni"
@@ -135,9 +153,14 @@ export function ElencoUtentiPage() {
         </div>
       </div>
 
-      <section aria-label="Ricerca e filtro utenti" className="flex flex-col gap-3 sm:flex-row">
+      <section
+        aria-label="Ricerca e filtro utenti"
+        className="flex flex-col gap-3 sm:flex-row"
+      >
         <label className="flex-1">
-          <span className="sr-only">Cerca per nome, cognome, codice fiscale o e-mail</span>
+          <span className="sr-only">
+            Cerca per nome, cognome, codice fiscale o e-mail
+          </span>
           <input
             type="search"
             value={search}

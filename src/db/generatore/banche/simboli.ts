@@ -20,7 +20,17 @@ export const VOCI_SIMBOLI: readonly VoceSimbolo[] = [
   { simbolo: "◆" },
 ];
 
-export const SIMBOLI: readonly string[] = VOCI_SIMBOLI.map((voce) => voce.simbolo);
+export const SIMBOLI: readonly string[] = VOCI_SIMBOLI.map(
+  (voce) => voce.simbolo,
+);
 
 /** Segni ammessi nei testi oltre ai simboli: valuta e operazioni dei calcoli quotidiani. */
-export const SEGNI_AMMESSI: readonly string[] = ["€", "+", "−", "×", "=", "<", ">"];
+export const SEGNI_AMMESSI: readonly string[] = [
+  "€",
+  "+",
+  "−",
+  "×",
+  "=",
+  "<",
+  ">",
+];

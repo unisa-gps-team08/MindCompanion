@@ -5,18 +5,30 @@
   "validatore": {
     "$jsonSchema": {
       "bsonType": "object",
-      "required": ["paziente", "data", "stato", "livelloDifficolta", "esercizi"],
+      "required": [
+        "paziente",
+        "data",
+        "stato",
+        "livelloDifficolta",
+        "esercizi"
+      ],
       "properties": {
         "paziente": { "bsonType": "objectId" },
         "piano": { "bsonType": ["objectId", "null"] },
         "data": { "bsonType": "date" },
-        "stato": { "enum": ["IN_SVOLGIMENTO", "SOSPESA", "COMPLETATA", "INTERROTTA"] },
+        "stato": {
+          "enum": ["IN_SVOLGIMENTO", "SOSPESA", "COMPLETATA", "INTERROTTA"]
+        },
         "punteggio": {
           "bsonType": ["string", "null"],
           "pattern": "^enc:v1:",
           "description": "Dato sanitario cifrato con AES-256 (null se la sessione non è completata)."
         },
-        "livelloDifficolta": { "bsonType": "number", "minimum": 1, "maximum": 5 },
+        "livelloDifficolta": {
+          "bsonType": "number",
+          "minimum": 1,
+          "maximum": 5
+        },
         "esercizi": {
           "bsonType": "array",
           "minItems": 5,
@@ -54,7 +66,11 @@
                   "SEQUENZA_CIFRE"
                 ]
               },
-              "livelloDifficolta": { "bsonType": "number", "minimum": 1, "maximum": 5 },
+              "livelloDifficolta": {
+                "bsonType": "number",
+                "minimum": 1,
+                "maximum": 5
+              },
               "quesito": { "bsonType": "string" },
               "stimolo": { "bsonType": "string" },
               "memorizzazione": {

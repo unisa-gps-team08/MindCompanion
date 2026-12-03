@@ -104,14 +104,21 @@ export function ListaPazienti({
                 className="px-4 py-10 text-center whitespace-normal text-muted-foreground"
               >
                 <div className="mx-auto flex max-w-md flex-col items-center gap-3">
-                  <Users aria-hidden="true" className="size-6 text-muted-foreground/80" />
+                  <Users
+                    aria-hidden="true"
+                    className="size-6 text-muted-foreground/80"
+                  />
                   <p className="text-sm">
                     {haRicercaAttiva
                       ? "Nessun paziente associato corrisponde ai criteri di ricerca."
                       : messaggioVuoto}
                   </p>
                   {haRicercaAttiva && (
-                    <Button variant="outline" size="sm" onClick={onAzzeraRicerca}>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={onAzzeraRicerca}
+                    >
                       Azzera ricerca
                     </Button>
                   )}
@@ -120,7 +127,10 @@ export function ListaPazienti({
             </TableRow>
           ) : (
             pazienti.map((paziente) => (
-              <TableRow key={paziente.id} className={cn(inCaricamento && "opacity-60")}>
+              <TableRow
+                key={paziente.id}
+                className={cn(inCaricamento && "opacity-60")}
+              >
                 <TableCell className="px-4 py-3.5 whitespace-normal">
                   <div className="flex flex-col">
                     <span className="font-medium text-foreground">
@@ -138,11 +148,15 @@ export function ListaPazienti({
                   </span>
                 </TableCell>
 
-                <TableCell className="px-4 py-3.5 text-foreground">{paziente.email}</TableCell>
+                <TableCell className="px-4 py-3.5 text-foreground">
+                  {paziente.email}
+                </TableCell>
 
                 <TableCell className="px-4 py-3.5 whitespace-normal">
                   {paziente.tutori.length === 0 ? (
-                    <span className="text-xs text-muted-foreground">Nessun tutore associato</span>
+                    <span className="text-xs text-muted-foreground">
+                      Nessun tutore associato
+                    </span>
                   ) : (
                     <ul className="flex flex-col gap-1">
                       {paziente.tutori.map((tutore) => (
@@ -150,7 +164,9 @@ export function ListaPazienti({
                           <span className="font-medium text-foreground">
                             {tutore.cognome} {tutore.nome}
                           </span>{" "}
-                          <span className="text-xs text-muted-foreground">({tutore.email})</span>
+                          <span className="text-xs text-muted-foreground">
+                            ({tutore.email})
+                          </span>
                         </li>
                       ))}
                     </ul>
@@ -161,7 +177,10 @@ export function ListaPazienti({
                   <Link
                     href={`${percorsoBaseScheda}/${paziente.id}`}
                     aria-label={`Apri scheda di ${paziente.nome} ${paziente.cognome}`}
-                    className={buttonVariants({ variant: "outline", size: "sm" })}
+                    className={buttonVariants({
+                      variant: "outline",
+                      size: "sm",
+                    })}
                   >
                     <span>Apri scheda</span>
                     <ArrowRight aria-hidden="true" className="size-3.5" />

@@ -5,7 +5,13 @@ import { InviaQuestionarioInformativoButton } from "@/components/InviaQuestionar
 
 // Elenco dei questionari informativi del paziente per il medico (RF_MD_7, RF_MD_9). È un
 // componente client perché passa all'elenco comune la funzione che disegna il pulsante di invio.
-export function ElencoQuestionariInformativi({ pazienteId, appenaCreato }: { pazienteId: string; appenaCreato: boolean }) {
+export function ElencoQuestionariInformativi({
+  pazienteId,
+  appenaCreato,
+}: {
+  pazienteId: string;
+  appenaCreato: boolean;
+}) {
   const id = encodeURIComponent(pazienteId);
   return (
     <ElencoQuestionariPaziente

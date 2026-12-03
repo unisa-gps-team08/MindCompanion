@@ -1,9 +1,25 @@
-import { Schema, model, models, type InferSchemaType, type Model, type Types } from "mongoose";
+import {
+  Schema,
+  model,
+  models,
+  type InferSchemaType,
+  type Model,
+  type Types,
+} from "mongoose";
 import { calcolaHashPassword, verificaPassword } from "@/db/password";
-import type { FiltroRicercaUtenti, UtenteAnagrafico } from "@/lib/validazioneRicercaUtenti";
+import type {
+  FiltroRicercaUtenti,
+  UtenteAnagrafico,
+} from "@/lib/validazioneRicercaUtenti";
 
 /** Ruoli del class diagram, più MEDICO e PAZIENTE per le sottoclassi Medico e Paziente. */
-export const RUOLI = ["NUTRIZIONISTA", "TUTORE", "AMMINISTRATORE", "MEDICO", "PAZIENTE"] as const;
+export const RUOLI = [
+  "NUTRIZIONISTA",
+  "TUTORE",
+  "AMMINISTRATORE",
+  "MEDICO",
+  "PAZIENTE",
+] as const;
 export type Ruolo = (typeof RUOLI)[number];
 
 const utenteSchema = new Schema(
@@ -17,9 +33,16 @@ const utenteSchema = new Schema(
       unique: true,
       uppercase: true,
       trim: true,
-      match: /^[A-Z]{6}[0-9LMNPQRSTUV]{2}[A-Z][0-9LMNPQRSTUV]{2}[A-Z][0-9LMNPQRSTUV]{3}[A-Z]$/,
+      match:
+        /^[A-Z]{6}[0-9LMNPQRSTUV]{2}[A-Z][0-9LMNPQRSTUV]{2}[A-Z][0-9LMNPQRSTUV]{3}[A-Z]$/,
     },
-    email: { type: String, required: true, unique: true, lowercase: true, trim: true },
+    email: {
+      type: String,
+      required: true,
+      unique: true,
+      lowercase: true,
+      trim: true,
+    },
     dataNascita: { type: Date, required: true },
     // Solo l'hash; select: false lo esclude da ogni ricerca.
     passwordHash: { type: String, required: true, select: false },
@@ -34,20 +57,27 @@ const utenteSchema = new Schema(
 export type Utente = InferSchemaType<typeof utenteSchema>;
 
 // models.Utente evita OverwriteModelError quando Next.js ricarica il modulo.
-export const Utente = (models.Utente as Model<Utente>) ?? model<Utente>("Utente", utenteSchema);
+export const Utente =
+  (models.Utente as Model<Utente>) ?? model<Utente>("Utente", utenteSchema);
 
 /**
  * Restituisce l'utente se e-mail e password sono corrette, altrimenti null.
  * Usata dal login, che con una sola query verifica le credenziali e ottiene ruolo e id.
  */
 export async function autenticaUtente(email: string, password: string) {
-  const utente = await Utente.findOne({ email: email.trim().toLowerCase() }).select("+passwordHash");
-  if (!utente || !(await verificaPassword(password, utente.passwordHash))) return null;
+  const utente = await Utente.findOne({
+    email: email.trim().toLowerCase(),
+  }).select("+passwordHash");
+  if (!utente || !(await verificaPassword(password, utente.passwordHash)))
+    return null;
   return utente;
 }
 
 /** verificaCredenziali(email, password) del class diagram: true se l'utente esiste e la password è corretta. */
-export async function verificaCredenziali(email: string, password: string): Promise<boolean> {
+export async function verificaCredenziali(
+  email: string,
+  password: string,
+): Promise<boolean> {
   return (await autenticaUtente(email, password)) !== null;
 }
 
@@ -64,7 +94,11 @@ export async function cambiaPassword(
   nuovaPassword: string,
 ): Promise<boolean> {
   const utente = await Utente.findById(utenteId).select("+passwordHash");
-  if (!utente || !(await verificaPassword(passwordAttuale, utente.passwordHash))) return false;
+  if (
+    !utente ||
+    !(await verificaPassword(passwordAttuale, utente.passwordHash))
+  )
+    return false;
 
   utente.passwordHash = await calcolaHashPassword(nuovaPassword);
   utente.passwordTemporanea = false;
@@ -102,13 +136,24 @@ function escapaRegex(valore: string): string {
 
 function condizioneTermine(termine: string): CondizioneTesto {
   // $regex come stringa invece di new RegExp: evita segnalazioni Semgrep su regex dinamiche.
-  const pattern: CondizioneRegex = { $regex: escapaRegex(termine), $options: "i" };
+  const pattern: CondizioneRegex = {
+    $regex: escapaRegex(termine),
+    $options: "i",
+  };
   return {
-    $or: [{ nome: pattern }, { cognome: pattern }, { email: pattern }, { codiceFiscale: pattern }],
+    $or: [
+      { nome: pattern },
+      { cognome: pattern },
+      { email: pattern },
+      { codiceFiscale: pattern },
+    ],
   };
 }
 
-function costruisciQueryRicerca(filtro: FiltroRicercaUtenti, escludiId?: string): Record<string, unknown> {
+function costruisciQueryRicerca(
+  filtro: FiltroRicercaUtenti,
+  escludiId?: string,
+): Record<string, unknown> {
   const query: Record<string, unknown> = {};
   if (escludiId) {
     query._id = { $ne: escludiId };

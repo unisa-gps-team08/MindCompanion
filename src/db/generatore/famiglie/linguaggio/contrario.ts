@@ -24,7 +24,10 @@ const LIVELLO_CON_SINONIMO = 3;
 
 /** Familiarità di una coppia: quella della parola meno comune. */
 function familiaritaCoppia(gruppo: GruppoSinonimi): number {
-  return Math.max(gruppo.familiarita, ...contrariDi(gruppo).map((contrario) => contrario.familiarita));
+  return Math.max(
+    gruppo.familiarita,
+    ...contrariDi(gruppo).map((contrario) => contrario.familiarita),
+  );
 }
 
 /** Esempio per l'aiuto 2: un'altra coppia della banca, della stessa parte del discorso. */
@@ -79,15 +82,31 @@ function genera(casuale: Casuale, livello: Livello): EsercizioGenerato {
     );
   });
   let ultimo: EsercizioGenerato | undefined;
-  for (let tentativo = 0; tentativo < TENTATIVI_FAMIGLIA && candidati.length > 0; tentativo++) {
+  for (
+    let tentativo = 0;
+    tentativo < TENTATIVI_FAMIGLIA && candidati.length > 0;
+    tentativo++
+  ) {
     const gruppo = casuale.scegli(candidati);
-    const [stimolo, sinonimo] = casuale.campiona(gruppo.parole, conSinonimo ? 2 : 1);
+    const [stimolo, sinonimo] = casuale.campiona(
+      gruppo.parole,
+      conSinonimo ? 2 : 1,
+    );
     const risposta = casuale.scegli(casuale.scegli(contrariDi(gruppo)).parole);
     const vicini = conSinonimo ? [sinonimo] : [];
     const altri = paroleScollegate(gruppo, livello);
     if (altri.length < servono - vicini.length) continue;
-    const distrattori = [...vicini, ...casuale.campiona(altri, servono - vicini.length)];
-    ultimo = costruisci(casuale, livello, stimolo, risposta, casuale.mescola([risposta, ...distrattori]));
+    const distrattori = [
+      ...vicini,
+      ...casuale.campiona(altri, servono - vicini.length),
+    ];
+    ultimo = costruisci(
+      casuale,
+      livello,
+      stimolo,
+      risposta,
+      casuale.mescola([risposta, ...distrattori]),
+    );
     if (esercizioAccettabile(ultimo, risolvi)) return ultimo;
   }
   return ultimoCandidato(ultimo, "CONTRARIO", livello);
@@ -96,7 +115,10 @@ function genera(casuale: Casuale, livello: Livello): EsercizioGenerato {
 /** Le opzioni che appartengono a un gruppo contrario a quello dello stimolo. */
 function risolvi(esercizio: EsercizioGenerato): string[] {
   const gruppo = gruppoDi(esercizio.stimolo ?? "");
-  if (!gruppo) throw new Error(`Parola senza contrari nella banca: ${esercizio.stimolo ?? ""}`);
+  if (!gruppo)
+    throw new Error(
+      `Parola senza contrari nella banca: ${esercizio.stimolo ?? ""}`,
+    );
   const contrari = contrariDi(gruppo);
   return esercizio.opzioniRisposta.filter((opzione) => {
     const gruppoOpzione = gruppoDi(opzione);
@@ -111,15 +133,22 @@ function stimaDifficolta(esercizio: EsercizioGenerato): number {
   const gruppo = gruppoDi(stimolo);
   if (!gruppo) return 3;
   const conSinonimo = esercizio.opzioniRisposta.some(
-    (opzione) => gruppoDi(opzione) === gruppo && normalizza(opzione) !== stimolo,
+    (opzione) =>
+      gruppoDi(opzione) === gruppo && normalizza(opzione) !== stimolo,
   );
   return limitaDifficolta(
-    1 + (familiaritaCoppia(gruppo) - 1) + 0.75 * (esercizio.opzioniRisposta.length - 3) + Number(conSinonimo),
+    1 +
+      (familiaritaCoppia(gruppo) - 1) +
+      0.75 * (esercizio.opzioniRisposta.length - 3) +
+      Number(conSinonimo),
   );
 }
 
 /** Sostituisce un distrattore con un'altra parola della stessa parte del discorso. */
-function muta(esercizio: EsercizioGenerato, casuale: Casuale): EsercizioGenerato {
+function muta(
+  esercizio: EsercizioGenerato,
+  casuale: Casuale,
+): EsercizioGenerato {
   const livello = esercizio.livelloDifficolta;
   const stimolo = normalizza(esercizio.stimolo ?? "");
   const gruppo = gruppoDi(stimolo);
@@ -133,7 +162,9 @@ function muta(esercizio: EsercizioGenerato, casuale: Casuale): EsercizioGenerato
       casuale,
       {
         opzioni,
-        sostituibili: opzioni.filter((opzione) => opzione !== risposta && gruppoDi(opzione) !== gruppo),
+        sostituibili: opzioni.filter(
+          (opzione) => opzione !== risposta && gruppoDi(opzione) !== gruppo,
+        ),
         candidate: paroleScollegate(gruppo, livello),
       },
       (nuove) => costruisci(casuale, livello, stimolo, risposta, nuove),
@@ -143,4 +174,9 @@ function muta(esercizio: EsercizioGenerato, casuale: Casuale): EsercizioGenerato
   return mutato ?? genera(casuale, livello);
 }
 
-export const CONTRARIO = famigliaLinguaggio("CONTRARIO", { genera, risolvi, stimaDifficolta, muta });
+export const CONTRARIO = famigliaLinguaggio("CONTRARIO", {
+  genera,
+  risolvi,
+  stimaDifficolta,
+  muta,
+});

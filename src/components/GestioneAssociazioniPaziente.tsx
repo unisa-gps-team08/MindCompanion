@@ -3,12 +3,22 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ModificaAssociazioneForm } from "@/components/ModificaAssociazioneForm";
-import type { AssociazioniPazienteAttuali, FiguraDisponibile } from "@/lib/associazioniPaziente";
+import type {
+  AssociazioniPazienteAttuali,
+  FiguraDisponibile,
+} from "@/lib/associazioniPaziente";
 
-type Dati = { associazioni: AssociazioniPazienteAttuali; utentiDisponibili: FiguraDisponibile[] };
+type Dati = {
+  associazioni: AssociazioniPazienteAttuali;
+  utentiDisponibili: FiguraDisponibile[];
+};
 
 // Carica dall'API le associazioni del paziente e le figure disponibili, poi mostra il form (RF_AD_10).
-export function GestioneAssociazioniPaziente({ pazienteId }: { pazienteId: string }) {
+export function GestioneAssociazioniPaziente({
+  pazienteId,
+}: {
+  pazienteId: string;
+}) {
   const router = useRouter();
   const [dati, setDati] = useState<Dati | null>(null);
   const [errore, setErrore] = useState<string | null>(null);
@@ -19,16 +29,27 @@ export function GestioneAssociazioniPaziente({ pazienteId }: { pazienteId: strin
     async function carica() {
       try {
         const risposta = await fetch(`/api/admin/associations/${pazienteId}`);
-        const corpo = (await risposta.json().catch(() => ({}))) as Partial<Dati> & { errore?: string };
+        const corpo = (await risposta
+          .json()
+          .catch(() => ({}))) as Partial<Dati> & { errore?: string };
         if (annullato) return;
 
         if (!risposta.ok || !corpo.associazioni || !corpo.utentiDisponibili) {
-          setErrore(corpo.errore ?? "Impossibile caricare le associazioni del paziente.");
+          setErrore(
+            corpo.errore ??
+              "Impossibile caricare le associazioni del paziente.",
+          );
           return;
         }
-        setDati({ associazioni: corpo.associazioni, utentiDisponibili: corpo.utentiDisponibili });
+        setDati({
+          associazioni: corpo.associazioni,
+          utentiDisponibili: corpo.utentiDisponibili,
+        });
       } catch {
-        if (!annullato) setErrore("Servizio non raggiungibile, controlla la connessione e riprova.");
+        if (!annullato)
+          setErrore(
+            "Servizio non raggiungibile, controlla la connessione e riprova.",
+          );
       }
     }
 

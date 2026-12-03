@@ -6,6 +6,9 @@ export async function POST() {
     await eliminaSessione();
     return Response.json({ esito: "ok" });
   } catch {
-    return Response.json({ errore: "Servizio non disponibile, riprova più tardi." }, { status: 503 });
+    return Response.json(
+      { errore: "Servizio non disponibile, riprova più tardi." },
+      { status: 503 },
+    );
   }
 }

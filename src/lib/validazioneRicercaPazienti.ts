@@ -19,8 +19,7 @@ export type PazienteAssociato = {
 };
 
 export type EsitoValidazioneRicercaPazienti =
-  | { valido: true; search: string }
-  | { valido: false; errore: string };
+  { valido: true; search: string } | { valido: false; errore: string };
 
 const FORMATO_DATA_ITALIANO = new Intl.DateTimeFormat("it-IT", {
   day: "2-digit",

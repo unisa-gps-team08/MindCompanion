@@ -1,6 +1,13 @@
 import { PARAMETRI_LIVELLO } from "../../configurazione";
 import { impronta, normalizza } from "../../normalizza";
-import { LIVELLI, type Casuale, type EsercizioGenerato, type FamigliaEsercizio, type Livello, type TipoEsercizio } from "../../tipi";
+import {
+  LIVELLI,
+  type Casuale,
+  type EsercizioGenerato,
+  type FamigliaEsercizio,
+  type Livello,
+  type TipoEsercizio,
+} from "../../tipi";
 import { apertureAiuti } from "../linguaggio/comune";
 
 // Funzioni condivise dalle famiglie di Attenzione (#89).
@@ -8,7 +15,10 @@ import { apertureAiuti } from "../linguaggio/comune";
 /** Oggetto famiglia di Attenzione, valido per tutti i livelli. */
 export function famigliaAttenzione(
   tipo: TipoEsercizio,
-  funzioni: Pick<FamigliaEsercizio, "genera" | "risolvi" | "stimaDifficolta" | "muta">,
+  funzioni: Pick<
+    FamigliaEsercizio,
+    "genera" | "risolvi" | "stimaDifficolta" | "muta"
+  >,
 ): FamigliaEsercizio {
   return { tipo, area: "ATTENZIONE", livelliSupportati: LIVELLI, ...funzioni };
 }
@@ -43,7 +53,15 @@ export function esercizioAttenzione(
     stimolo: dati.stimolo,
     opzioniRisposta: [...dati.opzioni],
     rispostaCorretta: dati.risposta,
-    aiuti: [`${primaApertura} ${dati.aiuti[0]}`, `${secondaApertura} ${dati.aiuti[1]}`],
-    chiave: impronta(dati.tipo, dati.quesito, dati.stimolo, ...dati.opzioni.map(normalizza).sort()),
+    aiuti: [
+      `${primaApertura} ${dati.aiuti[0]}`,
+      `${secondaApertura} ${dati.aiuti[1]}`,
+    ],
+    chiave: impronta(
+      dati.tipo,
+      dati.quesito,
+      dati.stimolo,
+      ...dati.opzioni.map(normalizza).sort(),
+    ),
   };
 }

@@ -31,7 +31,10 @@ import {
   type RispostaEsercizio,
 } from "./crittografiaSessione";
 
-const OPZIONI_GETTER = { toJSON: { getters: true }, toObject: { getters: true } };
+const OPZIONI_GETTER = {
+  toJSON: { getters: true },
+  toObject: { getters: true },
+};
 
 /** Elementi di memorizzazione (solo area MEMORIA) incorporati in `Esercizio`. */
 const memorizzazioneSchema = new Schema(
@@ -66,7 +69,11 @@ const esercizioSchema = new Schema(
     livelloDifficolta: { type: Number, enum: LIVELLI, required: true },
     quesito: { type: String, required: true },
     stimolo: { type: String, required: false },
-    memorizzazione: { type: memorizzazioneSchema, required: false, default: undefined },
+    memorizzazione: {
+      type: memorizzazioneSchema,
+      required: false,
+      default: undefined,
+    },
     opzioniRisposta: {
       type: [String],
       required: true,
@@ -98,7 +105,10 @@ const esercizioSchema = new Schema(
 export type DatiEsercizioSchema = InferSchemaType<typeof esercizioSchema> & {
   _id: Types.ObjectId;
 };
-export type SubdocumentoEsercizio = HydratedDocument<DatiEsercizioSchema, MetodiEsercizio>;
+export type SubdocumentoEsercizio = HydratedDocument<
+  DatiEsercizioSchema,
+  MetodiEsercizio
+>;
 
 export type EsercizioSubdocumentoCompatibile = Pick<
   DatiEsercizioSchema,
@@ -146,7 +156,9 @@ esercizioSchema.methods.getAiuto = function (
   return getAiuto(toCompatibileDaSubdocumento(this), livelloAiuto);
 };
 
-esercizioSchema.methods.haRispostaUnivoca = function (this: SubdocumentoEsercizio): boolean {
+esercizioSchema.methods.haRispostaUnivoca = function (
+  this: SubdocumentoEsercizio,
+): boolean {
   return haRispostaUnivoca(toCompatibileDaSubdocumento(this));
 };
 
@@ -157,9 +169,18 @@ export type MetodiSessioneStimolazione = {
 const sessioneStimolazioneSchema = new Schema(
   {
     paziente: { type: Schema.Types.ObjectId, ref: "Paziente", required: true },
-    piano: { type: Schema.Types.ObjectId, ref: "PianoStimolazione", default: null },
+    piano: {
+      type: Schema.Types.ObjectId,
+      ref: "PianoStimolazione",
+      default: null,
+    },
     data: { type: Date, required: true, default: Date.now },
-    stato: { type: String, enum: STATI_SESSIONE, required: true, default: "IN_SVOLGIMENTO" },
+    stato: {
+      type: String,
+      enum: STATI_SESSIONE,
+      required: true,
+      default: "IN_SVOLGIMENTO",
+    },
     punteggio: {
       type: String,
       default: null,
@@ -172,7 +193,8 @@ const sessioneStimolazioneSchema = new Schema(
       required: true,
       validate: {
         validator: (esercizi: unknown[]) =>
-          esercizi.length >= NUMERO_ESERCIZI_MIN && esercizi.length <= NUMERO_ESERCIZI_MAX,
+          esercizi.length >= NUMERO_ESERCIZI_MIN &&
+          esercizi.length <= NUMERO_ESERCIZI_MAX,
         message: `La sessione deve contenere da ${NUMERO_ESERCIZI_MIN} a ${NUMERO_ESERCIZI_MAX} esercizi.`,
       },
     },
@@ -182,7 +204,9 @@ const sessioneStimolazioneSchema = new Schema(
 
 sessioneStimolazioneSchema.index({ paziente: 1, data: -1 });
 
-export type SessioneStimolazioneSchema = InferSchemaType<typeof sessioneStimolazioneSchema>;
+export type SessioneStimolazioneSchema = InferSchemaType<
+  typeof sessioneStimolazioneSchema
+>;
 export type DocumentoSessioneStimolazione = HydratedDocument<
   SessioneStimolazioneSchema,
   MetodiSessioneStimolazione
@@ -192,7 +216,9 @@ export type DocumentoSessioneStimolazione = HydratedDocument<
 export function leggiRisposteSubdocumento(esercizio: {
   get(path: string, type?: unknown, options?: { getters?: boolean }): unknown;
 }): RispostaEsercizio[] {
-  return decifraListaRisposte(esercizio.get("risposte", null, { getters: false }));
+  return decifraListaRisposte(
+    esercizio.get("risposte", null, { getters: false }),
+  );
 }
 
 sessioneStimolazioneSchema.methods.calcolaPunteggio = function (
@@ -212,5 +238,9 @@ export const SessioneStimolazione =
   >) ??
   mongoose.model<
     SessioneStimolazioneSchema,
-    Model<SessioneStimolazioneSchema, Record<string, never>, MetodiSessioneStimolazione>
+    Model<
+      SessioneStimolazioneSchema,
+      Record<string, never>,
+      MetodiSessioneStimolazione
+    >
   >("SessioneStimolazione", sessioneStimolazioneSchema);

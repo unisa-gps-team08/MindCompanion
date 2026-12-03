@@ -21,5 +21,8 @@ export function getAreaRuolo(ruolo: string): string {
 
 /** Area a cui appartiene il percorso, oppure null se il percorso non è in nessuna area. */
 export function getAreaDelPercorso(percorso: string): string | null {
-  return AREE.find((area) => percorso === area || percorso.startsWith(`${area}/`)) ?? null;
+  return (
+    AREE.find((area) => percorso === area || percorso.startsWith(`${area}/`)) ??
+    null
+  );
 }

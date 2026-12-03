@@ -1,4 +1,9 @@
-import { randomBytes, randomInt, scrypt as scryptCallback, timingSafeEqual } from "node:crypto";
+import {
+  randomBytes,
+  randomInt,
+  scrypt as scryptCallback,
+  timingSafeEqual,
+} from "node:crypto";
 import { promisify } from "node:util";
 
 const scrypt = promisify(scryptCallback) as (
@@ -13,13 +18,19 @@ export const LUNGHEZZA_PASSWORD_TEMPORANEA = 12;
 
 function caratteriTra(primo: string, ultimo: string): string[] {
   const inizio = primo.charCodeAt(0);
-  return Array.from({ length: ultimo.charCodeAt(0) - inizio + 1 }, (_, i) => String.fromCharCode(inizio + i));
+  return Array.from({ length: ultimo.charCodeAt(0) - inizio + 1 }, (_, i) =>
+    String.fromCharCode(inizio + i),
+  );
 }
 
 // Esclusi i caratteri che si confondono sul foglio stampato (0/O/o, 1/l/I).
 // L'alfabeto è costruito per intervalli: scritto come stringa, Gitleaks lo scambia per un segreto.
 const CARATTERI_AMBIGUI = new Set(["0", "O", "o", "1", "l", "I"]);
-const ALFABETO_GENERATORE = [...caratteriTra("A", "Z"), ...caratteriTra("a", "z"), ...caratteriTra("0", "9")]
+const ALFABETO_GENERATORE = [
+  ...caratteriTra("A", "Z"),
+  ...caratteriTra("a", "z"),
+  ...caratteriTra("0", "9"),
+]
   .filter((carattere) => !CARATTERI_AMBIGUI.has(carattere))
   .join("");
 
@@ -31,13 +42,22 @@ export async function calcolaHashPassword(password: string): Promise<string> {
 }
 
 /** Confronta la password con l'hash salvato, in tempo costante per non rivelare informazioni. */
-export async function verificaPassword(password: string, passwordHash: string): Promise<boolean> {
+export async function verificaPassword(
+  password: string,
+  passwordHash: string,
+): Promise<boolean> {
   const [saltHex, chiaveHex] = passwordHash.split(":");
   if (!saltHex || !chiaveHex) return false;
 
   const attesa = Buffer.from(chiaveHex, "hex");
-  const calcolata = await scrypt(password, Buffer.from(saltHex, "hex"), attesa.length);
-  return attesa.length === calcolata.length && timingSafeEqual(attesa, calcolata);
+  const calcolata = await scrypt(
+    password,
+    Buffer.from(saltHex, "hex"),
+    attesa.length,
+  );
+  return (
+    attesa.length === calcolata.length && timingSafeEqual(attesa, calcolata)
+  );
 }
 
 /**

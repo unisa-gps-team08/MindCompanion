@@ -1,4 +1,9 @@
-import { createCipheriv, createDecipheriv, randomBytes, scryptSync } from "node:crypto";
+import {
+  createCipheriv,
+  createDecipheriv,
+  randomBytes,
+  scryptSync,
+} from "node:crypto";
 
 // Servizio Crittografia (SDD): cifra i dati sanitari con AES-256 prima della
 // scrittura nel database e li decifra in lettura (RNF_FUN_4, DG_1).
@@ -23,13 +28,19 @@ function getChiave(): Buffer {
   if (valore) {
     const chiave = Buffer.from(valore, "base64");
     if (chiave.length !== 32) {
-      throw new Error("CHIAVE_CIFRATURA deve contenere 32 byte codificati in base64.");
+      throw new Error(
+        "CHIAVE_CIFRATURA deve contenere 32 byte codificati in base64.",
+      );
     }
     chiaveInCache = chiave;
   } else if (process.env.NODE_ENV === "production") {
     throw new Error("CHIAVE_CIFRATURA mancante: in produzione è obbligatoria.");
   } else {
-    chiaveInCache = scryptSync("mindcompanion-solo-sviluppo", "mindcompanion", 32);
+    chiaveInCache = scryptSync(
+      "mindcompanion-solo-sviluppo",
+      "mindcompanion",
+      32,
+    );
   }
   return chiaveInCache;
 }
@@ -44,9 +55,17 @@ export function cifra(testo: string): string {
   if (isCifrato(testo)) return testo;
 
   const iv = randomBytes(LUNGHEZZA_IV);
-  const cifrario = createCipheriv(ALGORITMO, getChiave(), iv, { authTagLength: LUNGHEZZA_TAG });
-  const cifrato = Buffer.concat([cifrario.update(testo, "utf8"), cifrario.final()]);
-  return PREFISSO + Buffer.concat([iv, cifrario.getAuthTag(), cifrato]).toString("base64");
+  const cifrario = createCipheriv(ALGORITMO, getChiave(), iv, {
+    authTagLength: LUNGHEZZA_TAG,
+  });
+  const cifrato = Buffer.concat([
+    cifrario.update(testo, "utf8"),
+    cifrario.final(),
+  ]);
+  return (
+    PREFISSO +
+    Buffer.concat([iv, cifrario.getAuthTag(), cifrato]).toString("base64")
+  );
 }
 
 /** Decifra un valore prodotto da cifra(). Rifiuta i valori in chiaro o alterati. */

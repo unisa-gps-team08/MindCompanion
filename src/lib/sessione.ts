@@ -17,7 +17,11 @@ export async function creaSessione(utenteId: string): Promise<void> {
   const scadenza = new Date(Date.now() + DURATA_SESSIONE_MS);
 
   await connectDB();
-  await SessioneAccesso.create({ tokenHash: calcolaHashToken(token), utente: utenteId, scadenza });
+  await SessioneAccesso.create({
+    tokenHash: calcolaHashToken(token),
+    utente: utenteId,
+    scadenza,
+  });
 
   const archivioCookie = await cookies();
   archivioCookie.set(NOME_COOKIE, token, {

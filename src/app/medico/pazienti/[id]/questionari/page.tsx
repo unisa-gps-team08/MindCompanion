@@ -13,10 +13,16 @@ async function ContenutoQuestionari({ params, searchParams }: ParametriPagina) {
   const pazienteId = encodeURIComponent(id);
   return (
     <>
-      <Link href={`/medico/pazienti/${pazienteId}`} className="inline-flex min-h-11 items-center self-start text-lg underline underline-offset-4">
+      <Link
+        href={`/medico/pazienti/${pazienteId}`}
+        className="inline-flex min-h-11 items-center self-start text-lg underline underline-offset-4"
+      >
         ← Torna alla scheda del paziente
       </Link>
-      <ElencoQuestionariInformativi pazienteId={id} appenaCreato={esito === "creato"} />
+      <ElencoQuestionariInformativi
+        pazienteId={id}
+        appenaCreato={esito === "creato"}
+      />
     </>
   );
 }
@@ -29,7 +35,8 @@ export default function QuestionariInformativiPage(props: ParametriPagina) {
       <div className="flex flex-col gap-2">
         <h1 className="text-2xl font-semibold">Questionari informativi</h1>
         <p className="text-lg text-muted-foreground">
-          Crea il questionario e invialo a un tutore del paziente o, se non ha tutori, al paziente.
+          Crea il questionario e invialo a un tutore del paziente o, se non ha
+          tutori, al paziente.
         </p>
       </div>
       <Suspense fallback={<Skeleton className="h-24 w-full rounded-xl" />}>

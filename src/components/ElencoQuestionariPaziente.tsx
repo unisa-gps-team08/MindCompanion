@@ -9,7 +9,11 @@ import { SezioneQuestionari } from "@/components/SezioneQuestionari";
 import { ToastEsito, type DatiToast } from "@/components/ToastEsito";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import type { DestinatarioQuestionario, RiepilogoQuestionario, StatoQuestionario } from "@/lib/questionario";
+import type {
+  DestinatarioQuestionario,
+  RiepilogoQuestionario,
+  StatoQuestionario,
+} from "@/lib/questionario";
 
 type ElencoQuestionariPazienteProps = {
   /** Endpoint dei questionari del paziente, es. /api/doctor/patients/{id}/questionnaires. */
@@ -28,7 +32,11 @@ type ElencoQuestionariPazienteProps = {
 type Stato =
   | { fase: "caricamento" }
   | { fase: "errore"; messaggio: string }
-  | { fase: "pronto"; questionari: RiepilogoQuestionario[]; destinatari: DestinatarioQuestionario[] };
+  | {
+      fase: "pronto";
+      questionari: RiepilogoQuestionario[];
+      destinatari: DestinatarioQuestionario[];
+    };
 
 type RispostaElenco = {
   questionari?: RiepilogoQuestionario[];
@@ -36,8 +44,10 @@ type RispostaElenco = {
   errore?: string;
 };
 
-const nelloStato = (questionari: readonly RiepilogoQuestionario[], stato: StatoQuestionario) =>
-  questionari.filter((questionario) => questionario.stato === stato);
+const nelloStato = (
+  questionari: readonly RiepilogoQuestionario[],
+  stato: StatoQuestionario,
+) => questionari.filter((questionario) => questionario.stato === stato);
 
 // Questionari di un paziente divisi per stato (RF_MD_7, RF_MD_9; comune a RF_NT_3): da qui se ne
 // crea uno nuovo e si inviano quelli ancora in stato "Creato".
@@ -54,7 +64,13 @@ export function ElencoQuestionariPaziente({
   const [aggiornamento, setAggiornamento] = useState(0);
   // Il toast scompare da solo: ogni creazione o invio ha la sua conferma.
   const [toast, setToast] = useState<DatiToast | null>(() =>
-    appenaCreato ? { id: Date.now(), tipo: "successo", messaggio: "Questionario salvato. Ora puoi inviarlo." } : null,
+    appenaCreato
+      ? {
+          id: Date.now(),
+          tipo: "successo",
+          messaggio: "Questionario salvato. Ora puoi inviarlo.",
+        }
+      : null,
   );
   const chiudiToast = useCallback(() => setToast(null), []);
 
@@ -71,22 +87,44 @@ export function ElencoQuestionariPaziente({
           router.replace("/login");
           return;
         }
-        const dati = (await risposta.json().catch(() => ({}))) as RispostaElenco;
-        if (!risposta.ok || !Array.isArray(dati.questionari) || !Array.isArray(dati.destinatari)) {
-          setStato({ fase: "errore", messaggio: dati.errore ?? "Impossibile caricare i questionari." });
+        const dati = (await risposta
+          .json()
+          .catch(() => ({}))) as RispostaElenco;
+        if (
+          !risposta.ok ||
+          !Array.isArray(dati.questionari) ||
+          !Array.isArray(dati.destinatari)
+        ) {
+          setStato({
+            fase: "errore",
+            messaggio: dati.errore ?? "Impossibile caricare i questionari.",
+          });
           return;
         }
-        setStato({ fase: "pronto", questionari: dati.questionari, destinatari: dati.destinatari });
+        setStato({
+          fase: "pronto",
+          questionari: dati.questionari,
+          destinatari: dati.destinatari,
+        });
       })
       .catch((errore: unknown) => {
-        if (errore instanceof DOMException && errore.name === "AbortError") return;
-        setStato({ fase: "errore", messaggio: "Servizio non raggiungibile, controlla la connessione e riprova." });
+        if (errore instanceof DOMException && errore.name === "AbortError")
+          return;
+        setStato({
+          fase: "errore",
+          messaggio:
+            "Servizio non raggiungibile, controlla la connessione e riprova.",
+        });
       });
     return () => controller.abort();
   }, [endpointApi, aggiornamento, router]);
 
   function questionarioInviato() {
-    setToast({ id: Date.now(), tipo: "successo", messaggio: "Questionario inviato: ora è da completare." });
+    setToast({
+      id: Date.now(),
+      tipo: "successo",
+      messaggio: "Questionario inviato: ora è da completare.",
+    });
     setAggiornamento((n) => n + 1);
   }
 
@@ -94,14 +132,31 @@ export function ElencoQuestionariPaziente({
 
   return (
     <div className="flex flex-col gap-6">
-      <Link href={percorsoNuovo} className={buttonVariants({ className: "h-11 self-start px-4 text-base" })}>
+      <Link
+        href={percorsoNuovo}
+        className={buttonVariants({
+          className: "h-11 self-start px-4 text-base",
+        })}
+      >
         <Plus aria-hidden="true" />
         {etichettaCrea}
       </Link>
 
-      {stato.fase === "caricamento" && <Skeleton className="h-24 w-full rounded-xl" />}
+      {stato.fase === "caricamento" && (
+        <Skeleton className="h-24 w-full rounded-xl" />
+      )}
       {stato.fase === "errore" && (
-        <Avviso tipo="errore" azione={<Button variant="outline" onClick={() => setAggiornamento((n) => n + 1)}>Riprova</Button>}>
+        <Avviso
+          tipo="errore"
+          azione={
+            <Button
+              variant="outline"
+              onClick={() => setAggiornamento((n) => n + 1)}
+            >
+              Riprova
+            </Button>
+          }
+        >
           {stato.messaggio}
         </Avviso>
       )}
@@ -117,7 +172,9 @@ export function ElencoQuestionariPaziente({
             titolo="Da inviare"
             descrizione="Creati ma non ancora inviati: puoi ancora sceglierne il destinatario."
             questionari={nelloStato(stato.questionari, "CREATO")}
-            pulsanteInvio={(questionario) => pulsanteInvio(questionario, destinatari, questionarioInviato)}
+            pulsanteInvio={(questionario) =>
+              pulsanteInvio(questionario, destinatari, questionarioInviato)
+            }
           />
           <SezioneQuestionari
             titolo="Da completare"

@@ -22,13 +22,18 @@ async function FormDelPaziente({ params }: ParametriPagina) {
 
 // Pagina di CreaQuestionarioInformativo (RF_MD_7). Il proxy riserva l'area al medico; l'API
 // verifica che il paziente sia associato a lui prima di salvare.
-export default function CreaQuestionarioInformativoPage({ params }: ParametriPagina) {
+export default function CreaQuestionarioInformativoPage({
+  params,
+}: ParametriPagina) {
   return (
     <section className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6">
       <div className="flex flex-col gap-2">
-        <h1 className="text-2xl font-semibold">Crea questionario informativo</h1>
+        <h1 className="text-2xl font-semibold">
+          Crea questionario informativo
+        </h1>
         <p className="text-lg text-muted-foreground">
-          Scrivi le domande per conoscere lo stato del paziente. Dopo il salvataggio potrai inviarlo.
+          Scrivi le domande per conoscere lo stato del paziente. Dopo il
+          salvataggio potrai inviarlo.
         </p>
       </div>
       <Suspense fallback={<p className="text-lg">Caricamento del form…</p>}>
