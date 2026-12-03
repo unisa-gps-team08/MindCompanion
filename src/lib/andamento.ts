@@ -1,6 +1,8 @@
 // Tipi e calcolo dell'andamento del paziente condivisi tra Model, Controller e View.
 // Questo modulo non importa nulla da @/db/ per rispettare l'architettura stratificata chiusa.
 
+import type { PianoStimolazioneDettaglio } from "./pianoStimolazione";
+
 export const STATI_SESSIONE = [
   "IN_SVOLGIMENTO",
   "SOSPESA",
@@ -33,6 +35,33 @@ export type AndamentoPaziente = {
   punteggioMedio: number | null;
   livelloAttuale: number | null;
   serieStorica: PuntoSerieAndamento[];
+};
+
+/** Dati anagrafici minimi del paziente mostrati nella vista di andamento. */
+export type PazienteAndamento = {
+  id: string;
+  nome: string;
+  cognome: string;
+  codiceFiscale: string;
+};
+
+/** Riepilogo di una sessione per lo storico (senza quesiti, soluzioni o risposte). */
+export type SessioneAndamento = {
+  id: string;
+  data: string;
+  stato: StatoSessione;
+  punteggio: number | null;
+  livelloDifficolta: number;
+  eserciziSvolti: number;
+  eserciziTotali: number;
+};
+
+/** Payload restituito dall'endpoint di andamento del paziente (RF_MD_2, RF_TT_2). */
+export type RispostaAndamentoPaziente = {
+  paziente: PazienteAndamento;
+  piano: PianoStimolazioneDettaglio | null;
+  andamento: AndamentoPaziente;
+  sessioni: SessioneAndamento[];
 };
 
 const GIORNI_FINESTRA_FREQUENZA = 28;
