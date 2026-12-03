@@ -1,10 +1,16 @@
 import { Suspense } from "react";
+import { RiepilogoPianoStimolazione } from "@/components/RiepilogoPianoStimolazione";
 import { RiepilogoQuestionariPaziente } from "@/components/RiepilogoQuestionariPaziente";
 import { SchedaPazienteAssociatoPage } from "@/components/SchedaPazienteAssociatoPage";
 
 type ParametriPagina = { params: Promise<{ id: string }> };
 
-// L'id del paziente è noto solo a runtime: il riquadro si legge dentro Suspense.
+// L'id del paziente è noto solo a runtime: piano e questionari si leggono dentro Suspense.
+async function PianoDelPaziente({ params }: ParametriPagina) {
+  const { id } = await params;
+  return <RiepilogoPianoStimolazione pazienteId={id} />;
+}
+
 async function QuestionariDelPaziente({ params }: ParametriPagina) {
   const { id } = await params;
   const pazienteId = encodeURIComponent(id);
@@ -18,8 +24,8 @@ async function QuestionariDelPaziente({ params }: ParametriPagina) {
   );
 }
 
-// Scheda anagrafica del paziente associato al medico (RF_MD_3), con il riquadro dei questionari
-// informativi (RF_MD_7, RF_MD_9). Andamento e piano di stimolazione li aggiungono i loro requisiti.
+// Scheda anagrafica del paziente associato al medico (RF_MD_3), con il riquadro del piano di
+// stimolazione (RF_MD_1) e dei questionari informativi (RF_MD_7, RF_MD_9).
 export default function SchedaPazienteMedicoPage({ params }: ParametriPagina) {
   return (
     <div className="flex flex-1 flex-col gap-6">
@@ -30,6 +36,9 @@ export default function SchedaPazienteMedicoPage({ params }: ParametriPagina) {
         percorsoBaseScheda="/medico/pazienti"
         azioni={[]}
       />
+      <Suspense fallback={null}>
+        <PianoDelPaziente params={params} />
+      </Suspense>
       <Suspense fallback={null}>
         <QuestionariDelPaziente params={params} />
       </Suspense>

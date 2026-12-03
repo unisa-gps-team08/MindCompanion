@@ -113,6 +113,8 @@ const PATTERN_COMPILA_QUESTIONARIO_TUTORE =
   /^\/tutore\/pazienti\/[^/]+\/questionari\/[^/]+$/;
 const PATTERN_SCHEDA_PAZIENTE =
   /^\/(nutrizionista|medico|tutore)\/pazienti\/[^/]+$/;
+const PATTERN_NUOVO_PIANO_STIMOLAZIONE =
+  /^\/medico\/pazienti\/[^/]+\/piano\/nuovo$/;
 
 function ricavaSottoPagina(pathname: string): string | undefined {
   if (SOTTOPAGINE_NOTE[pathname]) {
@@ -129,6 +131,9 @@ function ricavaSottoPagina(pathname: string): string | undefined {
   }
   if (PATTERN_COMPILA_QUESTIONARIO_TUTORE.test(pathname)) {
     return "Compila questionario";
+  }
+  if (PATTERN_NUOVO_PIANO_STIMOLAZIONE.test(pathname)) {
+    return "Crea piano di stimolazione";
   }
   if (PATTERN_SCHEDA_PAZIENTE.test(pathname)) {
     return "Scheda paziente";
