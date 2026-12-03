@@ -108,6 +108,9 @@ const SOTTOPAGINE_NOTE: Record<string, string> = {
 const PATTERN_MODIFICA_UTENTE = /^\/amministratore\/utenti\/[^/]+\/modifica$/;
 const PATTERN_ASSOCIAZIONI_PAZIENTE =
   /^\/amministratore\/pazienti\/[^/]+\/associazioni$/;
+const PATTERN_QUESTIONARI_TUTORE = /^\/tutore\/pazienti\/[^/]+\/questionari$/;
+const PATTERN_COMPILA_QUESTIONARIO_TUTORE =
+  /^\/tutore\/pazienti\/[^/]+\/questionari\/[^/]+$/;
 const PATTERN_SCHEDA_PAZIENTE =
   /^\/(nutrizionista|medico|tutore)\/pazienti\/[^/]+$/;
 
@@ -120,6 +123,12 @@ function ricavaSottoPagina(pathname: string): string | undefined {
   }
   if (PATTERN_ASSOCIAZIONI_PAZIENTE.test(pathname)) {
     return "Gestione associazioni";
+  }
+  if (PATTERN_QUESTIONARI_TUTORE.test(pathname)) {
+    return "Questionari medici";
+  }
+  if (PATTERN_COMPILA_QUESTIONARIO_TUTORE.test(pathname)) {
+    return "Compila questionario";
   }
   if (PATTERN_SCHEDA_PAZIENTE.test(pathname)) {
     return "Scheda paziente";
