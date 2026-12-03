@@ -103,6 +103,7 @@ export const VOCI_MENU_PER_RUOLO: Record<RuoloUtente, readonly VoceMenu[]> = {
 
 const SOTTOPAGINE_NOTE: Record<string, string> = {
   "/amministratore/utenti/nuovo": "Aggiungi nuovo utente",
+  "/paziente/esercizi": "Sessione di stimolazione",
 };
 
 const PATTERN_MODIFICA_UTENTE = /^\/amministratore\/utenti\/[^/]+\/modifica$/;
@@ -113,6 +114,10 @@ const PATTERN_COMPILA_QUESTIONARIO_TUTORE =
   /^\/tutore\/pazienti\/[^/]+\/questionari\/[^/]+$/;
 const PATTERN_SCHEDA_PAZIENTE =
   /^\/(nutrizionista|medico|tutore)\/pazienti\/[^/]+$/;
+const PATTERN_ANDAMENTO_PAZIENTE =
+  /^\/(medico|tutore)\/pazienti\/[^/]+\/andamento$/;
+const PATTERN_NUOVO_PIANO_STIMOLAZIONE =
+  /^\/medico\/pazienti\/[^/]+\/piano\/nuovo$/;
 
 function ricavaSottoPagina(pathname: string): string | undefined {
   if (SOTTOPAGINE_NOTE[pathname]) {
@@ -129,6 +134,12 @@ function ricavaSottoPagina(pathname: string): string | undefined {
   }
   if (PATTERN_COMPILA_QUESTIONARIO_TUTORE.test(pathname)) {
     return "Compila questionario";
+  }
+  if (PATTERN_ANDAMENTO_PAZIENTE.test(pathname)) {
+    return "Andamento paziente";
+  }
+  if (PATTERN_NUOVO_PIANO_STIMOLAZIONE.test(pathname)) {
+    return "Crea piano di stimolazione";
   }
   if (PATTERN_SCHEDA_PAZIENTE.test(pathname)) {
     return "Scheda paziente";

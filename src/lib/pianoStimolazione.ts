@@ -7,9 +7,44 @@ export const LIVELLO_MAX = 5;
 export const ESERCIZI_MIN = 5;
 export const ESERCIZI_MAX = 20;
 
+export const LIVELLI_DIFFICOLTA = [1, 2, 3, 4, 5] as const;
+
+// Allineati a PARAMETRI_LIVELLO del Generatore Esercizi, replicati qui per non importare @/db nella View.
+export const NOMI_LIVELLO_PIANO: Readonly<Record<number, string>> = {
+  1: "Iniziale",
+  2: "Base",
+  3: "Intermedio",
+  4: "Avanzato",
+  5: "Esperto",
+};
+
 /** Stati dello statechart «Ciclo di vita del piano di stimolazione» (l'eliminazione è lo stato finale). */
 export const STATI_PIANO_STIMOLAZIONE = ["ATTIVO", "SOSPESO"] as const;
 export type StatoPianoStimolazione = (typeof STATI_PIANO_STIMOLAZIONE)[number];
+
+export const ETICHETTE_STATO_PIANO: Readonly<
+  Record<StatoPianoStimolazione, string>
+> = {
+  ATTIVO: "Attivo",
+  SOSPESO: "Sospeso",
+};
+
+/** Formatta il livello di difficoltà con il suo nome (es. "2 (Base)"). */
+export function formattaLivelloPiano(livello: number): string {
+  const nome = NOMI_LIVELLO_PIANO[livello];
+  return nome ? `${livello} (${nome})` : String(livello);
+}
+
+/** Formatta una data ISO del piano nel formato DD/MM/YYYY (it-IT). */
+export function formattaDataPiano(dataIso: string): string {
+  const data = new Date(dataIso);
+  if (Number.isNaN(data.getTime())) return dataIso;
+  return new Intl.DateTimeFormat("it-IT", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  }).format(data);
+}
 
 /** Parametri clinici del piano, dopo la validazione lato server. */
 export type ParametriPiano = {
