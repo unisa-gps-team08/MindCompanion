@@ -18,6 +18,7 @@ type SelettoreLivelloProps = {
   errore?: string;
   disabilitato: boolean;
   onSeleziona: (livello: number) => void;
+  etichetta?: string;
 };
 
 /** Gruppo radiogroup accessibile per il livello di difficoltà (1–5), riusabile da RF_MD_4. */
@@ -26,6 +27,7 @@ export function SelettoreLivelloDifficolta({
   errore,
   disabilitato,
   onSeleziona,
+  etichetta = "1. Livello di difficoltà iniziale",
 }: SelettoreLivelloProps) {
   const idErrore = useId();
 
@@ -37,7 +39,7 @@ export function SelettoreLivelloDifficolta({
       )}
     >
       <legend className="text-base font-semibold text-foreground">
-        1. Livello di difficoltà iniziale{" "}
+        {etichetta}{" "}
         <span aria-hidden="true" className="text-destructive">
           *
         </span>
@@ -45,7 +47,7 @@ export function SelettoreLivelloDifficolta({
 
       <div
         role="radiogroup"
-        aria-label="Livello di difficoltà iniziale"
+        aria-label={etichetta}
         aria-invalid={errore ? true : undefined}
         aria-describedby={errore ? idErrore : undefined}
         className="flex flex-wrap gap-2.5"
@@ -182,9 +184,9 @@ export function ConfermaPianoCreato({
   return (
     <div className="flex flex-col gap-6">
       <Avviso tipo="successo">
-        Piano di stimolazione creato con successo nello stato &ldquo;Attivo&rdquo;.
-        Al successivo accesso il paziente troverà la sessione prescritta nella
-        propria area.
+        Piano di stimolazione creato con successo nello stato
+        &ldquo;Attivo&rdquo;. Al successivo accesso il paziente troverà la
+        sessione prescritta nella propria area.
       </Avviso>
 
       <dl className="grid gap-4 rounded-xl border border-border bg-card p-5 shadow-xs sm:grid-cols-3">

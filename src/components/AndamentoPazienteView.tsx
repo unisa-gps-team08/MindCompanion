@@ -190,8 +190,9 @@ export function AndamentoPazienteView({
 
       {piano?.stato === "SOSPESO" && (
         <Avviso tipo="informazione">
-          Il piano di stimolazione di questo paziente è attualmente sospeso:
-          puoi comunque consultare lo storico delle sessioni svolte.
+          Il piano di stimolazione di questo paziente è attualmente sospeso: la
+          modifica dei parametri non è consentita finché il piano non viene
+          riattivato. Puoi comunque consultare lo storico delle sessioni svolte.
         </Avviso>
       )}
 
