@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { RiepilogoQuestionariInformativi } from "@/components/RiepilogoQuestionariInformativi";
+import { RiepilogoQuestionariPaziente } from "@/components/RiepilogoQuestionariPaziente";
 import { SchedaPazienteAssociatoPage } from "@/components/SchedaPazienteAssociatoPage";
 
 type ParametriPagina = { params: Promise<{ id: string }> };
@@ -7,7 +7,15 @@ type ParametriPagina = { params: Promise<{ id: string }> };
 // L'id del paziente è noto solo a runtime: il riquadro si legge dentro Suspense.
 async function QuestionariDelPaziente({ params }: ParametriPagina) {
   const { id } = await params;
-  return <RiepilogoQuestionariInformativi pazienteId={id} />;
+  const pazienteId = encodeURIComponent(id);
+  return (
+    <RiepilogoQuestionariPaziente
+      endpointApi={`/api/doctor/patients/${pazienteId}/questionnaires`}
+      percorsoQuestionari={`/medico/pazienti/${pazienteId}/questionari`}
+      titolo="Questionari informativi"
+      etichettaCrea="Crea questionario informativo"
+    />
+  );
 }
 
 // Scheda anagrafica del paziente associato al medico (RF_MD_3), con il riquadro dei questionari

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { ClipboardList, Plus } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -21,25 +21,33 @@ function contaPerStato(
   return conteggi;
 }
 
-// Riquadro dei questionari informativi nella scheda del paziente (RF_MD_7, RF_MD_9): pulsante
-// "Crea questionario informativo" e stato dei questionari, aggiornato a ogni apertura della scheda.
-// Se il paziente non è associato l'API risponde 403 e il riquadro non compare.
-export function RiepilogoQuestionariInformativi({
-  pazienteId,
-}: {
-  pazienteId: string;
-}) {
-  const id = encodeURIComponent(pazienteId);
+type RiepilogoQuestionariPazienteProps = {
+  /** Endpoint dei questionari del paziente, es. /api/doctor/patients/{id}/questionnaires. */
+  endpointApi: string;
+  /** Pagina dei questionari del paziente: la creazione è in {percorsoQuestionari}/nuovo. */
+  percorsoQuestionari: string;
+  titolo: string;
+  etichettaCrea: string;
+};
+
+// Riquadro dei questionari nella scheda del paziente, comune al questionario informativo (RF_MD_7,
+// RF_MD_9) e a quello alimentare (RF_NT_3): pulsante di creazione e numero di questionari per
+// stato, aggiornato a ogni apertura della scheda. Se il paziente non è associato l'API risponde
+// 403 e il riquadro non compare.
+export function RiepilogoQuestionariPaziente({
+  endpointApi,
+  percorsoQuestionari,
+  titolo,
+  etichettaCrea,
+}: RiepilogoQuestionariPazienteProps) {
+  const idTitolo = useId();
   const [conteggi, setConteggi] = useState<Conteggi | null | undefined>(
     undefined,
   );
 
   useEffect(() => {
     const controller = new AbortController();
-    fetch(`/api/doctor/patients/${id}/questionnaires`, {
-      cache: "no-store",
-      signal: controller.signal,
-    })
+    fetch(endpointApi, { cache: "no-store", signal: controller.signal })
       .then(async (risposta) => {
         const dati = (await risposta.json().catch(() => ({}))) as {
           questionari?: RiepilogoQuestionario[];
@@ -55,13 +63,13 @@ export function RiepilogoQuestionariInformativi({
           setConteggi(null);
       });
     return () => controller.abort();
-  }, [id]);
+  }, [endpointApi]);
 
   if (conteggi === null) return null;
 
   return (
     <section
-      aria-labelledby="titolo-questionari-informativi"
+      aria-labelledby={idTitolo}
       className="mx-auto flex w-full max-w-5xl flex-col gap-4 rounded-xl border border-border bg-card p-5 shadow-xs"
     >
       <div className="flex items-start gap-3">
@@ -69,11 +77,8 @@ export function RiepilogoQuestionariInformativi({
           <ClipboardList aria-hidden="true" className="size-5" />
         </div>
         <div className="flex flex-col gap-1">
-          <h2
-            id="titolo-questionari-informativi"
-            className="text-base font-semibold"
-          >
-            Questionari informativi
+          <h2 id={idTitolo} className="text-base font-semibold">
+            {titolo}
           </h2>
           <p className="text-sm text-muted-foreground">
             Crea il questionario, invialo al tutore o al paziente e seguine lo
@@ -99,14 +104,14 @@ export function RiepilogoQuestionariInformativi({
 
       <div className="flex flex-wrap gap-3">
         <Link
-          href={`/medico/pazienti/${id}/questionari/nuovo`}
+          href={`${percorsoQuestionari}/nuovo`}
           className={buttonVariants({ className: "h-11 px-4 text-base" })}
         >
           <Plus aria-hidden="true" />
-          Crea questionario informativo
+          {etichettaCrea}
         </Link>
         <Link
-          href={`/medico/pazienti/${id}/questionari`}
+          href={percorsoQuestionari}
           className={buttonVariants({
             variant: "outline",
             className: "h-11 px-4 text-base",
