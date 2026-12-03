@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useState } from "react";
+import { useCallback, useEffect, useId, useState } from "react";
 import { Plus, Puzzle } from "lucide-react";
+import { EliminaPianoStimolazioneButton } from "@/components/EliminaPianoStimolazioneButton";
+import { ToastEsito, type DatiToast } from "@/components/ToastEsito";
 import { buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
@@ -25,9 +27,9 @@ type RispostaPiano = {
 };
 
 /**
- * Riquadro del piano di stimolazione nella scheda del paziente del medico (RF_MD_1, UI_MD_2):
- * mostra il pulsante "Aggiungi piano di stimolazione" solo se il paziente non ha un piano
- * (Paziente 0..1 PianoStimolazione), altrimenti mostra i parametri del piano assegnato.
+ * Riquadro del piano di stimolazione nella scheda del paziente del medico (RF_MD_1, RF_MD_10):
+ * mostra "Aggiungi piano di stimolazione" solo se il paziente non ha un piano (Paziente 0..1
+ * PianoStimolazione), altrimenti mostra i parametri del piano assegnato e l'azione di eliminazione.
  */
 export function RiepilogoPianoStimolazione({
   pazienteId,
@@ -36,7 +38,19 @@ export function RiepilogoPianoStimolazione({
 }) {
   const idTitolo = useId();
   const [stato, setStato] = useState<StatoPiano>({ fase: "caricamento" });
+  const [toast, setToast] = useState<DatiToast | null>(null);
   const idCodificato = encodeURIComponent(pazienteId);
+  const chiudiToast = useCallback(() => setToast(null), []);
+
+  const gestisciEliminazione = useCallback(() => {
+    setStato({ fase: "assente" });
+    setToast({
+      id: Date.now(),
+      tipo: "successo",
+      messaggio:
+        "Piano di stimolazione eliminato. Le sessioni svolte restano consultabili nell'andamento.",
+    });
+  }, []);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -71,96 +85,107 @@ export function RiepilogoPianoStimolazione({
   if (stato.fase === "nascosto") return null;
 
   return (
-    <section
-      aria-labelledby={idTitolo}
-      className="mx-auto flex w-full max-w-5xl flex-col gap-4 rounded-xl border border-border bg-card p-5 shadow-xs"
-    >
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-secondary text-primary">
-            <Puzzle aria-hidden="true" className="size-5" />
+    <>
+      <section
+        aria-labelledby={idTitolo}
+        className="mx-auto flex w-full max-w-5xl flex-col gap-4 rounded-xl border border-border bg-card p-5 shadow-xs"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-secondary text-primary">
+              <Puzzle aria-hidden="true" className="size-5" />
+            </div>
+            <h2 id={idTitolo} className="text-base font-semibold">
+              Piano di stimolazione cognitiva
+            </h2>
           </div>
-          <h2 id={idTitolo} className="text-base font-semibold">
-            Piano di stimolazione cognitiva
-          </h2>
+
+          {stato.fase === "presente" && (
+            <span
+              className={cn(
+                "inline-flex items-center rounded-full border px-3 py-0.5 text-xs font-semibold",
+                stato.piano.stato === "ATTIVO"
+                  ? "border-success/30 bg-success/10 text-success"
+                  : "border-border bg-secondary text-secondary-foreground",
+              )}
+            >
+              {ETICHETTE_STATO_PIANO[stato.piano.stato]}
+            </span>
+          )}
         </div>
+
+        {stato.fase === "caricamento" && (
+          <Skeleton className="h-20 w-full rounded-lg" />
+        )}
+
+        {stato.fase === "assente" && (
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-dashed border-border bg-muted/40 p-4">
+            <div className="flex flex-col gap-1">
+              <p className="text-sm font-semibold text-foreground">
+                Nessun piano di stimolazione attivo o sospeso
+              </p>
+              <p className="text-sm text-muted-foreground">
+                Il paziente non ha ancora un percorso cognitivo assegnato.
+              </p>
+            </div>
+            <Link
+              href={`/medico/pazienti/${idCodificato}/piano/nuovo`}
+              className={buttonVariants({ className: "h-11 px-4 text-base" })}
+            >
+              <Plus aria-hidden="true" className="size-4" />
+              <span>Aggiungi piano di stimolazione</span>
+            </Link>
+          </div>
+        )}
 
         {stato.fase === "presente" && (
-          <span
-            className={cn(
-              "inline-flex items-center rounded-full border px-3 py-0.5 text-xs font-semibold",
-              stato.piano.stato === "ATTIVO"
-                ? "border-success/30 bg-success/10 text-success"
-                : "border-border bg-secondary text-secondary-foreground",
-            )}
-          >
-            {ETICHETTE_STATO_PIANO[stato.piano.stato]}
-          </span>
+          <div className="flex flex-col gap-4">
+            <dl className="grid gap-4 rounded-lg border border-border bg-background/60 p-4 sm:grid-cols-2 lg:grid-cols-4">
+              <div>
+                <dt className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+                  Livello di difficoltà
+                </dt>
+                <dd className="mt-0.5 text-sm font-semibold text-foreground">
+                  {formattaLivelloPiano(stato.piano.livelloDifficolta)}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+                  Esercizi per sessione
+                </dt>
+                <dd className="mt-0.5 text-sm font-semibold text-foreground">
+                  {stato.piano.numeroEsercizi}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+                  Data creazione
+                </dt>
+                <dd className="mt-0.5 text-sm font-semibold text-foreground">
+                  {formattaDataPiano(stato.piano.dataCreazione)}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+                  Ultima revisione
+                </dt>
+                <dd className="mt-0.5 text-sm font-semibold text-foreground">
+                  {stato.piano.dataUltimaRevisione
+                    ? formattaDataPiano(stato.piano.dataUltimaRevisione)
+                    : "—"}
+                </dd>
+              </div>
+            </dl>
+            <div className="flex flex-wrap items-center justify-end gap-3">
+              <EliminaPianoStimolazioneButton
+                pazienteId={pazienteId}
+                onEliminato={gestisciEliminazione}
+              />
+            </div>
+          </div>
         )}
-      </div>
-
-      {stato.fase === "caricamento" && (
-        <Skeleton className="h-20 w-full rounded-lg" />
-      )}
-
-      {stato.fase === "assente" && (
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-dashed border-border bg-muted/40 p-4">
-          <div className="flex flex-col gap-1">
-            <p className="text-sm font-semibold text-foreground">
-              Nessun piano di stimolazione attivo o sospeso
-            </p>
-            <p className="text-sm text-muted-foreground">
-              Il paziente non ha ancora un percorso cognitivo assegnato.
-            </p>
-          </div>
-          <Link
-            href={`/medico/pazienti/${idCodificato}/piano/nuovo`}
-            className={buttonVariants({ className: "h-11 px-4 text-base" })}
-          >
-            <Plus aria-hidden="true" className="size-4" />
-            <span>Aggiungi piano di stimolazione</span>
-          </Link>
-        </div>
-      )}
-
-      {stato.fase === "presente" && (
-        <dl className="grid gap-4 rounded-lg border border-border bg-background/60 p-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div>
-            <dt className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-              Livello di difficoltà
-            </dt>
-            <dd className="mt-0.5 text-sm font-semibold text-foreground">
-              {formattaLivelloPiano(stato.piano.livelloDifficolta)}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-              Esercizi per sessione
-            </dt>
-            <dd className="mt-0.5 text-sm font-semibold text-foreground">
-              {stato.piano.numeroEsercizi}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-              Data creazione
-            </dt>
-            <dd className="mt-0.5 text-sm font-semibold text-foreground">
-              {formattaDataPiano(stato.piano.dataCreazione)}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-              Ultima revisione
-            </dt>
-            <dd className="mt-0.5 text-sm font-semibold text-foreground">
-              {stato.piano.dataUltimaRevisione
-                ? formattaDataPiano(stato.piano.dataUltimaRevisione)
-                : "—"}
-            </dd>
-          </div>
-        </dl>
-      )}
-    </section>
+      </section>
+      <ToastEsito toast={toast} onChiudi={chiudiToast} />
+    </>
   );
 }
