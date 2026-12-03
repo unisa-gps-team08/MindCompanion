@@ -4,6 +4,10 @@ import path from "node:path";
 import { test } from "node:test";
 import {
   calcolaAndamento,
+  formattaDataSessione,
+  formattaFrequenzaSettimanale,
+  formattaLivelloDifficolta,
+  formattaStatoSessione,
   type SessionePerAndamento,
   type StatoSessione,
 } from "../src/lib/andamento.ts";
@@ -116,4 +120,23 @@ test("RF_MD_2 — esclude sessioni non completate e considera la finestra di 4 s
     andamento.serieStorica.map((punto) => punto.sessioneId),
     ["vecchia", "recente"],
   );
+});
+
+// Frame RF_MD_2 / UI_MD_1 — Formattazione di livello di difficoltà, frequenza, stato e data.
+test("RF_MD_2 / UI_MD_1 — formattazione indicatori e storico sessioni", () => {
+  assert.equal(formattaLivelloDifficolta(1), "1 (Iniziale)");
+  assert.equal(formattaLivelloDifficolta(2), "2 (Base)");
+  assert.equal(formattaLivelloDifficolta(5), "5 (Esperto)");
+  assert.equal(formattaLivelloDifficolta(null), "—");
+
+  assert.equal(formattaFrequenzaSettimanale(0), "0 / settimana");
+  assert.equal(formattaFrequenzaSettimanale(2), "2 / settimana");
+  assert.equal(formattaFrequenzaSettimanale(1.8), "1,8 / settimana");
+
+  assert.equal(formattaStatoSessione("COMPLETATA"), "Completata");
+  assert.equal(formattaStatoSessione("INTERROTTA"), "Interrotta");
+  assert.equal(formattaStatoSessione("SOSPESA"), "Sospesa");
+  assert.equal(formattaStatoSessione("IN_SVOLGIMENTO"), "In svolgimento");
+
+  assert.equal(formattaDataSessione("2026-12-01T10:00:00Z"), "01/12/2026");
 });

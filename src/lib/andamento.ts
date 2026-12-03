@@ -64,6 +64,56 @@ export type RispostaAndamentoPaziente = {
   sessioni: SessioneAndamento[];
 };
 
+// Allineati a PARAMETRI_LIVELLO del Generatore Esercizi, replicati qui per non importare @/db nella View.
+const NOMI_LIVELLO: Readonly<Record<number, string>> = {
+  1: "Iniziale",
+  2: "Base",
+  3: "Intermedio",
+  4: "Avanzato",
+  5: "Esperto",
+};
+
+const ETICHETTE_STATO_SESSIONE: Readonly<Record<StatoSessione, string>> = {
+  COMPLETATA: "Completata",
+  INTERROTTA: "Interrotta",
+  SOSPESA: "Sospesa",
+  IN_SVOLGIMENTO: "In svolgimento",
+};
+
+/** Formatta il livello di difficoltà come nel mockup UI_MD_1 (es. "2 (Base)"), oppure "—" se assente. */
+export function formattaLivelloDifficolta(livello: number | null): string {
+  if (livello === null) return "—";
+  const nome = NOMI_LIVELLO[livello];
+  return nome ? `${livello} (${nome})` : String(livello);
+}
+
+/** Formatta la frequenza settimanale in italiano (es. "1,8 / settimana", "2 / settimana"). */
+export function formattaFrequenzaSettimanale(frequenza: number): string {
+  const numero = Number.isInteger(frequenza)
+    ? String(frequenza)
+    : frequenza.toLocaleString("it-IT", {
+        minimumFractionDigits: 1,
+        maximumFractionDigits: 1,
+      });
+  return `${numero} / settimana`;
+}
+
+/** Restituisce l'etichetta leggibile dello stato della sessione. */
+export function formattaStatoSessione(stato: StatoSessione): string {
+  return ETICHETTE_STATO_SESSIONE[stato];
+}
+
+/** Formatta una data ISO della sessione nel formato DD/MM/YYYY (it-IT). */
+export function formattaDataSessione(dataIso: string): string {
+  const data = new Date(dataIso);
+  if (Number.isNaN(data.getTime())) return dataIso;
+  return new Intl.DateTimeFormat("it-IT", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  }).format(data);
+}
+
 const GIORNI_FINESTRA_FREQUENZA = 28;
 const SETTIMANE_FINESTRA_FREQUENZA = 4;
 const MS_PER_GIORNO = 86_400_000;
