@@ -60,6 +60,7 @@ Installa pnpm con `npm install --global pnpm@10.33.2`. Dettagli nella
 | Installare le dipendenze | `pnpm install --frozen-lockfile` | Installa solo le versioni del lockfile. Nuove dipendenze passano da una PR del team. |
 | Avviare il server di sviluppo | `pnpm dev` | Su `localhost:3000`. Imposta in `.env.local` un `MONGODB_URI` verso un MongoDB 8.0 raggiungibile, altrimenti `/api/health` risponde `503`. |
 | Eseguire il lint | `pnpm lint` | ESLint. |
+| Formattare il codice | `pnpm format` | Prettier con le regole predefinite. `pnpm format:check` verifica senza modificare. |
 | Fare la build di produzione | `pnpm build` | Include il controllo dei tipi TypeScript. |
 | Avviare la build di produzione | `pnpm start` | Dopo `pnpm build`, su `localhost:3000`. |
 | Eseguire la suite di test | `pnpm test` | I test d'integrazione richiedono `pnpm build` e un `MONGODB_URI` verso un database di test. |
