@@ -24,12 +24,7 @@
           "tipo": "INTRUSO_SEMANTICO",
           "livelloDifficolta": 2,
           "quesito": "Seleziona la parola che non appartiene al gruppo:",
-          "opzioniRisposta": [
-            "Bosco",
-            "Mosca",
-            "Zanzara",
-            "Farfalla"
-          ],
+          "opzioniRisposta": ["Bosco", "Mosca", "Zanzara", "Farfalla"],
           "rispostaCorretta": "Bosco",
           "aiuti": [
             "Guardiamo meglio. Tre parole indicano insetti, una no.",
@@ -52,20 +47,10 @@
           "livelloDifficolta": 2,
           "quesito": "Quale parola non era nella lista?",
           "memorizzazione": {
-            "elementi": [
-              "Bagno",
-              "Spiaggia",
-              "Violino",
-              "Topo"
-            ],
+            "elementi": ["Bagno", "Spiaggia", "Violino", "Topo"],
             "secondi": 14
           },
-          "opzioniRisposta": [
-            "Cioccolato",
-            "Bagno",
-            "Spiaggia",
-            "Violino"
-          ],
+          "opzioniRisposta": ["Cioccolato", "Bagno", "Spiaggia", "Violino"],
           "rispostaCorretta": "Cioccolato",
           "aiuti": [
             "Stai andando bene. Ripensa a tutte le parole della lista.",
@@ -95,12 +80,7 @@
           "livelloDifficolta": 2,
           "quesito": "Che mese viene dopo?",
           "stimolo": "Questo mese è luglio.",
-          "opzioniRisposta": [
-            "Ottobre",
-            "Giugno",
-            "Luglio",
-            "Agosto"
-          ],
+          "opzioniRisposta": ["Ottobre", "Giugno", "Luglio", "Agosto"],
           "rispostaCorretta": "Agosto",
           "aiuti": [
             "Stai andando bene. Conta un mese alla volta.",
@@ -123,10 +103,7 @@
           "livelloDifficolta": 2,
           "quesito": "Cosa aveva Lucia?",
           "memorizzazione": {
-            "elementi": [
-              "Lucia – portafoglio",
-              "Francesca – forchetta"
-            ],
+            "elementi": ["Lucia – portafoglio", "Francesca – forchetta"],
             "secondi": 14
           },
           "opzioniRisposta": [
@@ -171,12 +148,7 @@
           "livelloDifficolta": 2,
           "quesito": "Quale numero viene dopo?",
           "stimolo": "34, 31, 28, 25, ?",
-          "opzioniRisposta": [
-            "21",
-            "22",
-            "19",
-            "25"
-          ],
+          "opzioniRisposta": ["21", "22", "19", "25"],
           "rispostaCorretta": "22",
           "aiuti": [
             "Stai andando bene. Guarda di quanto cambia ogni numero.",
@@ -232,12 +204,7 @@
           "livelloDifficolta": 3,
           "quesito": "Quale parola ha lo stesso significato?",
           "stimolo": "TERMINARE",
-          "opzioniRisposta": [
-            "Pulire",
-            "Partire",
-            "Concludere",
-            "Salire"
-          ],
+          "opzioniRisposta": ["Pulire", "Partire", "Concludere", "Salire"],
           "rispostaCorretta": "Concludere",
           "aiuti": [
             "Con calma, c'è tempo. Prova a usare «terminare» in una frase.",
@@ -260,20 +227,10 @@
           "livelloDifficolta": 2,
           "quesito": "Quale parola non era nella lista?",
           "memorizzazione": {
-            "elementi": [
-              "Stivale",
-              "Budino",
-              "Mosca",
-              "Vento"
-            ],
+            "elementi": ["Stivale", "Budino", "Mosca", "Vento"],
             "secondi": 14
           },
-          "opzioniRisposta": [
-            "Vento",
-            "Budino",
-            "Mosca",
-            "Letto"
-          ],
+          "opzioniRisposta": ["Vento", "Budino", "Mosca", "Letto"],
           "rispostaCorretta": "Letto",
           "aiuti": [
             "Va tutto bene. Ripensa a tutte le parole della lista.",
@@ -296,12 +253,7 @@
           "livelloDifficolta": 2,
           "quesito": "Che mese viene dopo?",
           "stimolo": "Questo mese è febbraio.",
-          "opzioniRisposta": [
-            "Gennaio",
-            "Maggio",
-            "Marzo",
-            "Febbraio"
-          ],
+          "opzioniRisposta": ["Gennaio", "Maggio", "Marzo", "Febbraio"],
           "rispostaCorretta": "Marzo",
           "aiuti": [
             "Con calma, c'è tempo. Conta un mese alla volta.",
@@ -331,18 +283,10 @@
           "livelloDifficolta": 2,
           "quesito": "Cosa aveva Teresa?",
           "memorizzazione": {
-            "elementi": [
-              "Andrea – telecomando",
-              "Teresa – dadi"
-            ],
+            "elementi": ["Andrea – telecomando", "Teresa – dadi"],
             "secondi": 14
           },
-          "opzioniRisposta": [
-            "Scala",
-            "Telecomando",
-            "Dadi",
-            "Tovagliolo"
-          ],
+          "opzioniRisposta": ["Scala", "Telecomando", "Dadi", "Tovagliolo"],
           "rispostaCorretta": "Dadi",
           "aiuti": [
             "Ci sei quasi! Ripensa a chi aveva ciascun oggetto.",
@@ -379,12 +323,7 @@
           "livelloDifficolta": 2,
           "quesito": "Quale numero viene dopo?",
           "stimolo": "41, 36, 31, 26, ?",
-          "opzioniRisposta": [
-            "16",
-            "22",
-            "21",
-            "20"
-          ],
+          "opzioniRisposta": ["16", "22", "21", "20"],
           "rispostaCorretta": "21",
           "aiuti": [
             "Riproviamo con calma. Guarda di quanto cambia ogni numero.",
@@ -425,12 +364,7 @@
           "tipo": "INTRUSO_SEMANTICO",
           "livelloDifficolta": 2,
           "quesito": "Seleziona la parola che non appartiene al gruppo:",
-          "opzioniRisposta": [
-            "Ricotta",
-            "Anatra",
-            "Oca",
-            "Gallina"
-          ],
+          "opzioniRisposta": ["Ricotta", "Anatra", "Oca", "Gallina"],
           "rispostaCorretta": "Ricotta",
           "aiuti": [
             "Guardiamo meglio. Tre parole indicano animali della fattoria, una no.",
@@ -453,20 +387,10 @@
           "livelloDifficolta": 2,
           "quesito": "Quale parola non era nella lista?",
           "memorizzazione": {
-            "elementi": [
-              "Pappagallo",
-              "Dama",
-              "Cappotto",
-              "Idraulico"
-            ],
+            "elementi": ["Pappagallo", "Dama", "Cappotto", "Idraulico"],
             "secondi": 14
           },
-          "opzioniRisposta": [
-            "Fiume",
-            "Dama",
-            "Idraulico",
-            "Cappotto"
-          ],
+          "opzioniRisposta": ["Fiume", "Dama", "Idraulico", "Cappotto"],
           "rispostaCorretta": "Fiume",
           "aiuti": [
             "Stai andando bene. Ripensa a tutte le parole della lista.",
@@ -496,12 +420,7 @@
           "livelloDifficolta": 2,
           "quesito": "Che mese c'era prima?",
           "stimolo": "Questo mese è febbraio.",
-          "opzioniRisposta": [
-            "Febbraio",
-            "Dicembre",
-            "Gennaio",
-            "Marzo"
-          ],
+          "opzioniRisposta": ["Febbraio", "Dicembre", "Gennaio", "Marzo"],
           "rispostaCorretta": "Gennaio",
           "aiuti": [
             "Proviamo insieme. Conta un mese alla volta.",
@@ -524,20 +443,10 @@
           "livelloDifficolta": 2,
           "quesito": "Quale di queste parole era nella lista?",
           "memorizzazione": {
-            "elementi": [
-              "Tigre",
-              "Pompiere",
-              "Frigorifero",
-              "Vento"
-            ],
+            "elementi": ["Tigre", "Pompiere", "Frigorifero", "Vento"],
             "secondi": 14
           },
-          "opzioniRisposta": [
-            "Arancia",
-            "Tigre",
-            "Aereo",
-            "Banana"
-          ],
+          "opzioniRisposta": ["Arancia", "Tigre", "Aereo", "Banana"],
           "rispostaCorretta": "Tigre",
           "aiuti": [
             "Con calma, c'è tempo. Prova a ripetere la lista dall'inizio.",
@@ -567,12 +476,7 @@
           "livelloDifficolta": 2,
           "quesito": "Quanto fa?",
           "stimolo": "9 + 10",
-          "opzioniRisposta": [
-            "29",
-            "20",
-            "19",
-            "1"
-          ],
+          "opzioniRisposta": ["29", "20", "19", "1"],
           "rispostaCorretta": "19",
           "aiuti": [
             "Nessun problema! Fai un passo alla volta.",
@@ -614,12 +518,7 @@
           "livelloDifficolta": 2,
           "quesito": "Quale parola significa il contrario?",
           "stimolo": "RAPIDO",
-          "opzioniRisposta": [
-            "Corto",
-            "Semplice",
-            "Tardo",
-            "Lieto"
-          ],
+          "opzioniRisposta": ["Corto", "Semplice", "Tardo", "Lieto"],
           "rispostaCorretta": "Tardo",
           "aiuti": [
             "Con calma, c'è tempo. Cerca la parola che dice l'opposto.",
@@ -642,20 +541,10 @@
           "livelloDifficolta": 2,
           "quesito": "Quale di queste parole era nella lista?",
           "memorizzazione": {
-            "elementi": [
-              "Nuoto",
-              "Pentola",
-              "Formica",
-              "Muratore"
-            ],
+            "elementi": ["Nuoto", "Pentola", "Formica", "Muratore"],
             "secondi": 14
           },
-          "opzioniRisposta": [
-            "Sandalo",
-            "Patata",
-            "Carota",
-            "Muratore"
-          ],
+          "opzioniRisposta": ["Sandalo", "Patata", "Carota", "Muratore"],
           "rispostaCorretta": "Muratore",
           "aiuti": [
             "Con calma, c'è tempo. Prova a ripetere la lista dall'inizio.",
@@ -678,12 +567,7 @@
           "livelloDifficolta": 2,
           "quesito": "Che mese c'era prima?",
           "stimolo": "Questo mese è maggio.",
-          "opzioniRisposta": [
-            "Maggio",
-            "Aprile",
-            "Giugno",
-            "Marzo"
-          ],
+          "opzioniRisposta": ["Maggio", "Aprile", "Giugno", "Marzo"],
           "rispostaCorretta": "Aprile",
           "aiuti": [
             "Riproviamo con calma. Conta un mese alla volta.",
@@ -706,20 +590,10 @@
           "livelloDifficolta": 2,
           "quesito": "Quale parola non era nella lista?",
           "memorizzazione": {
-            "elementi": [
-              "Gatto",
-              "Tavolo",
-              "Autobus",
-              "Arancia"
-            ],
+            "elementi": ["Gatto", "Tavolo", "Autobus", "Arancia"],
             "secondi": 14
           },
-          "opzioniRisposta": [
-            "Gatto",
-            "Pompiere",
-            "Arancia",
-            "Autobus"
-          ],
+          "opzioniRisposta": ["Gatto", "Pompiere", "Arancia", "Autobus"],
           "rispostaCorretta": "Pompiere",
           "aiuti": [
             "Ci sei quasi! Ripensa a tutte le parole della lista.",
@@ -749,12 +623,7 @@
           "livelloDifficolta": 2,
           "quesito": "Quale codice è uguale?",
           "stimolo": "8 0 5 5",
-          "opzioniRisposta": [
-            "8 3 5 5",
-            "8 0 5 5",
-            "8 0 9 5",
-            "3 0 5 5"
-          ],
+          "opzioniRisposta": ["8 3 5 5", "8 0 5 5", "8 0 9 5", "3 0 5 5"],
           "rispostaCorretta": "8 0 5 5",
           "aiuti": [
             "Un piccolo indizio. Confronta un carattere alla volta.",
@@ -803,12 +672,7 @@
           "livelloDifficolta": 2,
           "quesito": "Quale parola significa il contrario?",
           "stimolo": "SGRADEVOLE",
-          "opzioniRisposta": [
-            "Alto",
-            "Esteso",
-            "Grazioso",
-            "Bollente"
-          ],
+          "opzioniRisposta": ["Alto", "Esteso", "Grazioso", "Bollente"],
           "rispostaCorretta": "Grazioso",
           "aiuti": [
             "Con calma, c'è tempo. Cerca la parola che dice l'opposto.",
@@ -838,18 +702,10 @@
           "livelloDifficolta": 2,
           "quesito": "Cosa aveva Laura?",
           "memorizzazione": {
-            "elementi": [
-              "Laura – tazza",
-              "Pietro – chiavi"
-            ],
+            "elementi": ["Laura – tazza", "Pietro – chiavi"],
             "secondi": 14
           },
-          "opzioniRisposta": [
-            "Chiavi",
-            "Dadi",
-            "Tazza",
-            "Lampada"
-          ],
+          "opzioniRisposta": ["Chiavi", "Dadi", "Tazza", "Lampada"],
           "rispostaCorretta": "Tazza",
           "aiuti": [
             "Nessun problema! Ripensa a chi aveva ciascun oggetto.",
@@ -872,12 +728,7 @@
           "livelloDifficolta": 2,
           "quesito": "Che mese c'era prima?",
           "stimolo": "Questo mese è settembre.",
-          "opzioniRisposta": [
-            "Agosto",
-            "Luglio",
-            "Settembre",
-            "Giugno"
-          ],
+          "opzioniRisposta": ["Agosto", "Luglio", "Settembre", "Giugno"],
           "rispostaCorretta": "Agosto",
           "aiuti": [
             "Riproviamo con calma. Conta un mese alla volta.",
@@ -914,20 +765,10 @@
           "livelloDifficolta": 2,
           "quesito": "Quale parola non era nella lista?",
           "memorizzazione": {
-            "elementi": [
-              "Maiale",
-              "Torta",
-              "Sedia",
-              "Ombrello"
-            ],
+            "elementi": ["Maiale", "Torta", "Sedia", "Ombrello"],
             "secondi": 14
           },
-          "opzioniRisposta": [
-            "Spiaggia",
-            "Ombrello",
-            "Maiale",
-            "Sedia"
-          ],
+          "opzioniRisposta": ["Spiaggia", "Ombrello", "Maiale", "Sedia"],
           "rispostaCorretta": "Spiaggia",
           "aiuti": [
             "Nessun problema! Ripensa a tutte le parole della lista.",
@@ -950,12 +791,7 @@
           "livelloDifficolta": 2,
           "quesito": "Quanto fa?",
           "stimolo": "18 + 1",
-          "opzioniRisposta": [
-            "29",
-            "18",
-            "17",
-            "19"
-          ],
+          "opzioniRisposta": ["29", "18", "17", "19"],
           "rispostaCorretta": "19",
           "aiuti": [
             "Va tutto bene. Fai un passo alla volta.",
@@ -1025,20 +861,10 @@
           "livelloDifficolta": 2,
           "quesito": "Quale parola non era nella lista?",
           "memorizzazione": {
-            "elementi": [
-              "Biscotto",
-              "Coltello",
-              "Zebra",
-              "Traghetto"
-            ],
+            "elementi": ["Biscotto", "Coltello", "Zebra", "Traghetto"],
             "secondi": 14
           },
-          "opzioniRisposta": [
-            "Biscotto",
-            "Calcio",
-            "Zebra",
-            "Coltello"
-          ],
+          "opzioniRisposta": ["Biscotto", "Calcio", "Zebra", "Coltello"],
           "rispostaCorretta": "Calcio",
           "aiuti": [
             "Guardiamo meglio. Ripensa a tutte le parole della lista.",
@@ -1061,12 +887,7 @@
           "livelloDifficolta": 2,
           "quesito": "Che mese c'era prima?",
           "stimolo": "Questo mese è maggio.",
-          "opzioniRisposta": [
-            "Marzo",
-            "Febbraio",
-            "Aprile",
-            "Giugno"
-          ],
+          "opzioniRisposta": ["Marzo", "Febbraio", "Aprile", "Giugno"],
           "rispostaCorretta": "Aprile",
           "aiuti": [
             "Un piccolo indizio. Conta un mese alla volta.",
@@ -1089,10 +910,7 @@
           "livelloDifficolta": 2,
           "quesito": "Cosa aveva Antonio?",
           "memorizzazione": {
-            "elementi": [
-              "Antonio – calendario",
-              "Lucia – carte da gioco"
-            ],
+            "elementi": ["Antonio – calendario", "Lucia – carte da gioco"],
             "secondi": 14
           },
           "opzioniRisposta": [
@@ -1130,12 +948,7 @@
           "livelloDifficolta": 2,
           "quesito": "Quale numero viene dopo?",
           "stimolo": "1, 5, 9, 13, ?",
-          "opzioniRisposta": [
-            "13",
-            "17",
-            "18",
-            "21"
-          ],
+          "opzioniRisposta": ["13", "17", "18", "21"],
           "rispostaCorretta": "17",
           "aiuti": [
             "Ci sei quasi! Guarda di quanto cambia ogni numero.",
@@ -1177,12 +990,7 @@
           "livelloDifficolta": 3,
           "quesito": "Quale parola ha lo stesso significato?",
           "stimolo": "BOLLENTE",
-          "opzioniRisposta": [
-            "Completo",
-            "Noto",
-            "Rovente",
-            "Vicino"
-          ],
+          "opzioniRisposta": ["Completo", "Noto", "Rovente", "Vicino"],
           "rispostaCorretta": "Rovente",
           "aiuti": [
             "Con calma, c'è tempo. Prova a usare «bollente» in una frase.",
@@ -1205,18 +1013,10 @@
           "livelloDifficolta": 2,
           "quesito": "Cosa aveva Stefano?",
           "memorizzazione": {
-            "elementi": [
-              "Stefano – pallone",
-              "Enrico – coperta"
-            ],
+            "elementi": ["Stefano – pallone", "Enrico – coperta"],
             "secondi": 14
           },
-          "opzioniRisposta": [
-            "Pallone",
-            "Metro",
-            "Coperta",
-            "Righello"
-          ],
+          "opzioniRisposta": ["Pallone", "Metro", "Coperta", "Righello"],
           "rispostaCorretta": "Pallone",
           "aiuti": [
             "Va tutto bene. Ripensa a chi aveva ciascun oggetto.",
@@ -1246,12 +1046,7 @@
           "livelloDifficolta": 2,
           "quesito": "Quale numero viene dopo?",
           "stimolo": "38, 35, 32, 29, ?",
-          "opzioniRisposta": [
-            "25",
-            "26",
-            "27",
-            "23"
-          ],
+          "opzioniRisposta": ["25", "26", "27", "23"],
           "rispostaCorretta": "26",
           "aiuti": [
             "Proviamo insieme. Guarda di quanto cambia ogni numero.",
@@ -1266,20 +1061,10 @@
           "livelloDifficolta": 2,
           "quesito": "Quale di queste parole era nella lista?",
           "memorizzazione": {
-            "elementi": [
-              "Biscotto",
-              "Televisore",
-              "Treno",
-              "Trota"
-            ],
+            "elementi": ["Biscotto", "Televisore", "Treno", "Trota"],
             "secondi": 14
           },
-          "opzioniRisposta": [
-            "Pizzaiolo",
-            "Abete",
-            "Trota",
-            "Corsa"
-          ],
+          "opzioniRisposta": ["Pizzaiolo", "Abete", "Trota", "Corsa"],
           "rispostaCorretta": "Trota",
           "aiuti": [
             "Nessun problema! Prova a ripetere la lista dall'inizio.",
@@ -1294,12 +1079,7 @@
           "livelloDifficolta": 2,
           "quesito": "Quale codice è uguale?",
           "stimolo": "7 6 7 3",
-          "opzioniRisposta": [
-            "7 6 7 3",
-            "7 6 7 8",
-            "5 6 7 3",
-            "7 6 2 3"
-          ],
+          "opzioniRisposta": ["7 6 7 3", "7 6 7 8", "5 6 7 3", "7 6 2 3"],
           "rispostaCorretta": "7 6 7 3",
           "aiuti": [
             "Va tutto bene. Confronta un carattere alla volta.",
@@ -1333,12 +1113,7 @@
           "livelloDifficolta": 2,
           "quesito": "Quale parola ha lo stesso significato?",
           "stimolo": "TERMINARE",
-          "opzioniRisposta": [
-            "Perdere",
-            "Rispondere",
-            "Ricevere",
-            "Finire"
-          ],
+          "opzioniRisposta": ["Perdere", "Rispondere", "Ricevere", "Finire"],
           "rispostaCorretta": "Finire",
           "aiuti": [
             "Nessun problema! Prova a usare «terminare» in una frase.",
@@ -1361,18 +1136,10 @@
           "livelloDifficolta": 2,
           "quesito": "Cosa aveva Davide?",
           "memorizzazione": {
-            "elementi": [
-              "Davide – pentola",
-              "Enrico – coperta"
-            ],
+            "elementi": ["Davide – pentola", "Enrico – coperta"],
             "secondi": 14
           },
-          "opzioniRisposta": [
-            "Pentola",
-            "Annaffiatoio",
-            "Coperta",
-            "Orologio"
-          ],
+          "opzioniRisposta": ["Pentola", "Annaffiatoio", "Coperta", "Orologio"],
           "rispostaCorretta": "Pentola",
           "aiuti": [
             "Un piccolo indizio. Ripensa a chi aveva ciascun oggetto.",
@@ -1395,12 +1162,7 @@
           "livelloDifficolta": 2,
           "quesito": "Che mese viene dopo?",
           "stimolo": "Questo mese è dicembre.",
-          "opzioniRisposta": [
-            "Gennaio",
-            "Febbraio",
-            "Marzo",
-            "Dicembre"
-          ],
+          "opzioniRisposta": ["Gennaio", "Febbraio", "Marzo", "Dicembre"],
           "rispostaCorretta": "Gennaio",
           "aiuti": [
             "Nessun problema! Conta un mese alla volta.",
@@ -1423,20 +1185,10 @@
           "livelloDifficolta": 2,
           "quesito": "Quale parola non era nella lista?",
           "memorizzazione": {
-            "elementi": [
-              "Forno",
-              "Aranciata",
-              "Vigile",
-              "Bosco"
-            ],
+            "elementi": ["Forno", "Aranciata", "Vigile", "Bosco"],
             "secondi": 14
           },
-          "opzioniRisposta": [
-            "Scimmia",
-            "Forno",
-            "Bosco",
-            "Aranciata"
-          ],
+          "opzioniRisposta": ["Scimmia", "Forno", "Bosco", "Aranciata"],
           "rispostaCorretta": "Scimmia",
           "aiuti": [
             "Con calma, c'è tempo. Ripensa a tutte le parole della lista.",
@@ -1459,12 +1211,7 @@
           "livelloDifficolta": 2,
           "quesito": "Quale numero viene dopo?",
           "stimolo": "5, 8, 11, 14, ?",
-          "opzioniRisposta": [
-            "14",
-            "16",
-            "17",
-            "20"
-          ],
+          "opzioniRisposta": ["14", "16", "17", "20"],
           "rispostaCorretta": "17",
           "aiuti": [
             "Nessun problema! Guarda di quanto cambia ogni numero.",

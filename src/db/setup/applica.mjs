@@ -26,8 +26,10 @@ function calcolaHashPassword(password) {
 // Stesso formato e stessa chiave di src/db/crittografia.ts: lo script gira con Node
 // fuori da Next.js e non può importare quel modulo. Se cambia lì, va cambiato anche qui.
 function getChiave() {
-  if (process.env.CHIAVE_CIFRATURA) return Buffer.from(process.env.CHIAVE_CIFRATURA, "base64");
-  if (process.env.NODE_ENV === "production") throw new Error("CHIAVE_CIFRATURA mancante");
+  if (process.env.CHIAVE_CIFRATURA)
+    return Buffer.from(process.env.CHIAVE_CIFRATURA, "base64");
+  if (process.env.NODE_ENV === "production")
+    throw new Error("CHIAVE_CIFRATURA mancante");
   return scryptSync("mindcompanion-solo-sviluppo", "mindcompanion", 32);
 }
 
@@ -35,14 +37,21 @@ function cifra(testo) {
   if (typeof testo === "string" && testo.startsWith("enc:v1:")) return testo;
   const iv = randomBytes(12);
   const cifrario = createCipheriv("aes-256-gcm", getChiave(), iv);
-  const cifrato = Buffer.concat([cifrario.update(testo, "utf8"), cifrario.final()]);
-  return "enc:v1:" + Buffer.concat([iv, cifrario.getAuthTag(), cifrato]).toString("base64");
+  const cifrato = Buffer.concat([
+    cifrario.update(testo, "utf8"),
+    cifrario.final(),
+  ]);
+  return (
+    "enc:v1:" +
+    Buffer.concat([iv, cifrario.getAuthTag(), cifrato]).toString("base64")
+  );
 }
 
 function cifraValore(valore) {
   if (valore == null) return valore;
   if (typeof valore === "string") return cifra(valore);
-  if (typeof valore === "number" || typeof valore === "boolean") return cifra(String(valore));
+  if (typeof valore === "number" || typeof valore === "boolean")
+    return cifra(String(valore));
   return cifra(JSON.stringify(valore));
 }
 
@@ -65,22 +74,31 @@ function cifraPercorso(oggetto, percorso) {
 
 async function leggiFile(sottocartella) {
   const cartella = path.join(CARTELLA, sottocartella);
-  const nomi = (await readdir(cartella)).filter((nome) => nome.endsWith(".json")).sort();
+  const nomi = (await readdir(cartella))
+    .filter((nome) => nome.endsWith(".json"))
+    .sort();
   return Promise.all(
-    nomi.map(async (nome) => EJSON.parse(await readFile(path.join(cartella, nome), "utf8"))),
+    nomi.map(async (nome) =>
+      EJSON.parse(await readFile(path.join(cartella, nome), "utf8")),
+    ),
   );
 }
 
 /** Applica validatori e indici; restituisce i campi da cifrare di ogni collezione. */
 async function applicaSchema(db) {
   const esistenti = new Set(
-    (await db.listCollections({}, { nameOnly: true }).toArray()).map((c) => c.name),
+    (await db.listCollections({}, { nameOnly: true }).toArray()).map(
+      (c) => c.name,
+    ),
   );
   const campiCifrati = new Map();
 
-  for (const { collezione, validatore, indici = [], campiCifrati: campi = [] } of await leggiFile(
-    "schema",
-  )) {
+  for (const {
+    collezione,
+    validatore,
+    indici = [],
+    campiCifrati: campi = [],
+  } of await leggiFile("schema")) {
     campiCifrati.set(collezione, campi);
     if (esistenti.has(collezione)) {
       await db.command({ collMod: collezione, validator: validatore });

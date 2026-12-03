@@ -34,11 +34,18 @@ export function creaElencoPazientiGET({ ruolo, campo }: Associazione) {
 
       const esito = validaRicercaPazienti(new URL(request.url).searchParams);
       if (!esito.valido) {
-        return Response.json({ errore: esito.errore }, { status: 400, headers: INTESTAZIONI_NO_CACHE });
+        return Response.json(
+          { errore: esito.errore },
+          { status: 400, headers: INTESTAZIONI_NO_CACHE },
+        );
       }
 
       await connectDB();
-      const pazienti = await cercaPazientiAssociati(campo, utente._id.toString(), esito.search);
+      const pazienti = await cercaPazientiAssociati(
+        campo,
+        utente._id.toString(),
+        esito.search,
+      );
       return Response.json({ pazienti }, { headers: INTESTAZIONI_NO_CACHE });
     } catch {
       return risposta503();
@@ -58,10 +65,17 @@ export function creaSchedaPazienteGET({ ruolo, campo }: Associazione) {
 
       const { id } = await params;
       await connectDB();
-      const paziente = await trovaPazienteAssociato(campo, utente._id.toString(), id);
+      const paziente = await trovaPazienteAssociato(
+        campo,
+        utente._id.toString(),
+        id,
+      );
       if (!paziente) {
         return Response.json(
-          { errore: "Accesso negato: il paziente non è associato al tuo profilo." },
+          {
+            errore:
+              "Accesso negato: il paziente non è associato al tuo profilo.",
+          },
           { status: 403, headers: INTESTAZIONI_NO_CACHE },
         );
       }

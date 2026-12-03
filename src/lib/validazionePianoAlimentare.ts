@@ -27,15 +27,23 @@ export type EsitoValidazionePiano =
   | { valido: false; errori: ErroriPianoAlimentare };
 
 function isOggetto(valore: unknown): valore is Record<string, unknown> {
-  return typeof valore === "object" && valore !== null && !Array.isArray(valore);
+  return (
+    typeof valore === "object" && valore !== null && !Array.isArray(valore)
+  );
 }
 
 function isGiorno(valore: unknown): valore is GiornoSettimana {
-  return typeof valore === "string" && (GIORNI_SETTIMANA as readonly string[]).includes(valore);
+  return (
+    typeof valore === "string" &&
+    (GIORNI_SETTIMANA as readonly string[]).includes(valore)
+  );
 }
 
 function isTipoPasto(valore: unknown): valore is TipoPasto {
-  return typeof valore === "string" && (TIPI_PASTO as readonly string[]).includes(valore);
+  return (
+    typeof valore === "string" &&
+    (TIPI_PASTO as readonly string[]).includes(valore)
+  );
 }
 
 /** Restituisce il testo ripulito, oppure null se il valore non è una stringa. */
@@ -55,7 +63,8 @@ function validaRaccomandazione(
     return undefined;
   }
   if (pulito.length > MAX_LUNGHEZZA_RACCOMANDAZIONI) {
-    errori[nome] = `Scrivi al massimo ${MAX_LUNGHEZZA_RACCOMANDAZIONI} caratteri.`;
+    errori[nome] =
+      `Scrivi al massimo ${MAX_LUNGHEZZA_RACCOMANDAZIONI} caratteri.`;
     return undefined;
   }
   return pulito || undefined;
@@ -63,7 +72,11 @@ function validaRaccomandazione(
 
 /** Controlla le voci di un pasto: ogni alimento ha la sua porzione, entrambi non vuoti. */
 function erroreVoci(alimenti: unknown, porzioni: unknown): string | null {
-  if (!Array.isArray(alimenti) || !Array.isArray(porzioni) || alimenti.length !== porzioni.length) {
+  if (
+    !Array.isArray(alimenti) ||
+    !Array.isArray(porzioni) ||
+    alimenti.length !== porzioni.length
+  ) {
     return "Ogni alimento deve avere la sua porzione.";
   }
   if (alimenti.length === 0) return "Inserisci almeno un alimento.";
@@ -71,14 +84,18 @@ function erroreVoci(alimenti: unknown, porzioni: unknown): string | null {
     return `Inserisci al massimo ${MAX_ALIMENTI_PER_PASTO} alimenti per pasto.`;
   }
   const voci = [...alimenti, ...porzioni].map(testo);
-  if (voci.some((voce) => !voce)) return "Compila alimento e porzione in ogni riga.";
+  if (voci.some((voce) => !voce))
+    return "Compila alimento e porzione in ogni riga.";
   if (voci.some((voce) => voce !== null && voce.length > MAX_LUNGHEZZA_VOCE)) {
     return `Ogni alimento e porzione può avere al massimo ${MAX_LUNGHEZZA_VOCE} caratteri.`;
   }
   return null;
 }
 
-function validaPasti(valore: unknown, errori: ErroriPianoAlimentare): PastoInserito[] {
+function validaPasti(
+  valore: unknown,
+  errori: ErroriPianoAlimentare,
+): PastoInserito[] {
   if (!Array.isArray(valore) || valore.length === 0) {
     errori.pasti = "Inserisci almeno un pasto nel piano alimentare.";
     return [];
@@ -91,7 +108,11 @@ function validaPasti(valore: unknown, errori: ErroriPianoAlimentare): PastoInser
   const pasti: PastoInserito[] = [];
   const visti = new Set<string>();
   for (const elemento of valore) {
-    if (!isOggetto(elemento) || !isGiorno(elemento.giorno) || !isTipoPasto(elemento.tipo)) {
+    if (
+      !isOggetto(elemento) ||
+      !isGiorno(elemento.giorno) ||
+      !isTipoPasto(elemento.tipo)
+    ) {
       errori.pasti = "Un pasto ha un giorno o un tipo non valido.";
       continue;
     }
@@ -99,7 +120,8 @@ function validaPasti(valore: unknown, errori: ErroriPianoAlimentare): PastoInser
     const chiave = chiavePasto(giorno, tipo);
     // Un solo pasto per giorno e tipo: più spuntini dello stesso giorno sono voci dello stesso pasto.
     if (visti.has(chiave)) {
-      errori[chiave] ??= `${ETICHETTE_PASTO[tipo]} di ${ETICHETTE_GIORNO[giorno].toLowerCase()} è ripetuto.`;
+      errori[chiave] ??=
+        `${ETICHETTE_PASTO[tipo]} di ${ETICHETTE_GIORNO[giorno].toLowerCase()} è ripetuto.`;
       continue;
     }
     visti.add(chiave);

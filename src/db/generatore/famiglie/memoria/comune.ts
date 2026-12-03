@@ -1,9 +1,21 @@
 import type { Categoria } from "../../banche/categorie";
-import { categoria, paroleDi, parolaDi, radiciDi, sottocategorie } from "../../banche/indici";
+import {
+  categoria,
+  paroleDi,
+  parolaDi,
+  radiciDi,
+  sottocategorie,
+} from "../../banche/indici";
 import { PAROLE, type Parola } from "../../banche/parole";
 import { PARAMETRI_LIVELLO } from "../../configurazione";
 import { impronta, normalizza } from "../../normalizza";
-import { type Casuale, type EsercizioGenerato, type FamigliaEsercizio, type Livello, type TipoEsercizio } from "../../tipi";
+import {
+  type Casuale,
+  type EsercizioGenerato,
+  type FamigliaEsercizio,
+  type Livello,
+  type TipoEsercizio,
+} from "../../tipi";
 import { apertureAiuti, familiaritaAmmessa } from "../linguaggio/comune";
 
 // Funzioni condivise dalle famiglie di Memoria (#90). Il paziente vede gli elementi per i secondi
@@ -13,13 +25,24 @@ import { apertureAiuti, familiaritaAmmessa } from "../linguaggio/comune";
 export const LIVELLO_STESSA_CATEGORIA = 4;
 
 /** Posizioni nella lista, per gli aiuti e per POSIZIONE_PAROLA (al massimo 7 elementi). */
-export const ORDINALI = ["prima", "seconda", "terza", "quarta", "quinta", "sesta", "settima"] as const;
+export const ORDINALI = [
+  "prima",
+  "seconda",
+  "terza",
+  "quarta",
+  "quinta",
+  "sesta",
+  "settima",
+] as const;
 
 /** Oggetto famiglia di Memoria. */
 export function famigliaMemoria(
   tipo: TipoEsercizio,
   livelliSupportati: readonly Livello[],
-  funzioni: Pick<FamigliaEsercizio, "genera" | "risolvi" | "stimaDifficolta" | "muta">,
+  funzioni: Pick<
+    FamigliaEsercizio,
+    "genera" | "risolvi" | "stimaDifficolta" | "muta"
+  >,
 ): FamigliaEsercizio {
   return { tipo, area: "MEMORIA", livelliSupportati, ...funzioni };
 }
@@ -57,18 +80,31 @@ export function esercizioMemoria(
     tipo: dati.tipo,
     livelloDifficolta: dati.livello,
     quesito: dati.quesito,
-    memorizzazione: { elementi: [...dati.elementi], secondi: PARAMETRI_LIVELLO[dati.livello].secondiMemorizzazione },
+    memorizzazione: {
+      elementi: [...dati.elementi],
+      secondi: PARAMETRI_LIVELLO[dati.livello].secondiMemorizzazione,
+    },
     opzioniRisposta: [...dati.opzioni],
     rispostaCorretta: dati.risposta,
-    aiuti: [`${primaApertura} ${dati.aiuti[0]}`, `${secondaApertura} ${dati.aiuti[1]}`],
-    chiave: impronta(dati.tipo, dati.quesito, String(dati.elementi.length), ...dati.elementi, ...dati.opzioni.map(normalizza).sort()),
+    aiuti: [
+      `${primaApertura} ${dati.aiuti[0]}`,
+      `${secondaApertura} ${dati.aiuti[1]}`,
+    ],
+    chiave: impronta(
+      dati.tipo,
+      dati.quesito,
+      String(dati.elementi.length),
+      ...dati.elementi,
+      ...dati.opzioni.map(normalizza).sort(),
+    ),
   };
 }
 
 /** Elementi memorizzati, normalizzati; errore se l'esercizio non ne ha. */
 export function elementiDi(esercizio: EsercizioGenerato): string[] {
   const elementi = esercizio.memorizzazione?.elementi ?? [];
-  if (elementi.length === 0) throw new Error(`${esercizio.tipo}: memorizzazione mancante`);
+  if (elementi.length === 0)
+    throw new Error(`${esercizio.tipo}: memorizzazione mancante`);
   return elementi.map(normalizza);
 }
 
@@ -79,7 +115,10 @@ function siSovrappongono(a: string, b: string): boolean {
 }
 
 /** Vero se `testo` non si sovrappone a nessuno dei `presenti`. */
-export function compatibile(testo: string, presenti: readonly string[]): boolean {
+export function compatibile(
+  testo: string,
+  presenti: readonly string[],
+): boolean {
   return presenti.every((presente) => !siSovrappongono(testo, presente));
 }
 
@@ -103,7 +142,11 @@ export function scegliCompatibili<T>(
   const scelte: T[] = [];
   for (const voce of casuale.mescola(candidate)) {
     if (scelte.length === quante) break;
-    if (compatibile(testo(voce), [...presenti, ...scelte.map(testo)]) && ammessa(voce, scelte)) scelte.push(voce);
+    if (
+      compatibile(testo(voce), [...presenti, ...scelte.map(testo)]) &&
+      ammessa(voce, scelte)
+    )
+      scelte.push(voce);
   }
   return scelte.length === quante ? scelte : undefined;
 }
@@ -114,13 +157,17 @@ export type ListaParole = { parole: Parola[]; categoria?: Categoria };
 /** Parole con la familiarità ammessa al livello. */
 export function paroleDelLivello(livello: Livello): Parola[] {
   const { minima, massima } = familiaritaAmmessa(livello);
-  return PAROLE.filter((parola) => parola.familiarita >= minima && parola.familiarita <= massima);
+  return PAROLE.filter(
+    (parola) => parola.familiarita >= minima && parola.familiarita <= massima,
+  );
 }
 
 /** Vero se le due parole non hanno aree in comune. */
 function areeDiverse(parola: Parola, altre: readonly Parola[]): boolean {
   const aree = radiciDi(parola);
-  return altre.every((altra) => [...radiciDi(altra)].every((area) => !aree.has(area)));
+  return altre.every((altra) =>
+    [...radiciDi(altra)].every((area) => !aree.has(area)),
+  );
 }
 
 /**
@@ -128,16 +175,35 @@ function areeDiverse(parola: Parola, altre: readonly Parola[]): boolean {
  * della stessa sottocategoria. La sottocategoria deve avere `riserva` parole in più, per i
  * distrattori della stessa categoria.
  */
-export function listaDiParole(casuale: Casuale, livello: Livello, quante: number, riserva: number): ListaParole | undefined {
+export function listaDiParole(
+  casuale: Casuale,
+  livello: Livello,
+  quante: number,
+  riserva: number,
+): ListaParole | undefined {
   if (livello < LIVELLO_STESSA_CATEGORIA) {
-    const parole = scegliCompatibili(casuale, paroleDelLivello(livello), quante, (p) => p.parola, [], areeDiverse);
+    const parole = scegliCompatibili(
+      casuale,
+      paroleDelLivello(livello),
+      quante,
+      (p) => p.parola,
+      [],
+      areeDiverse,
+    );
     return parole && { parole };
   }
   const { minima, massima } = familiaritaAmmessa(livello);
-  const adatte = sottocategorie().filter((c) => paroleDi(c.id, minima, massima).length >= quante + riserva);
+  const adatte = sottocategorie().filter(
+    (c) => paroleDi(c.id, minima, massima).length >= quante + riserva,
+  );
   if (adatte.length === 0) return undefined;
   const scelta = casuale.scegli(adatte);
-  const parole = scegliCompatibili(casuale, paroleDi(scelta.id, minima, massima), quante, (p) => p.parola);
+  const parole = scegliCompatibili(
+    casuale,
+    paroleDi(scelta.id, minima, massima),
+    quante,
+    (p) => p.parola,
+  );
   return parole && { parole, categoria: scelta };
 }
 
@@ -147,20 +213,27 @@ export function listaDiParole(casuale: Casuale, livello: Livello, quante: number
  */
 export function paroleAssenti(lista: ListaParole, livello: Livello): Parola[] {
   const testi = lista.parole.map((p) => p.parola);
-  const fuori = (parola: Parola) => !testi.includes(parola.parola) && compatibile(parola.parola, testi);
+  const fuori = (parola: Parola) =>
+    !testi.includes(parola.parola) && compatibile(parola.parola, testi);
   if (lista.categoria) {
     const { minima, massima } = familiaritaAmmessa(livello);
     return paroleDi(lista.categoria.id, minima, massima).filter(fuori);
   }
-  return paroleDelLivello(livello).filter((parola) => fuori(parola) && areeDiverse(parola, lista.parole));
+  return paroleDelLivello(livello).filter(
+    (parola) => fuori(parola) && areeDiverse(parola, lista.parole),
+  );
 }
 
 /** Sottocategoria comune a tutte le parole indicate, se esiste e se sono tutte nella banca. */
-export function categoriaComune(testi: readonly string[]): Categoria | undefined {
+export function categoriaComune(
+  testi: readonly string[],
+): Categoria | undefined {
   const parole = testi.map(parolaDi);
   if (parole.some((parola) => parola === undefined)) return undefined;
   const [prima, ...altre] = parole as Parola[];
-  const id = prima.categorie.find((candidata) => altre.every((parola) => parola.categorie.includes(candidata)));
+  const id = prima.categorie.find((candidata) =>
+    altre.every((parola) => parola.categorie.includes(candidata)),
+  );
   return id ? categoria(id) : undefined;
 }
 
@@ -170,12 +243,18 @@ export function familiaritaMedia(testi: readonly string[]): number {
     const parola = parolaDi(testo);
     return parola ? [parola.familiarita] : [];
   });
-  return valori.length === 0 ? 1 : valori.reduce((a, b) => a + b, 0) / valori.length;
+  return valori.length === 0
+    ? 1
+    : valori.reduce((a, b) => a + b, 0) / valori.length;
 }
 
 /** Parole tra cui scegliere un sostituto: da L4 della sottocategoria della lista, prima tutte quelle del livello. */
-export function bancaDellaLista(elementi: readonly string[], livello: Livello): Parola[] {
-  const comune = livello >= LIVELLO_STESSA_CATEGORIA ? categoriaComune(elementi) : undefined;
+export function bancaDellaLista(
+  elementi: readonly string[],
+  livello: Livello,
+): Parola[] {
+  const comune =
+    livello >= LIVELLO_STESSA_CATEGORIA ? categoriaComune(elementi) : undefined;
   if (!comune) return paroleDelLivello(livello);
   const { minima, massima } = familiaritaAmmessa(livello);
   return paroleDi(comune.id, minima, massima);
@@ -186,17 +265,27 @@ export function bancaDellaLista(elementi: readonly string[], livello: Livello): 
  * distinto e senza parole contenute in altre, familiarità del livello, a L1–L3 aree tutte diverse
  * (anche tra lista e assenti), da L4 una sottocategoria comune a lista e assenti.
  */
-export function regoleListaRispettate(elementi: readonly string[], assenti: readonly string[], livello: Livello): boolean {
+export function regoleListaRispettate(
+  elementi: readonly string[],
+  assenti: readonly string[],
+  livello: Livello,
+): boolean {
   if (!elementiDistinti([...elementi, ...assenti])) return false;
   const lista = elementi.map(parolaDi);
   const fuori = assenti.map(parolaDi);
-  if (lista.some((p) => p === undefined) || fuori.some((p) => p === undefined)) return false;
+  if (lista.some((p) => p === undefined) || fuori.some((p) => p === undefined))
+    return false;
   const paroleLista = lista as Parola[];
   const { minima, massima } = familiaritaAmmessa(livello);
-  if (paroleLista.some((p) => p.familiarita < minima || p.familiarita > massima)) return false;
-  if (livello >= LIVELLO_STESSA_CATEGORIA) return categoriaComune([...elementi, ...assenti]) !== undefined;
+  if (
+    paroleLista.some((p) => p.familiarita < minima || p.familiarita > massima)
+  )
+    return false;
+  if (livello >= LIVELLO_STESSA_CATEGORIA)
+    return categoriaComune([...elementi, ...assenti]) !== undefined;
   return (
-    paroleLista.every((parola, i) => areeDiverse(parola, paroleLista.slice(i + 1))) &&
-    (fuori as Parola[]).every((parola) => areeDiverse(parola, paroleLista))
+    paroleLista.every((parola, i) =>
+      areeDiverse(parola, paroleLista.slice(i + 1)),
+    ) && (fuori as Parola[]).every((parola) => areeDiverse(parola, paroleLista))
   );
 }

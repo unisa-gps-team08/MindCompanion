@@ -44,17 +44,27 @@ function costruisci(
     opzioni: casuale.mescola([elementi[posizione], ...altre]),
     aiuti: [
       "Ripeti la lista contando.",
-      posizione === 0 ? "Era all'inizio della lista." : `Era subito dopo «${elementi[posizione - 1]}».`,
+      posizione === 0
+        ? "Era all'inizio della lista."
+        : `Era subito dopo «${elementi[posizione - 1]}».`,
     ],
   });
 }
 
-function crea(casuale: Casuale, livello: Livello): EsercizioGenerato | undefined {
+function crea(
+  casuale: Casuale,
+  livello: Livello,
+): EsercizioGenerato | undefined {
   const lista = listaDiParole(casuale, livello, elementiDelLivello(livello), 0);
   if (!lista) return undefined;
-  const elementi = lista.parole.map((parola) => maiuscolaIniziale(parola.parola));
+  const elementi = lista.parole.map((parola) =>
+    maiuscolaIniziale(parola.parola),
+  );
   const posizione = casuale.intero(0, elementi.length - 1);
-  const altre = casuale.campiona(elementi.filter((_, i) => i !== posizione), opzioniDelLivello(livello) - 1);
+  const altre = casuale.campiona(
+    elementi.filter((_, i) => i !== posizione),
+    opzioniDelLivello(livello) - 1,
+  );
   return costruisci(casuale, livello, elementi, posizione, altre);
 }
 
@@ -68,10 +78,16 @@ function genera(casuale: Casuale, livello: Livello): EsercizioGenerato {
 }
 
 /** Posizione chiesta, dall'ordinale del quesito con la tabella fissa; errore se non è nella lista. */
-function posizioneDelQuesito(esercizio: EsercizioGenerato, lunghezza: number): number {
+function posizioneDelQuesito(
+  esercizio: EsercizioGenerato,
+  lunghezza: number,
+): number {
   const trovato = RICONOSCI_QUESITO.exec(esercizio.quesito.trim());
-  const posizione = trovato ? ORDINALI.indexOf(normalizza(trovato[1]) as (typeof ORDINALI)[number]) : -1;
-  if (posizione < 0 || posizione >= lunghezza) throw new Error("POSIZIONE_PAROLA: quesito non riconosciuto");
+  const posizione = trovato
+    ? ORDINALI.indexOf(normalizza(trovato[1]) as (typeof ORDINALI)[number])
+    : -1;
+  if (posizione < 0 || posizione >= lunghezza)
+    throw new Error("POSIZIONE_PAROLA: quesito non riconosciuto");
   return posizione;
 }
 
@@ -79,7 +95,9 @@ function posizioneDelQuesito(esercizio: EsercizioGenerato, lunghezza: number): n
 function risolvi(esercizio: EsercizioGenerato): string[] {
   const elementi = elementiDi(esercizio);
   const cercata = elementi[posizioneDelQuesito(esercizio, elementi.length)];
-  return esercizio.opzioniRisposta.filter((opzione) => normalizza(opzione) === cercata);
+  return esercizio.opzioniRisposta.filter(
+    (opzione) => normalizza(opzione) === cercata,
+  );
 }
 
 /** 1 + (elementi − 3) + 0,5 · [posizione né prima né ultima]. */
@@ -87,29 +105,50 @@ function stimaDifficolta(esercizio: EsercizioGenerato): number {
   const elementi = elementiDi(esercizio);
   const posizione = posizioneDelQuesito(esercizio, elementi.length);
   const centrale = posizione > 0 && posizione < elementi.length - 1;
-  return limitaDifficolta(1 + (elementi.length - 3) + PESO_POSIZIONE_CENTRALE * Number(centrale));
+  return limitaDifficolta(
+    1 + (elementi.length - 3) + PESO_POSIZIONE_CENTRALE * Number(centrale),
+  );
 }
 
 /** Chiede un'altra posizione, tra quelle la cui parola è già tra le opzioni. */
-function muta(esercizio: EsercizioGenerato, casuale: Casuale): EsercizioGenerato {
+function muta(
+  esercizio: EsercizioGenerato,
+  casuale: Casuale,
+): EsercizioGenerato {
   const livello = esercizio.livelloDifficolta;
   const elementi = esercizio.memorizzazione?.elementi ?? [];
   const opzioni = esercizio.opzioniRisposta.map(normalizza);
   const attuale = posizioneDelQuesito(esercizio, elementi.length);
-  const possibili = elementi.flatMap((elemento, i) => (i !== attuale && opzioni.includes(normalizza(elemento)) ? [i] : []));
-  for (let tentativo = 0; tentativo < TENTATIVI_FAMIGLIA && possibili.length > 0; tentativo++) {
+  const possibili = elementi.flatMap((elemento, i) =>
+    i !== attuale && opzioni.includes(normalizza(elemento)) ? [i] : [],
+  );
+  for (
+    let tentativo = 0;
+    tentativo < TENTATIVI_FAMIGLIA && possibili.length > 0;
+    tentativo++
+  ) {
     const posizione = casuale.scegli(possibili);
-    const altre = esercizio.opzioniRisposta.filter((opzione) => normalizza(opzione) !== normalizza(elementi[posizione]));
+    const altre = esercizio.opzioniRisposta.filter(
+      (opzione) => normalizza(opzione) !== normalizza(elementi[posizione]),
+    );
     const mutato = costruisci(casuale, livello, elementi, posizione, altre);
-    if (mutato.chiave !== esercizio.chiave && esercizioAccettabile(mutato, risolvi)) return mutato;
+    if (
+      mutato.chiave !== esercizio.chiave &&
+      esercizioAccettabile(mutato, risolvi)
+    )
+      return mutato;
   }
   // Nessuna variante valida a portata: un esercizio nuovo dello stesso tipo e livello.
   return genera(casuale, livello);
 }
 
-export const POSIZIONE_PAROLA = famigliaMemoria("POSIZIONE_PAROLA", LIVELLI_POSIZIONE, {
-  genera,
-  risolvi,
-  stimaDifficolta,
-  muta,
-});
+export const POSIZIONE_PAROLA = famigliaMemoria(
+  "POSIZIONE_PAROLA",
+  LIVELLI_POSIZIONE,
+  {
+    genera,
+    risolvi,
+    stimaDifficolta,
+    muta,
+  },
+);

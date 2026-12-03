@@ -1,4 +1,11 @@
-import mongoose, { Schema, model, models, type InferSchemaType, type Model, type Types } from "mongoose";
+import mongoose, {
+  Schema,
+  model,
+  models,
+  type InferSchemaType,
+  type Model,
+  type Types,
+} from "mongoose";
 import {
   ESERCIZI_MAX,
   ESERCIZI_MIN,
@@ -25,10 +32,32 @@ const intero = {
 const pianoStimolazioneSchema = new Schema(
   {
     // unique: al massimo un piano per paziente (Paziente 0..1 PianoStimolazione).
-    paziente: { type: Schema.Types.ObjectId, ref: "Paziente", required: true, unique: true },
-    stato: { type: String, enum: STATI_PIANO_STIMOLAZIONE, required: true, default: "ATTIVO" },
-    livelloDifficolta: { type: Number, required: true, min: LIVELLO_MIN, max: LIVELLO_MAX, validate: intero },
-    numeroEsercizi: { type: Number, required: true, min: ESERCIZI_MIN, max: ESERCIZI_MAX, validate: intero },
+    paziente: {
+      type: Schema.Types.ObjectId,
+      ref: "Paziente",
+      required: true,
+      unique: true,
+    },
+    stato: {
+      type: String,
+      enum: STATI_PIANO_STIMOLAZIONE,
+      required: true,
+      default: "ATTIVO",
+    },
+    livelloDifficolta: {
+      type: Number,
+      required: true,
+      min: LIVELLO_MIN,
+      max: LIVELLO_MAX,
+      validate: intero,
+    },
+    numeroEsercizi: {
+      type: Number,
+      required: true,
+      min: ESERCIZI_MIN,
+      max: ESERCIZI_MAX,
+      validate: intero,
+    },
     dataCreazione: { type: Date, required: true, default: Date.now },
     dataUltimaRevisione: { type: Date, default: null },
   },
@@ -51,7 +80,9 @@ function aDettaglio(piano: DocumentoPiano): PianoStimolazioneDettaglio {
     livelloDifficolta: piano.livelloDifficolta,
     numeroEsercizi: piano.numeroEsercizi,
     dataCreazione: piano.dataCreazione.toISOString(),
-    dataUltimaRevisione: piano.dataUltimaRevisione ? piano.dataUltimaRevisione.toISOString() : null,
+    dataUltimaRevisione: piano.dataUltimaRevisione
+      ? piano.dataUltimaRevisione.toISOString()
+      : null,
   };
 }
 
@@ -63,23 +94,37 @@ function isIdValido(id: string): boolean {
  * getPiano (class diagram): restituisce il piano del paziente, in qualsiasi stato, oppure null
  * se il paziente non ne ha uno. L'associazione con il medico la verifica il chiamante.
  */
-export async function getPiano(pazienteId: string): Promise<PianoStimolazioneDettaglio | null> {
+export async function getPiano(
+  pazienteId: string,
+): Promise<PianoStimolazioneDettaglio | null> {
   if (!isIdValido(pazienteId)) return null;
-  const piano = await PianoStimolazione.findOne({ paziente: pazienteId }).lean<DocumentoPiano>();
+  const piano = await PianoStimolazione.findOne({
+    paziente: pazienteId,
+  }).lean<DocumentoPiano>();
   return piano ? aDettaglio(piano) : null;
 }
 
 /** getPianoAttivo (class diagram, SvolgiSessioneStimolazione): il piano solo se è ATTIVO, altrimenti null. */
-export async function getPianoAttivo(pazienteId: string): Promise<PianoStimolazioneDettaglio | null> {
+export async function getPianoAttivo(
+  pazienteId: string,
+): Promise<PianoStimolazioneDettaglio | null> {
   if (!isIdValido(pazienteId)) return null;
-  const piano = await PianoStimolazione.findOne({ paziente: pazienteId, stato: "ATTIVO" }).lean<DocumentoPiano>();
+  const piano = await PianoStimolazione.findOne({
+    paziente: pazienteId,
+    stato: "ATTIVO",
+  }).lean<DocumentoPiano>();
   return piano ? aDettaglio(piano) : null;
 }
 
 /** isAttivo (class diagram): true se il paziente ha un piano nello stato ATTIVO. */
 export async function isAttivo(pazienteId: string): Promise<boolean> {
   if (!isIdValido(pazienteId)) return false;
-  return (await PianoStimolazione.exists({ paziente: pazienteId, stato: "ATTIVO" })) !== null;
+  return (
+    (await PianoStimolazione.exists({
+      paziente: pazienteId,
+      stato: "ATTIVO",
+    })) !== null
+  );
 }
 
 /**
@@ -114,7 +159,13 @@ export async function revisiona(
   if (!isIdValido(pazienteId)) return null;
   const piano = await PianoStimolazione.findOneAndUpdate(
     { paziente: pazienteId, stato: "ATTIVO" },
-    { $set: { livelloDifficolta, numeroEsercizi, dataUltimaRevisione: new Date() } },
+    {
+      $set: {
+        livelloDifficolta,
+        numeroEsercizi,
+        dataUltimaRevisione: new Date(),
+      },
+    },
     { new: true, runValidators: true },
   ).lean<DocumentoPiano>();
   return piano ? aDettaglio(piano) : null;
@@ -136,12 +187,16 @@ async function cambiaStato(
 }
 
 /** sospendi (RF_MD_5): ATTIVO → SOSPESO. Null se il piano non è ATTIVO (la route risponde 409). */
-export async function sospendi(pazienteId: string): Promise<PianoStimolazioneDettaglio | null> {
+export async function sospendi(
+  pazienteId: string,
+): Promise<PianoStimolazioneDettaglio | null> {
   return cambiaStato(pazienteId, "ATTIVO", "SOSPESO");
 }
 
 /** riattiva (RF_MD_6): SOSPESO → ATTIVO. Null se il piano non è SOSPESO (la route risponde 409). */
-export async function riattiva(pazienteId: string): Promise<PianoStimolazioneDettaglio | null> {
+export async function riattiva(
+  pazienteId: string,
+): Promise<PianoStimolazioneDettaglio | null> {
   return cambiaStato(pazienteId, "SOSPESO", "ATTIVO");
 }
 
@@ -156,7 +211,9 @@ export async function riattiva(pazienteId: string): Promise<PianoStimolazioneDet
  */
 export async function elimina(pazienteId: string): Promise<boolean> {
   if (!isIdValido(pazienteId)) return false;
-  const eliminato = await PianoStimolazione.findOneAndDelete({ paziente: pazienteId });
+  const eliminato = await PianoStimolazione.findOneAndDelete({
+    paziente: pazienteId,
+  });
   if (!eliminato) return false;
 
   await mongoose.connection
@@ -180,6 +237,7 @@ export async function getStatiPiani(
     .lean<Array<{ paziente: Types.ObjectId; stato: string }>>();
 
   const stati: Record<string, StatoPianoStimolazione> = {};
-  for (const piano of piani) stati[String(piano.paziente)] = piano.stato as StatoPianoStimolazione;
+  for (const piano of piani)
+    stati[String(piano.paziente)] = piano.stato as StatoPianoStimolazione;
   return stati;
 }

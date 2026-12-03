@@ -27,13 +27,20 @@ type InviaQuestionarioButtonProps = {
 // InviaQuestionarioInformativoButton (RF_MD_9, tabella oggetti del RAD), comune anche al
 // questionario alimentare (RF_NT_3): scelta del tutore destinatario, o il paziente se non ha
 // tutori, e conferma. Dopo l'invio il questionario non si modifica più (statechart).
-export function InviaQuestionarioButton({ endpointInvio, destinatari, onInviato }: InviaQuestionarioButtonProps) {
+export function InviaQuestionarioButton({
+  endpointInvio,
+  destinatari,
+  onInviato,
+}: InviaQuestionarioButtonProps) {
   const router = useRouter();
   const [aperto, setAperto] = useState(false);
-  const [scelto, setScelto] = useState<string | null>(destinatari.length === 1 ? destinatari[0].id : null);
+  const [scelto, setScelto] = useState<string | null>(
+    destinatari.length === 1 ? destinatari[0].id : null,
+  );
   const [inCorso, setInCorso] = useState(false);
   const [errore, setErrore] = useState<string | null>(null);
-  const alPaziente = destinatari.length === 1 && destinatari[0].ruolo === "PAZIENTE";
+  const alPaziente =
+    destinatari.length === 1 && destinatari[0].ruolo === "PAZIENTE";
 
   function cambiaApertura(nuovo: boolean) {
     if (inCorso) return;
@@ -63,10 +70,14 @@ export function InviaQuestionarioButton({ endpointInvio, destinatari, onInviato 
         onInviato();
         return;
       }
-      const dati = (await risposta.json().catch(() => ({}))) as { errore?: string };
+      const dati = (await risposta.json().catch(() => ({}))) as {
+        errore?: string;
+      };
       setErrore(dati.errore ?? "Invio non riuscito, riprova.");
     } catch {
-      setErrore("Servizio non raggiungibile, controlla la connessione e riprova.");
+      setErrore(
+        "Servizio non raggiungibile, controlla la connessione e riprova.",
+      );
     } finally {
       setInCorso(false);
     }
@@ -83,7 +94,9 @@ export function InviaQuestionarioButton({ endpointInvio, destinatari, onInviato 
           <AlertDialogMedia className="bg-secondary text-primary">
             <Send aria-hidden className="size-5" />
           </AlertDialogMedia>
-          <AlertDialogTitle className="text-lg text-primary">Inviare il questionario?</AlertDialogTitle>
+          <AlertDialogTitle className="text-lg text-primary">
+            Inviare il questionario?
+          </AlertDialogTitle>
           <AlertDialogDescription>
             {alPaziente
               ? `Il paziente non ha tutori associati: il questionario sarà inviato a ${destinatari[0].nome} ${destinatari[0].cognome}.`
@@ -92,9 +105,16 @@ export function InviaQuestionarioButton({ endpointInvio, destinatari, onInviato 
           </AlertDialogDescription>
         </AlertDialogHeader>
         {!alPaziente && (
-          <div role="radiogroup" aria-label="Tutore destinatario" className="flex flex-col gap-1">
+          <div
+            role="radiogroup"
+            aria-label="Tutore destinatario"
+            className="flex flex-col gap-1"
+          >
             {destinatari.map((destinatario) => (
-              <label key={destinatario.id} className="flex min-h-11 items-center gap-3 text-base">
+              <label
+                key={destinatario.id}
+                className="flex min-h-11 items-center gap-3 text-base"
+              >
                 <input
                   type="radio"
                   name="destinatario-questionario"
@@ -108,13 +128,20 @@ export function InviaQuestionarioButton({ endpointInvio, destinatari, onInviato 
           </div>
         )}
         {errore && (
-          <p role="alert" className="rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive">
+          <p
+            role="alert"
+            className="rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive"
+          >
             {errore}
           </p>
         )}
         <AlertDialogFooter>
           <AlertDialogCancel disabled={inCorso}>Annulla</AlertDialogCancel>
-          <AlertDialogAction type="button" onClick={conferma} disabled={inCorso}>
+          <AlertDialogAction
+            type="button"
+            onClick={conferma}
+            disabled={inCorso}
+          >
             {inCorso ? "Invio in corso…" : "Invia"}
           </AlertDialogAction>
         </AlertDialogFooter>

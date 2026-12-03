@@ -13,7 +13,12 @@ import { PAROLA_ASSENTE } from "./famiglie/memoria/parolaAssente";
 import { PAROLA_PRESENTE } from "./famiglie/memoria/parolaPresente";
 import { POSIZIONE_PAROLA } from "./famiglie/memoria/posizioneParola";
 import { SEQUENZA_CIFRE } from "./famiglie/memoria/sequenzaCifre";
-import type { AreaCognitiva, FamigliaEsercizio, Livello, TipoEsercizio } from "./tipi";
+import type {
+  AreaCognitiva,
+  FamigliaEsercizio,
+  Livello,
+  TipoEsercizio,
+} from "./tipi";
 
 // Ogni famiglia di #88, #89 e #90 aggiunge qui una riga, senza altre modifiche al nucleo.
 export const FAMIGLIE: readonly FamigliaEsercizio[] = [
@@ -38,8 +43,14 @@ export const FAMIGLIE: readonly FamigliaEsercizio[] = [
 ];
 
 /** Famiglie di un'area che supportano il livello indicato. */
-export function famiglieDi(area: AreaCognitiva, livello: Livello): FamigliaEsercizio[] {
-  return FAMIGLIE.filter((famiglia) => famiglia.area === area && famiglia.livelliSupportati.includes(livello));
+export function famiglieDi(
+  area: AreaCognitiva,
+  livello: Livello,
+): FamigliaEsercizio[] {
+  return FAMIGLIE.filter(
+    (famiglia) =>
+      famiglia.area === area && famiglia.livelliSupportati.includes(livello),
+  );
 }
 
 /** Famiglia che genera un tipo di esercizio, se registrata. */

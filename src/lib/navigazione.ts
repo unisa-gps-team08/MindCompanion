@@ -11,12 +11,7 @@ export type ProfiloUtente = {
 };
 
 export type IconaMenu =
-  | "utenti"
-  | "centri"
-  | "pazienti"
-  | "esercizi"
-  | "andamento"
-  | "alimentazione";
+  "utenti" | "centri" | "pazienti" | "esercizi" | "andamento" | "alimentazione";
 
 export type VoceMenu = {
   titolo: string;
@@ -111,8 +106,10 @@ const SOTTOPAGINE_NOTE: Record<string, string> = {
 };
 
 const PATTERN_MODIFICA_UTENTE = /^\/amministratore\/utenti\/[^/]+\/modifica$/;
-const PATTERN_ASSOCIAZIONI_PAZIENTE = /^\/amministratore\/pazienti\/[^/]+\/associazioni$/;
-const PATTERN_SCHEDA_PAZIENTE = /^\/(nutrizionista|medico|tutore)\/pazienti\/[^/]+$/;
+const PATTERN_ASSOCIAZIONI_PAZIENTE =
+  /^\/amministratore\/pazienti\/[^/]+\/associazioni$/;
+const PATTERN_SCHEDA_PAZIENTE =
+  /^\/(nutrizionista|medico|tutore)\/pazienti\/[^/]+$/;
 
 function ricavaSottoPagina(pathname: string): string | undefined {
   if (SOTTOPAGINE_NOTE[pathname]) {
@@ -157,7 +154,11 @@ export function isProfiloUtente(dati: unknown): dati is ProfiloUtente {
 export function voceAttiva(voce: VoceMenu, pathname: string): boolean {
   if (voce.corrispondenzaEsatta) {
     if (pathname === voce.percorso) return true;
-    return voce.sottoPercorsi?.some((sotto) => percorsoCorrisponde(sotto, pathname)) ?? false;
+    return (
+      voce.sottoPercorsi?.some((sotto) =>
+        percorsoCorrisponde(sotto, pathname),
+      ) ?? false
+    );
   }
   return percorsoCorrisponde(voce.percorso, pathname);
 }
@@ -171,12 +172,17 @@ export function calcolaIniziali(nome: string, cognome: string): string {
 }
 
 /** Ricava area, voce principale ed eventuale sottopagina per il breadcrumb dell'header. */
-export function ricavaBreadcrumb(ruolo: RuoloUtente, pathname: string): BreadcrumbNavigazione {
+export function ricavaBreadcrumb(
+  ruolo: RuoloUtente,
+  pathname: string,
+): BreadcrumbNavigazione {
   const area = {
     titolo: ETICHETTE_AREA[ruolo],
     percorso: getAreaRuolo(ruolo),
   };
-  const voce = VOCI_MENU_PER_RUOLO[ruolo].find((elemento) => voceAttiva(elemento, pathname));
+  const voce = VOCI_MENU_PER_RUOLO[ruolo].find((elemento) =>
+    voceAttiva(elemento, pathname),
+  );
   if (!voce) {
     return { area };
   }

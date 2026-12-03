@@ -40,7 +40,9 @@ function isRuoloValido(valore: string): valore is Ruolo {
  * Valida lato server i parametri query `search` e `role` di GET /api/admin/users (RF_AD_7).
  * Parametri assenti o vuoti corrispondono a nessun filtro applicato.
  */
-export function validaRicercaUtenti(parametri: URLSearchParams): EsitoValidazioneRicercaUtenti {
+export function validaRicercaUtenti(
+  parametri: URLSearchParams,
+): EsitoValidazioneRicercaUtenti {
   const search = (parametri.get("search") ?? "").trim();
   const roleGrezzo = (parametri.get("role") ?? "").trim().toUpperCase();
 

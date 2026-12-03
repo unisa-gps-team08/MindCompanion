@@ -12,7 +12,11 @@ import {
   type ErroriCambioPassword,
 } from "@/lib/validazioneCambioPassword";
 
-const VALORI_INIZIALI: CambioPassword = { passwordAttuale: "", nuovaPassword: "", confermaPassword: "" };
+const VALORI_INIZIALI: CambioPassword = {
+  passwordAttuale: "",
+  nuovaPassword: "",
+  confermaPassword: "",
+};
 
 const CAMPI: {
   nome: keyof CambioPassword;
@@ -21,7 +25,11 @@ const CAMPI: {
   minLength?: number;
   maxLength?: number;
 }[] = [
-  { nome: "passwordAttuale", etichetta: "Password attuale", autoComplete: "current-password" },
+  {
+    nome: "passwordAttuale",
+    etichetta: "Password attuale",
+    autoComplete: "current-password",
+  },
   {
     nome: "nuovaPassword",
     etichetta: `Nuova password (da ${LUNGHEZZA_MINIMA_PASSWORD} a ${LUNGHEZZA_MASSIMA_PASSWORD} caratteri)`,
@@ -90,7 +98,9 @@ export function CambiaPasswordForm() {
       svuota();
       router.push(dati.area);
     } catch {
-      setErrore("Servizio non raggiungibile, controlla la connessione e riprova.");
+      setErrore(
+        "Servizio non raggiungibile, controlla la connessione e riprova.",
+      );
     } finally {
       setInCorso(false);
     }
@@ -108,7 +118,9 @@ export function CambiaPasswordForm() {
           maxLength={maxLength}
           valore={valori[nome]}
           errore={errori[nome]}
-          onCambia={(valore) => setValori((precedenti) => ({ ...precedenti, [nome]: valore }))}
+          onCambia={(valore) =>
+            setValori((precedenti) => ({ ...precedenti, [nome]: valore }))
+          }
         />
       ))}
 
@@ -118,7 +130,13 @@ export function CambiaPasswordForm() {
         <Button type="submit" size="lg" disabled={inCorso}>
           {inCorso ? "Salvataggio in corso…" : "Salva nuova password"}
         </Button>
-        <Button type="button" size="lg" variant="outline" disabled={inCorso} onClick={annulla}>
+        <Button
+          type="button"
+          size="lg"
+          variant="outline"
+          disabled={inCorso}
+          onClick={annulla}
+        >
           Annulla
         </Button>
       </div>

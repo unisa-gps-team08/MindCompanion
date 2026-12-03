@@ -3,7 +3,15 @@
 // restringe la scelta senza svelare la risposta. Da L4 gli oggetti di un esercizio sono della
 // stessa categoria, quindi ogni categoria ha almeno 5 oggetti (le opzioni di L5).
 
-export const CATEGORIE_OGGETTI = ["CUCINA", "BAGNO", "PERSONALI", "SCRIVANIA", "CASA", "ATTREZZI", "SVAGO"] as const;
+export const CATEGORIE_OGGETTI = [
+  "CUCINA",
+  "BAGNO",
+  "PERSONALI",
+  "SCRIVANIA",
+  "CASA",
+  "ATTREZZI",
+  "SVAGO",
+] as const;
 export type CategoriaOggetto = (typeof CATEGORIE_OGGETTI)[number];
 
 export type Oggetto = {
@@ -12,7 +20,11 @@ export type Oggetto = {
   indizio: string;
 };
 
-const voce = (categoria: CategoriaOggetto, oggetto: string, indizio: string): Oggetto => ({ oggetto, categoria, indizio });
+const voce = (
+  categoria: CategoriaOggetto,
+  oggetto: string,
+  indizio: string,
+): Oggetto => ({ oggetto, categoria, indizio });
 
 export const OGGETTI: readonly Oggetto[] = [
   voce("CUCINA", "cucchiaio", "per mangiare la minestra"),

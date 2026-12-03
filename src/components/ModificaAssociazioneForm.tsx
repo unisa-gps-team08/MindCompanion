@@ -34,20 +34,31 @@ export function ModificaAssociazioneForm({
   onSuccess,
   onCancel,
 }: ModificaAssociazioneFormProps) {
-  const [ruoloSelezionato, setRuoloSelezionato] = useState<RuoloFigura>(ruoloIniziale);
+  const [ruoloSelezionato, setRuoloSelezionato] =
+    useState<RuoloFigura>(ruoloIniziale);
   const [nuovoIdSingolo, setNuovoIdSingolo] = useState<string>(() =>
     idAttualeSingolo(associazioniAttuali, ruoloIniziale),
   );
-  const [tutoriSelezionati, setTutoriSelezionati] = useState<string[]>(associazioniAttuali.tutoriIds);
+  const [tutoriSelezionati, setTutoriSelezionati] = useState<string[]>(
+    associazioniAttuali.tutoriIds,
+  );
   const [ricerca, setRicerca] = useState("");
-  const [erroreValidazione, setErroreValidazione] = useState<string | null>(null);
+  const [erroreValidazione, setErroreValidazione] = useState<string | null>(
+    null,
+  );
   const [toast, setToast] = useState<Toast>(null);
   const [inSalvataggio, setInSalvataggio] = useState(false);
   const nomePaziente = `${associazioniAttuali.cognomePaziente} ${associazioniAttuali.nomePaziente}`;
 
   function mostraToast(tipo: "success" | "error", messaggio: string) {
     setToast({ tipo, messaggio });
-    setTimeout(() => setToast((corrente) => (corrente?.messaggio === messaggio ? null : corrente)), 4000);
+    setTimeout(
+      () =>
+        setToast((corrente) =>
+          corrente?.messaggio === messaggio ? null : corrente,
+        ),
+      4000,
+    );
   }
 
   const candidatiFiltrati = useMemo(() => {
@@ -55,7 +66,9 @@ export function ModificaAssociazioneForm({
     return utentiDisponibili.filter((utente) => {
       if (utente.ruolo !== ruoloSelezionato) return false;
       if (!query) return true;
-      return `${utente.nome} ${utente.cognome} ${utente.codiceFiscale} ${utente.email}`.toLowerCase().includes(query);
+      return `${utente.nome} ${utente.cognome} ${utente.codiceFiscale} ${utente.email}`
+        .toLowerCase()
+        .includes(query);
     });
   }, [utentiDisponibili, ruoloSelezionato, ricerca]);
 
@@ -72,7 +85,10 @@ export function ModificaAssociazioneForm({
     onSuccess?.(aggiornate);
   }
 
-  function dopoRimozione(aggiornate: AssociazioniPazienteAttuali | null, messaggio: string) {
+  function dopoRimozione(
+    aggiornate: AssociazioniPazienteAttuali | null,
+    messaggio: string,
+  ) {
     mostraToast("success", messaggio);
     if (aggiornate) sincronizza(aggiornate);
   }
@@ -80,14 +96,17 @@ export function ModificaAssociazioneForm({
   function cambiaRuolo(nuovoRuolo: RuoloFigura) {
     setRuoloSelezionato(nuovoRuolo);
     setErroreValidazione(null);
-    if (nuovoRuolo === "TUTORE") setTutoriSelezionati(associazioniAttuali.tutoriIds);
+    if (nuovoRuolo === "TUTORE")
+      setTutoriSelezionati(associazioniAttuali.tutoriIds);
     else setNuovoIdSingolo(idAttualeSingolo(associazioniAttuali, nuovoRuolo));
   }
 
   function cambiaTutore(idTutore: string) {
     setErroreValidazione(null);
     setTutoriSelezionati((precedenti) =>
-      precedenti.includes(idTutore) ? precedenti.filter((id) => id !== idTutore) : [...precedenti, idTutore],
+      precedenti.includes(idTutore)
+        ? precedenti.filter((id) => id !== idTutore)
+        : [...precedenti, idTutore],
     );
   }
 
@@ -109,11 +128,14 @@ export function ModificaAssociazioneForm({
           ? { ruoloFigura: ruoloSelezionato, tutoriIds: tutoriSelezionati }
           : { ruoloFigura: ruoloSelezionato, nuovoIdFigura: nuovoIdSingolo };
 
-      const risposta = await fetch(`/api/admin/associations/${associazioniAttuali.pazienteId}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(corpo),
-      });
+      const risposta = await fetch(
+        `/api/admin/associations/${associazioniAttuali.pazienteId}`,
+        {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(corpo),
+        },
+      );
       const dati = (await risposta.json().catch(() => ({}))) as {
         errore?: string;
         messaggio?: string;
@@ -121,16 +143,22 @@ export function ModificaAssociazioneForm({
       };
 
       if (!risposta.ok) {
-        const messaggio = dati.errore ?? "Modifica non valida: le associazioni sono rimaste invariate.";
+        const messaggio =
+          dati.errore ??
+          "Modifica non valida: le associazioni sono rimaste invariate.";
         setErroreValidazione(messaggio);
         mostraToast("error", messaggio);
         return;
       }
 
-      mostraToast("success", dati.messaggio ?? "Associazione aggiornata con successo.");
+      mostraToast(
+        "success",
+        dati.messaggio ?? "Associazione aggiornata con successo.",
+      );
       if (dati.associazioni) sincronizza(dati.associazioni);
     } catch {
-      const messaggio = "Servizio non raggiungibile: le associazioni sono rimaste invariate.";
+      const messaggio =
+        "Servizio non raggiungibile: le associazioni sono rimaste invariate.";
       setErroreValidazione(messaggio);
       mostraToast("error", messaggio);
     } finally {
@@ -156,9 +184,12 @@ export function ModificaAssociazioneForm({
 
       <div>
         <h2 className="text-lg font-semibold">
-          Modifica associazioni — {associazioniAttuali.cognomePaziente} {associazioniAttuali.nomePaziente}
+          Modifica associazioni — {associazioniAttuali.cognomePaziente}{" "}
+          {associazioniAttuali.nomePaziente}
         </h2>
-        <p className="text-sm text-gray-600">Massimo 1 medico e 1 nutrizionista per paziente; 0 o più tutori.</p>
+        <p className="text-sm text-gray-600">
+          Massimo 1 medico e 1 nutrizionista per paziente; 0 o più tutori.
+        </p>
       </div>
 
       <ul className="space-y-2 text-sm">
@@ -195,7 +226,10 @@ export function ModificaAssociazioneForm({
           ) : (
             <ul className="space-y-1 pl-4">
               {associazioniAttuali.tutoriIds.map((tutoreId) => (
-                <li key={tutoreId} className="flex flex-wrap items-center gap-2">
+                <li
+                  key={tutoreId}
+                  className="flex flex-wrap items-center gap-2"
+                >
                   <span>{nomeFigura(tutoreId)}</span>
                   <RimuoviAssociazioneButton
                     pazienteId={associazioniAttuali.pazienteId}
@@ -247,13 +281,20 @@ export function ModificaAssociazioneForm({
 
         {ruoloSelezionato === "TUTORE" ? (
           <div className="space-y-2">
-            <span className="block text-sm font-medium">Tutori associati al paziente</span>
+            <span className="block text-sm font-medium">
+              Tutori associati al paziente
+            </span>
             {candidatiFiltrati.length === 0 ? (
-              <p className="text-sm text-gray-500">Nessun tutore disponibile con i criteri indicati.</p>
+              <p className="text-sm text-gray-500">
+                Nessun tutore disponibile con i criteri indicati.
+              </p>
             ) : (
               <div className="divide-y rounded-md border">
                 {candidatiFiltrati.map((tutore) => (
-                  <label key={tutore.id} className="flex cursor-pointer items-center justify-between px-3 py-2 text-sm">
+                  <label
+                    key={tutore.id}
+                    className="flex cursor-pointer items-center justify-between px-3 py-2 text-sm"
+                  >
                     <span>
                       <strong>
                         {tutore.cognome} {tutore.nome}
@@ -272,8 +313,12 @@ export function ModificaAssociazioneForm({
           </div>
         ) : (
           <div>
-            <label htmlFor="selezione-figura-singola" className="block text-sm font-medium">
-              Seleziona nuovo {ruoloSelezionato === "MEDICO" ? "medico" : "nutrizionista"}
+            <label
+              htmlFor="selezione-figura-singola"
+              className="block text-sm font-medium"
+            >
+              Seleziona nuovo{" "}
+              {ruoloSelezionato === "MEDICO" ? "medico" : "nutrizionista"}
             </label>
             <select
               id="selezione-figura-singola"
@@ -302,7 +347,12 @@ export function ModificaAssociazioneForm({
 
         <div className="flex justify-end gap-3 pt-2">
           {onCancel && (
-            <Button type="button" variant="outline" disabled={inSalvataggio} onClick={onCancel}>
+            <Button
+              type="button"
+              variant="outline"
+              disabled={inSalvataggio}
+              onClick={onCancel}
+            >
               Annulla
             </Button>
           )}
@@ -315,7 +365,10 @@ export function ModificaAssociazioneForm({
   );
 }
 
-function idAttualeSingolo(associazioni: AssociazioniPazienteAttuali, ruolo: RuoloFigura): string {
+function idAttualeSingolo(
+  associazioni: AssociazioniPazienteAttuali,
+  ruolo: RuoloFigura,
+): string {
   if (ruolo === "MEDICO") return associazioni.medicoId ?? "";
   if (ruolo === "NUTRIZIONISTA") return associazioni.nutrizionistaId ?? "";
   return "";

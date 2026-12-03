@@ -24,9 +24,17 @@ export function maiuscolaIniziale(testo: string): string {
 }
 
 /** «Cane», «gatto» e «cavallo»: con `maiuscola` la prima parola apre la frase. */
-export function elencoTraVirgolette(parole: readonly string[], maiuscola = false): string {
-  const citate = parole.map((parola, indice) => `«${maiuscola && indice === 0 ? maiuscolaIniziale(parola) : parola}»`);
-  return citate.length < 2 ? citate.join("") : `${citate.slice(0, -1).join(", ")} e ${citate[citate.length - 1]}`;
+export function elencoTraVirgolette(
+  parole: readonly string[],
+  maiuscola = false,
+): string {
+  const citate = parole.map(
+    (parola, indice) =>
+      `«${maiuscola && indice === 0 ? maiuscolaIniziale(parola) : parola}»`,
+  );
+  return citate.length < 2
+    ? citate.join("")
+    : `${citate.slice(0, -1).join(", ")} e ${citate[citate.length - 1]}`;
 }
 
 /** Due aperture diverse dal catalogo, una per aiuto. */
@@ -36,7 +44,10 @@ export function apertureAiuti(casuale: Casuale): [string, string] {
 }
 
 /** Familiarità ammessa al livello. Al livello con distrattori insidiosi si scelgono parole meno comuni. */
-export function familiaritaAmmessa(livello: Livello): { minima: Familiarita; massima: Familiarita } {
+export function familiaritaAmmessa(livello: Livello): {
+  minima: Familiarita;
+  massima: Familiarita;
+} {
   const parametri = PARAMETRI_LIVELLO[livello];
   return {
     minima: parametri.distanzaCategorie === "SORELLE_INSIDIOSE" ? 2 : 1,
@@ -50,24 +61,35 @@ export function limitaDifficolta(valore: number): number {
 }
 
 function parole(testo: string): string {
-  return ` ${normalizza(testo).split(/[^\p{L}\p{N}']+/u).filter((parola) => parola !== "").join(" ")} `;
+  return ` ${normalizza(testo)
+    .split(/[^\p{L}\p{N}']+/u)
+    .filter((parola) => parola !== "")
+    .join(" ")} `;
 }
 
 /**
  * Vero se `risolvi` trova solo la risposta attesa e nessun aiuto la nomina. Le famiglie lo
  * controllano prima di consegnare un esercizio, così il nucleo scarta pochi geni (V3, V4).
  */
-export function esercizioAccettabile(esercizio: EsercizioGenerato, risolvi: (e: EsercizioGenerato) => string[]): boolean {
+export function esercizioAccettabile(
+  esercizio: EsercizioGenerato,
+  risolvi: (e: EsercizioGenerato) => string[],
+): boolean {
   const corretta = normalizza(esercizio.rispostaCorretta);
   const risposte = risolvi(esercizio).map(normalizza);
   if (risposte.length !== 1 || risposte[0] !== corretta) return false;
-  return esercizio.aiuti.every((aiuto) => !parole(aiuto).includes(parole(corretta)));
+  return esercizio.aiuti.every(
+    (aiuto) => !parole(aiuto).includes(parole(corretta)),
+  );
 }
 
 type Risolutore = (esercizio: EsercizioGenerato) => string[];
 
 /** Parole della stessa parte del discorso che non sono né sinonimi né contrari del gruppo. */
-export function paroleScollegate(gruppo: GruppoSinonimi, livello: Livello): string[] {
+export function paroleScollegate(
+  gruppo: GruppoSinonimi,
+  livello: Livello,
+): string[] {
   const contrari = contrariDi(gruppo);
   return GRUPPI_SINONIMI.filter(
     (altro) =>
@@ -85,17 +107,37 @@ export function paroleScollegate(gruppo: GruppoSinonimi, livello: Livello): stri
 export function sostituisciUnaOpzione(
   esercizio: EsercizioGenerato,
   casuale: Casuale,
-  scelta: { opzioni: readonly string[]; sostituibili: readonly string[]; candidate: readonly string[] },
+  scelta: {
+    opzioni: readonly string[];
+    sostituibili: readonly string[];
+    candidate: readonly string[];
+  },
   ricostruisci: (opzioni: string[]) => EsercizioGenerato,
   risolvi: Risolutore,
 ): EsercizioGenerato | undefined {
   const presenti = new Set(scelta.opzioni.map(normalizza));
-  const nuove = scelta.candidate.filter((candidata) => !presenti.has(normalizza(candidata)));
-  for (let tentativo = 0; tentativo < TENTATIVI_FAMIGLIA && scelta.sostituibili.length > 0 && nuove.length > 0; tentativo++) {
+  const nuove = scelta.candidate.filter(
+    (candidata) => !presenti.has(normalizza(candidata)),
+  );
+  for (
+    let tentativo = 0;
+    tentativo < TENTATIVI_FAMIGLIA &&
+    scelta.sostituibili.length > 0 &&
+    nuove.length > 0;
+    tentativo++
+  ) {
     const sostituita = casuale.scegli(scelta.sostituibili);
     const nuova = casuale.scegli(nuove);
-    const mutato = ricostruisci(scelta.opzioni.map((opzione) => (opzione === sostituita ? nuova : opzione)));
-    if (mutato.chiave !== esercizio.chiave && esercizioAccettabile(mutato, risolvi)) return mutato;
+    const mutato = ricostruisci(
+      scelta.opzioni.map((opzione) =>
+        opzione === sostituita ? nuova : opzione,
+      ),
+    );
+    if (
+      mutato.chiave !== esercizio.chiave &&
+      esercizioAccettabile(mutato, risolvi)
+    )
+      return mutato;
   }
   return undefined;
 }
@@ -106,14 +148,18 @@ export function ultimoCandidato(
   tipo: TipoEsercizio,
   livello: Livello,
 ): EsercizioGenerato {
-  if (!ultimo) throw new Error(`${tipo}: banca insufficiente per il livello ${livello}`);
+  if (!ultimo)
+    throw new Error(`${tipo}: banca insufficiente per il livello ${livello}`);
   return ultimo;
 }
 
 /** Oggetto famiglia di Linguaggio, valido per tutti i livelli. */
 export function famigliaLinguaggio(
   tipo: TipoEsercizio,
-  funzioni: Pick<FamigliaEsercizio, "genera" | "risolvi" | "stimaDifficolta" | "muta">,
+  funzioni: Pick<
+    FamigliaEsercizio,
+    "genera" | "risolvi" | "stimaDifficolta" | "muta"
+  >,
 ): FamigliaEsercizio {
   return { tipo, area: "LINGUAGGIO", livelliSupportati: LIVELLI, ...funzioni };
 }

@@ -20,20 +20,32 @@ export default function ModificaUtentePage() {
           href="/amministratore"
           className="group inline-flex w-fit items-center gap-2 rounded-md py-1 text-base font-medium text-muted-foreground transition-colors outline-none hover:text-primary focus-visible:ring-3 focus-visible:ring-ring/40"
         >
-          <ArrowLeft aria-hidden className="size-5 transition-transform duration-150 group-hover:-translate-x-[3px]" />
+          <ArrowLeft
+            aria-hidden
+            className="size-5 transition-transform duration-150 group-hover:-translate-x-[3px]"
+          />
           Torna all&apos;elenco utenti
         </Link>
         <div className="flex flex-col gap-2">
-          <h1 className={`${INGRESSO} text-4xl tracking-[-0.02em] sm:text-5xl`}>Modifica utente</h1>
-          <p className={`${INGRESSO} text-lg text-muted-foreground [animation-delay:150ms]`}>
-            Aggiorna i dati anagrafici e l&apos;e-mail di accesso. Il ruolo resta quello scelto alla registrazione.
+          <h1 className={`${INGRESSO} text-4xl tracking-[-0.02em] sm:text-5xl`}>
+            Modifica utente
+          </h1>
+          <p
+            className={`${INGRESSO} text-lg text-muted-foreground [animation-delay:150ms]`}
+          >
+            Aggiorna i dati anagrafici e l&apos;e-mail di accesso. Il ruolo
+            resta quello scelto alla registrazione.
           </p>
         </div>
       </div>
 
       <div className={`${INGRESSO} [animation-delay:300ms]`}>
         {/* Suspense: l'id arriva dall'URL solo a runtime, il resto della pagina resta statico. */}
-        <Suspense fallback={<p className="text-lg text-muted-foreground">Caricamento…</p>}>
+        <Suspense
+          fallback={
+            <p className="text-lg text-muted-foreground">Caricamento…</p>
+          }
+        >
           <ModificaUtenteForm />
         </Suspense>
       </div>

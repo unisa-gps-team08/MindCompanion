@@ -65,16 +65,36 @@ export function PaginazioneTabella({
         </span>
 
         <div className="flex items-center gap-1.5">
-          <Button variant="outline" size="sm" onClick={onPrimaPagina} disabled={!puoIndietro}>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={onPrimaPagina}
+            disabled={!puoIndietro}
+          >
             Prima
           </Button>
-          <Button variant="outline" size="sm" onClick={onPaginaPrecedente} disabled={!puoIndietro}>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={onPaginaPrecedente}
+            disabled={!puoIndietro}
+          >
             Precedente
           </Button>
-          <Button variant="outline" size="sm" onClick={onPaginaSuccessiva} disabled={!puoAvanti}>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={onPaginaSuccessiva}
+            disabled={!puoAvanti}
+          >
             Successiva
           </Button>
-          <Button variant="outline" size="sm" onClick={onUltimaPagina} disabled={!puoAvanti}>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={onUltimaPagina}
+            disabled={!puoAvanti}
+          >
             Ultima
           </Button>
         </div>

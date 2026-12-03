@@ -8,7 +8,10 @@ import {
   puoAggiungereOpzione,
   type BozzaDomanda,
 } from "@/lib/bozzaQuestionario";
-import type { ErroriQuestionario, TipoRisposta } from "@/lib/validazioneQuestionario";
+import type {
+  ErroriQuestionario,
+  TipoRisposta,
+} from "@/lib/validazioneQuestionario";
 
 type DomandaQuestionarioFieldsetProps = {
   domanda: BozzaDomanda;
@@ -23,7 +26,11 @@ const CLASSE_CAMPO =
   "rounded-lg border border-input bg-background px-3.5 text-lg shadow-xs outline-none focus-visible:border-foreground/60 focus-visible:ring-3 focus-visible:ring-ring/40 aria-invalid:border-red-700";
 
 function MessaggioErrore({ id, testo }: { id: string; testo?: string }) {
-  return testo ? <span id={id} className="text-sm font-medium text-red-700">{testo}</span> : null;
+  return testo ? (
+    <span id={id} className="text-sm font-medium text-red-700">
+      {testo}
+    </span>
+  ) : null;
 }
 
 // Una domanda di CreaQuestionarioInformativoForm (RF_MD_7) e del questionario alimentare
@@ -44,7 +51,9 @@ export function DomandaQuestionarioFieldset({
   function modificaOpzione(posizione: number, testo: string) {
     onModifica({
       ...domanda,
-      opzioni: domanda.opzioni.map((opzione, i) => (i === posizione ? { ...opzione, testo } : opzione)),
+      opzioni: domanda.opzioni.map((opzione, i) =>
+        i === posizione ? { ...opzione, testo } : opzione,
+      ),
     });
   }
 
@@ -53,7 +62,12 @@ export function DomandaQuestionarioFieldset({
       <div className="flex items-center justify-between gap-3">
         <legend className="text-lg font-semibold">Domanda {numero}</legend>
         {rimovibile && (
-          <Button type="button" variant="outline" className="h-11 px-3 text-base" onClick={onRimuovi}>
+          <Button
+            type="button"
+            variant="outline"
+            className="h-11 px-3 text-base"
+            onClick={onRimuovi}
+          >
             <Trash2 aria-hidden="true" />
             Rimuovi domanda
           </Button>
@@ -66,8 +80,12 @@ export function DomandaQuestionarioFieldset({
           value={domanda.testo}
           rows={2}
           aria-invalid={erroreTesto ? true : undefined}
-          aria-describedby={erroreTesto ? `${prefisso}-testo-errore` : undefined}
-          onChange={(evento) => onModifica({ ...domanda, testo: evento.target.value })}
+          aria-describedby={
+            erroreTesto ? `${prefisso}-testo-errore` : undefined
+          }
+          onChange={(evento) =>
+            onModifica({ ...domanda, testo: evento.target.value })
+          }
           className={`${CLASSE_CAMPO} py-2`}
         />
         <MessaggioErrore id={`${prefisso}-testo-errore`} testo={erroreTesto} />
@@ -78,14 +96,28 @@ export function DomandaQuestionarioFieldset({
           type="checkbox"
           className="size-5"
           checked={domanda.obbligatoria}
-          onChange={(evento) => onModifica({ ...domanda, obbligatoria: evento.target.checked })}
+          onChange={(evento) =>
+            onModifica({ ...domanda, obbligatoria: evento.target.checked })
+          }
         />
         Risposta obbligatoria
       </label>
 
-      <div role="radiogroup" aria-label={`Tipo di risposta della domanda ${numero}`} className="flex flex-wrap gap-x-6 gap-y-2">
-        {(["LIBERA", "SCELTA_MULTIPLA"] as const satisfies readonly TipoRisposta[]).map((tipo) => (
-          <label key={tipo} className="flex min-h-11 items-center gap-2.5 text-base">
+      <div
+        role="radiogroup"
+        aria-label={`Tipo di risposta della domanda ${numero}`}
+        className="flex flex-wrap gap-x-6 gap-y-2"
+      >
+        {(
+          [
+            "LIBERA",
+            "SCELTA_MULTIPLA",
+          ] as const satisfies readonly TipoRisposta[]
+        ).map((tipo) => (
+          <label
+            key={tipo}
+            className="flex min-h-11 items-center gap-2.5 text-base"
+          >
             <input
               type="radio"
               className="size-5"
@@ -112,7 +144,9 @@ export function DomandaQuestionarioFieldset({
                     aria-label={`Opzione ${posizione + 1} della domanda ${numero}`}
                     aria-invalid={errore ? true : undefined}
                     aria-describedby={errore ? idErrore : undefined}
-                    onChange={(evento) => modificaOpzione(posizione, evento.target.value)}
+                    onChange={(evento) =>
+                      modificaOpzione(posizione, evento.target.value)
+                    }
                     className={`${CLASSE_CAMPO} h-12 min-w-0 flex-1`}
                   />
                   <Button
@@ -120,7 +154,14 @@ export function DomandaQuestionarioFieldset({
                     variant="ghost"
                     className="size-11"
                     aria-label={`Rimuovi l'opzione ${posizione + 1}`}
-                    onClick={() => onModifica({ ...domanda, opzioni: domanda.opzioni.filter((_, i) => i !== posizione) })}
+                    onClick={() =>
+                      onModifica({
+                        ...domanda,
+                        opzioni: domanda.opzioni.filter(
+                          (_, i) => i !== posizione,
+                        ),
+                      })
+                    }
                   >
                     <X aria-hidden="true" />
                   </Button>
@@ -129,14 +170,22 @@ export function DomandaQuestionarioFieldset({
               </div>
             );
           })}
-          <MessaggioErrore id={`${prefisso}-opzioni-errore`} testo={erroreOpzioni} />
+          <MessaggioErrore
+            id={`${prefisso}-opzioni-errore`}
+            testo={erroreOpzioni}
+          />
           {puoAggiungereOpzione(domanda) && (
             <Button
               type="button"
               variant="outline"
               className="h-11 self-start px-3 text-base"
               data-errore={erroreOpzioni ? true : undefined}
-              onClick={() => onModifica({ ...domanda, opzioni: [...domanda.opzioni, creaOpzioneVuota()] })}
+              onClick={() =>
+                onModifica({
+                  ...domanda,
+                  opzioni: [...domanda.opzioni, creaOpzioneVuota()],
+                })
+              }
             >
               <Plus aria-hidden="true" />
               Aggiungi opzione

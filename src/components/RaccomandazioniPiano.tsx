@@ -1,8 +1,12 @@
 "use client";
 
-import { MAX_LUNGHEZZA_RACCOMANDAZIONI, type ErroriPianoAlimentare } from "@/lib/validazionePianoAlimentare";
+import {
+  MAX_LUNGHEZZA_RACCOMANDAZIONI,
+  type ErroriPianoAlimentare,
+} from "@/lib/validazionePianoAlimentare";
 
-export type Raccomandazione = "raccomandazioniIdriche" | "raccomandazioniNutrizionali";
+export type Raccomandazione =
+  "raccomandazioniIdriche" | "raccomandazioniNutrizionali";
 
 const CAMPI: readonly (readonly [Raccomandazione, string])[] = [
   ["raccomandazioniIdriche", "Raccomandazioni idriche"],
@@ -19,10 +23,20 @@ type RaccomandazioniPianoProps = {
 };
 
 // Raccomandazioni idriche e nutrizionali del PianoAlimentare (UI_NT_1), entrambe facoltative.
-export function RaccomandazioniPiano({ valori, errori, onModifica }: RaccomandazioniPianoProps) {
+export function RaccomandazioniPiano({
+  valori,
+  errori,
+  onModifica,
+}: RaccomandazioniPianoProps) {
   return (
-    <section aria-labelledby="titolo-raccomandazioni" className="grid gap-4 md:grid-cols-2">
-      <h2 id="titolo-raccomandazioni" className="text-xl font-semibold md:col-span-2">
+    <section
+      aria-labelledby="titolo-raccomandazioni"
+      className="grid gap-4 md:grid-cols-2"
+    >
+      <h2
+        id="titolo-raccomandazioni"
+        className="text-xl font-semibold md:col-span-2"
+      >
         Raccomandazioni
       </h2>
       {CAMPI.map(([campo, etichetta]) => {
@@ -30,7 +44,10 @@ export function RaccomandazioniPiano({ valori, errori, onModifica }: Raccomandaz
         return (
           <label key={campo} className="flex flex-col gap-1 text-base">
             <span>
-              {etichetta} <span className="text-sm text-muted-foreground">(facoltative)</span>
+              {etichetta}{" "}
+              <span className="text-sm text-muted-foreground">
+                (facoltative)
+              </span>
             </span>
             <textarea
               value={valori[campo]}

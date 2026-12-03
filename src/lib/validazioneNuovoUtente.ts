@@ -1,7 +1,12 @@
 import type { Ruolo } from "@/db/models/Utente";
 
 // Ruoli che l'amministratore può assegnare (RF_AD_1): l'amministratore non si registra dal form.
-export const RUOLI_REGISTRABILI = ["PAZIENTE", "MEDICO", "NUTRIZIONISTA", "TUTORE"] as const satisfies readonly Ruolo[];
+export const RUOLI_REGISTRABILI = [
+  "PAZIENTE",
+  "MEDICO",
+  "NUTRIZIONISTA",
+  "TUTORE",
+] as const satisfies readonly Ruolo[];
 
 const REGEX_EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 // Stesso formato del validatore della collezione utenti (src/db/setup/schema/utenti.json).
@@ -35,7 +40,9 @@ function isRuoloRegistrabile(ruolo: string): ruolo is NuovoUtente["ruolo"] {
 
 /** Valida lato server i dati del form InserisciUtente (RF_AD_1), anche se il browser li ha già controllati. */
 export function validaNuovoUtente(dati: unknown): EsitoValidazione {
-  const campi = (typeof dati === "object" && dati !== null ? dati : {}) as Record<string, unknown>;
+  const campi = (
+    typeof dati === "object" && dati !== null ? dati : {}
+  ) as Record<string, unknown>;
   const errori: ErroriCampi = {};
 
   const nome = testo(campi.nome);
@@ -47,18 +54,22 @@ export function validaNuovoUtente(dati: unknown): EsitoValidazione {
 
   if (!nome) errori.nome = "Inserisci il nome.";
   if (!cognome) errori.cognome = "Inserisci il cognome.";
-  if (!REGEX_EMAIL.test(email)) errori.email = "Inserisci un indirizzo e-mail valido.";
-  if (!REGEX_CODICE_FISCALE.test(codiceFiscale)) errori.codiceFiscale = "Il codice fiscale non è valido.";
+  if (!REGEX_EMAIL.test(email))
+    errori.email = "Inserisci un indirizzo e-mail valido.";
+  if (!REGEX_CODICE_FISCALE.test(codiceFiscale))
+    errori.codiceFiscale = "Il codice fiscale non è valido.";
   if (Number.isNaN(dataNascita.getTime()) || dataNascita > new Date()) {
     errori.dataNascita = "Inserisci una data di nascita valida.";
   }
-  if (!isRuoloRegistrabile(ruolo)) errori.ruolo = "Seleziona il ruolo dell'utente.";
+  if (!isRuoloRegistrabile(ruolo))
+    errori.ruolo = "Seleziona il ruolo dell'utente.";
 
   const codiceMedico = testo(campi.codiceMedico);
   const specializzazione = testo(campi.specializzazione);
   if (ruolo === "MEDICO") {
     if (!codiceMedico) errori.codiceMedico = "Inserisci il codice del medico.";
-    if (!specializzazione) errori.specializzazione = "Inserisci la specializzazione.";
+    if (!specializzazione)
+      errori.specializzazione = "Inserisci la specializzazione.";
   }
 
   if (Object.keys(errori).length > 0 || !isRuoloRegistrabile(ruolo)) {

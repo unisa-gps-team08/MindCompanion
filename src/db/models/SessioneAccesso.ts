@@ -1,4 +1,10 @@
-import { Schema, model, models, type InferSchemaType, type Model } from "mongoose";
+import {
+  Schema,
+  model,
+  models,
+  type InferSchemaType,
+  type Model,
+} from "mongoose";
 
 // Entity tecnica, non presente nel class diagram: ricorda chi ha fatto login (RF_UE_1).
 const sessioneAccessoSchema = new Schema(

@@ -9,7 +9,14 @@ type CampoProps = InputHTMLAttributes<HTMLInputElement> & {
 
 // Campo di testo con etichetta, suggerimento ed errore, condiviso da InserisciUtenteForm e
 // ModificaUtenteForm. Testo e campi grandi: tra gli utenti ci sono persone anziane (RNF di usabilità).
-export function Campo({ etichetta, nome, errore, suggerimento, className, ...input }: CampoProps) {
+export function Campo({
+  etichetta,
+  nome,
+  errore,
+  suggerimento,
+  className,
+  ...input
+}: CampoProps) {
   const idAiuto = `${nome}-aiuto`;
   return (
     <label className="flex flex-col gap-1.5">
@@ -37,7 +44,13 @@ export function Campo({ etichetta, nome, errore, suggerimento, className, ...inp
 }
 
 // Gruppo di campi con titolo: divide un form lungo in blocchi che si leggono a colpo d'occhio.
-export function SezioneForm({ titolo, children }: { titolo: string; children: ReactNode }) {
+export function SezioneForm({
+  titolo,
+  children,
+}: {
+  titolo: string;
+  children: ReactNode;
+}) {
   return (
     <fieldset className="flex flex-col gap-4 border-t border-border pt-6 first:border-t-0 first:pt-0">
       <legend className="float-left mb-4 w-full text-sm font-semibold tracking-wide text-muted-foreground uppercase">

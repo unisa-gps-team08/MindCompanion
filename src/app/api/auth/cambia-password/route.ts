@@ -12,21 +12,36 @@ export async function POST(request: Request) {
 
   const esito = validaCambioPassword(await request.json().catch(() => null));
   if (!esito.valido) {
-    return Response.json({ errore: "Controlla i campi evidenziati.", campi: esito.errori }, { status: 400 });
+    return Response.json(
+      { errore: "Controlla i campi evidenziati.", campi: esito.errori },
+      { status: 400 },
+    );
   }
 
   try {
     await connectDB();
     const { passwordAttuale, nuovaPassword } = esito.valori;
-    if (!(await cambiaPassword(utente._id.toString(), passwordAttuale, nuovaPassword))) {
+    if (
+      !(await cambiaPassword(
+        utente._id.toString(),
+        passwordAttuale,
+        nuovaPassword,
+      ))
+    ) {
       return Response.json(
-        { errore: "Controlla i campi evidenziati.", campi: { passwordAttuale: "La password attuale non è corretta." } },
+        {
+          errore: "Controlla i campi evidenziati.",
+          campi: { passwordAttuale: "La password attuale non è corretta." },
+        },
         { status: 400 },
       );
     }
     await eliminaAltreSessioni(utente._id.toString());
     return Response.json({ area: getAreaRuolo(utente.ruolo) });
   } catch {
-    return Response.json({ errore: "Servizio non disponibile, riprova più tardi." }, { status: 503 });
+    return Response.json(
+      { errore: "Servizio non disponibile, riprova più tardi." },
+      { status: 503 },
+    );
   }
 }

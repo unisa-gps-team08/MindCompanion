@@ -16,7 +16,12 @@ type PaginaQuestionariPazienteProps = ParametriPaginaQuestionari & {
   elenco: (pazienteId: string, appenaCreato: boolean) => ReactNode;
 };
 
-async function ContenutoQuestionari({ params, searchParams, percorsoBaseScheda, elenco }: PaginaQuestionariPazienteProps) {
+async function ContenutoQuestionari({
+  params,
+  searchParams,
+  percorsoBaseScheda,
+  elenco,
+}: PaginaQuestionariPazienteProps) {
   const [{ id }, { esito }] = await Promise.all([params, searchParams]);
   return (
     <>
@@ -34,7 +39,9 @@ async function ContenutoQuestionari({ params, searchParams, percorsoBaseScheda, 
 // Pagina dei questionari di un paziente associato, comune al questionario informativo (RF_MD_7,
 // RF_MD_9) e a quello alimentare (RF_NT_3). Il proxy riserva l'area al ruolo; l'API verifica
 // l'associazione con il paziente.
-export function PaginaQuestionariPaziente(props: PaginaQuestionariPazienteProps) {
+export function PaginaQuestionariPaziente(
+  props: PaginaQuestionariPazienteProps,
+) {
   return (
     <section className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6">
       <div className="flex flex-col gap-2">

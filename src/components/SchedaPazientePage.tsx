@@ -88,7 +88,9 @@ export function SchedaPazientePage({
           return;
         }
 
-        const dati = (await risposta.json().catch(() => ({}))) as RispostaSchedaPaziente;
+        const dati = (await risposta
+          .json()
+          .catch(() => ({}))) as RispostaSchedaPaziente;
 
         if (risposta.status === 403) {
           setStato({
@@ -112,7 +114,8 @@ export function SchedaPazientePage({
             chiaveCaricata: chiaveRichiesta,
             paziente: null,
             accessoNegato: false,
-            errore: dati.errore ?? "Impossibile caricare la scheda del paziente.",
+            errore:
+              dati.errore ?? "Impossibile caricare la scheda del paziente.",
           });
           return;
         }
@@ -129,7 +132,8 @@ export function SchedaPazientePage({
           chiaveCaricata: chiaveRichiesta,
           paziente: null,
           accessoNegato: false,
-          errore: "Servizio non raggiungibile, controlla la connessione e riprova.",
+          errore:
+            "Servizio non raggiungibile, controlla la connessione e riprova.",
         });
       }
     }
@@ -166,7 +170,9 @@ export function SchedaPazientePage({
               <ShieldAlert aria-hidden="true" className="size-5" />
             </div>
             <div>
-              <h1 className="text-xl font-bold text-destructive">Accesso negato</h1>
+              <h1 className="text-xl font-bold text-destructive">
+                Accesso negato
+              </h1>
               <p className="text-sm text-foreground">
                 {stato.errore ??
                   "Non sei autorizzato a visualizzare la scheda di questo paziente."}

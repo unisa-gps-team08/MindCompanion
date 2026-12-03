@@ -1,5 +1,14 @@
-import { Schema, Types, models, type InferSchemaType, type Model } from "mongoose";
-import type { PazienteAssociato, TutoreAssociato } from "@/lib/validazioneRicercaPazienti";
+import {
+  Schema,
+  Types,
+  models,
+  type InferSchemaType,
+  type Model,
+} from "mongoose";
+import type {
+  PazienteAssociato,
+  TutoreAssociato,
+} from "@/lib/validazioneRicercaPazienti";
 import { Utente } from "./Utente";
 
 export const LIVELLI_TESTO = ["NORMALE", "GRANDE", "MOLTO_GRANDE"] as const;
@@ -12,7 +21,10 @@ const pazienteSchema = new Schema({
   // MongoDB non controlla la cardinalità: la verifica il codice prima di salvare.
   medico: { type: Schema.Types.ObjectId, ref: "Medico", default: null },
   nutrizionista: { type: Schema.Types.ObjectId, ref: "Utente", default: null },
-  tutori: { type: [{ type: Schema.Types.ObjectId, ref: "Utente" }], default: [] },
+  tutori: {
+    type: [{ type: Schema.Types.ObjectId, ref: "Utente" }],
+    default: [],
+  },
 });
 
 export type Paziente = Utente & InferSchemaType<typeof pazienteSchema>;
@@ -21,7 +33,8 @@ export const Paziente =
   (models.Paziente as Model<Paziente>) ??
   Utente.discriminator<Paziente>("Paziente", pazienteSchema, "PAZIENTE");
 
-const CAMPI_PAZIENTE_ANAGRAFICI = "nome cognome codiceFiscale email dataNascita tutori";
+const CAMPI_PAZIENTE_ANAGRAFICI =
+  "nome cognome codiceFiscale email dataNascita tutori";
 const CAMPI_TUTORE_ANAGRAFICI = "nome cognome email";
 const PATTERN_OBJECT_ID = /^[0-9a-fA-F]{24}$/;
 
@@ -56,13 +69,24 @@ function escapaRegex(valore: string): string {
 }
 
 function condizioneTermine(termine: string): CondizioneTesto {
-  const pattern: CondizioneRegex = { $regex: escapaRegex(termine), $options: "i" };
+  const pattern: CondizioneRegex = {
+    $regex: escapaRegex(termine),
+    $options: "i",
+  };
   return {
-    $or: [{ nome: pattern }, { cognome: pattern }, { codiceFiscale: pattern }, { email: pattern }],
+    $or: [
+      { nome: pattern },
+      { cognome: pattern },
+      { codiceFiscale: pattern },
+      { email: pattern },
+    ],
   };
 }
 
-function aggiungiFiltroRicerca(query: Record<string, unknown>, search?: string): void {
+function aggiungiFiltroRicerca(
+  query: Record<string, unknown>,
+  search?: string,
+): void {
   const testo = search?.trim();
   if (!testo) return;
 
@@ -117,7 +141,9 @@ function estraiTutori(valore: unknown): TutoreAssociato[] {
   );
 }
 
-function mappaPazienteAssociato(doc: DocumentoPazientePopolato): PazienteAssociato {
+function mappaPazienteAssociato(
+  doc: DocumentoPazientePopolato,
+): PazienteAssociato {
   return {
     id: doc._id.toString(),
     nome: doc.nome,
@@ -148,7 +174,11 @@ export async function cercaPazientiAssociati(
 
   const documenti = await Paziente.find(query)
     .select(CAMPI_PAZIENTE_ANAGRAFICI)
-    .populate({ path: "tutori", match: { ruolo: "TUTORE" }, select: CAMPI_TUTORE_ANAGRAFICI })
+    .populate({
+      path: "tutori",
+      match: { ruolo: "TUTORE" },
+      select: CAMPI_TUTORE_ANAGRAFICI,
+    })
     .sort({ cognome: 1, nome: 1, email: 1 })
     .lean<DocumentoPazientePopolato[]>();
 
@@ -173,7 +203,11 @@ export async function trovaPazienteAssociato(
     [campo]: new Types.ObjectId(utenteId),
   })
     .select(CAMPI_PAZIENTE_ANAGRAFICI)
-    .populate({ path: "tutori", match: { ruolo: "TUTORE" }, select: CAMPI_TUTORE_ANAGRAFICI })
+    .populate({
+      path: "tutori",
+      match: { ruolo: "TUTORE" },
+      select: CAMPI_TUTORE_ANAGRAFICI,
+    })
     .lean<DocumentoPazientePopolato | null>();
 
   return documento ? mappaPazienteAssociato(documento) : null;

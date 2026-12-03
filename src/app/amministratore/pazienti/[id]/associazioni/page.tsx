@@ -15,7 +15,10 @@ async function ContenutoAssociazioni({ params }: ProprietaPagina) {
 export default function GestioneAssociazioniPage({ params }: ProprietaPagina) {
   return (
     <section className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6">
-      <Link href="/amministratore" className="text-lg underline underline-offset-4">
+      <Link
+        href="/amministratore"
+        className="text-lg underline underline-offset-4"
+      >
         ← Torna all&apos;elenco utenti
       </Link>
       <h1 className="text-2xl font-semibold">Gestione associazioni</h1>

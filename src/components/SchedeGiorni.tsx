@@ -1,7 +1,11 @@
 "use client";
 
 import { useRef, type KeyboardEvent } from "react";
-import { ETICHETTE_GIORNO, GIORNI_SETTIMANA, type GiornoSettimana } from "@/lib/pianoAlimentare";
+import {
+  ETICHETTE_GIORNO,
+  GIORNI_SETTIMANA,
+  type GiornoSettimana,
+} from "@/lib/pianoAlimentare";
 
 type SchedeGiorniProps = {
   idPannello: string;
@@ -26,10 +30,15 @@ export function SchedeGiorni({
   giorniConErrori,
   onSeleziona,
 }: SchedeGiorniProps) {
-  const schede = useRef<Partial<Record<GiornoSettimana, HTMLButtonElement | null>>>({});
+  const schede = useRef<
+    Partial<Record<GiornoSettimana, HTMLButtonElement | null>>
+  >({});
 
   function vaiA(indice: number) {
-    const giorno = GIORNI_SETTIMANA[(indice + GIORNI_SETTIMANA.length) % GIORNI_SETTIMANA.length];
+    const giorno =
+      GIORNI_SETTIMANA[
+        (indice + GIORNI_SETTIMANA.length) % GIORNI_SETTIMANA.length
+      ];
     onSeleziona(giorno);
     schede.current[giorno]?.focus();
   }
@@ -79,7 +88,9 @@ export function SchedeGiorni({
             {pasti > 0 && (
               <span className="rounded-full bg-muted px-2 text-sm text-foreground">
                 {pasti}
-                <span className="sr-only">{pasti === 1 ? " pasto compilato" : " pasti compilati"}</span>
+                <span className="sr-only">
+                  {pasti === 1 ? " pasto compilato" : " pasti compilati"}
+                </span>
               </span>
             )}
             {conErrori && (

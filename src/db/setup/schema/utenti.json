@@ -4,7 +4,15 @@
   "validatore": {
     "$jsonSchema": {
       "bsonType": "object",
-      "required": ["nome", "cognome", "codiceFiscale", "email", "dataNascita", "passwordHash", "ruolo"],
+      "required": [
+        "nome",
+        "cognome",
+        "codiceFiscale",
+        "email",
+        "dataNascita",
+        "passwordHash",
+        "ruolo"
+      ],
       "properties": {
         "nome": { "bsonType": "string", "minLength": 1 },
         "cognome": { "bsonType": "string", "minLength": 1 },
@@ -12,11 +20,22 @@
           "bsonType": "string",
           "pattern": "^[A-Z]{6}[0-9LMNPQRSTUV]{2}[A-Z][0-9LMNPQRSTUV]{2}[A-Z][0-9LMNPQRSTUV]{3}[A-Z]$"
         },
-        "email": { "bsonType": "string", "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$" },
+        "email": {
+          "bsonType": "string",
+          "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+        },
         "dataNascita": { "bsonType": "date" },
         "passwordHash": { "bsonType": "string", "minLength": 1 },
         "passwordTemporanea": { "bsonType": "bool" },
-        "ruolo": { "enum": ["NUTRIZIONISTA", "TUTORE", "AMMINISTRATORE", "MEDICO", "PAZIENTE"] },
+        "ruolo": {
+          "enum": [
+            "NUTRIZIONISTA",
+            "TUTORE",
+            "AMMINISTRATORE",
+            "MEDICO",
+            "PAZIENTE"
+          ]
+        },
         "codiceMedico": { "bsonType": "string" },
         "specializzazione": { "bsonType": "string" },
         "livelloTesto": { "enum": ["NORMALE", "GRANDE", "MOLTO_GRANDE"] },

@@ -2,12 +2,21 @@
 
 import { useState, type FormEvent } from "react";
 import { Campo } from "@/components/CampoForm";
-import { CredenzialiDialog, type Credenziali } from "@/components/CredenzialiDialog";
+import {
+  CredenzialiDialog,
+  type Credenziali,
+} from "@/components/CredenzialiDialog";
 import { Avviso } from "@/components/Avviso";
 import { Button } from "@/components/ui/button";
-import { RUOLI_REGISTRABILI, type ErroriCampi } from "@/lib/validazioneNuovoUtente";
+import {
+  RUOLI_REGISTRABILI,
+  type ErroriCampi,
+} from "@/lib/validazioneNuovoUtente";
 
-export const ETICHETTE_RUOLO: Record<(typeof RUOLI_REGISTRABILI)[number], string> = {
+export const ETICHETTE_RUOLO: Record<
+  (typeof RUOLI_REGISTRABILI)[number],
+  string
+> = {
   PAZIENTE: "Paziente",
   MEDICO: "Medico",
   NUTRIZIONISTA: "Nutrizionista",
@@ -46,7 +55,8 @@ export function InserisciUtenteForm() {
       nome,
       value: valori[nome],
       errore: errori[nome],
-      onChange: (e: { target: { value: string } }) => aggiorna(nome, e.target.value),
+      onChange: (e: { target: { value: string } }) =>
+        aggiorna(nome, e.target.value),
     };
   }
 
@@ -71,27 +81,59 @@ export function InserisciUtenteForm() {
 
       if (!risposta.ok || !dati.email || !dati.passwordTemporanea) {
         setErrori(dati.campi ?? {});
-        setEsito({ tipo: "errore", messaggio: dati.errore ?? "Registrazione non riuscita." });
+        setEsito({
+          tipo: "errore",
+          messaggio: dati.errore ?? "Registrazione non riuscita.",
+        });
         return;
       }
       setValori(VALORI_INIZIALI);
-      setCredenziali({ email: dati.email, passwordTemporanea: dati.passwordTemporanea });
+      setCredenziali({
+        email: dati.email,
+        passwordTemporanea: dati.passwordTemporanea,
+      });
     } catch {
-      setEsito({ tipo: "errore", messaggio: "Servizio non raggiungibile, controlla la connessione e riprova." });
+      setEsito({
+        tipo: "errore",
+        messaggio:
+          "Servizio non raggiungibile, controlla la connessione e riprova.",
+      });
     } finally {
       setInCorso(false);
     }
   }
 
   // Chiudendo la finestra la password esce dallo stato e non è più recuperabile.
-  if (credenziali) return <CredenzialiDialog credenziali={credenziali} onChiudi={() => setCredenziali(null)} />;
+  if (credenziali)
+    return (
+      <CredenzialiDialog
+        credenziali={credenziali}
+        onChiudi={() => setCredenziali(null)}
+      />
+    );
 
   return (
     <form onSubmit={conferma} className="flex flex-col gap-6">
       <div className="grid gap-x-5 gap-y-4 sm:grid-cols-2">
-        <Campo etichetta="Nome" required autoComplete="off" {...propsCampo("nome")} />
-        <Campo etichetta="Cognome" required autoComplete="off" {...propsCampo("cognome")} />
-        <Campo etichetta="E-mail" type="email" required autoComplete="off" {...propsCampo("email")} />
+        <Campo
+          etichetta="Nome"
+          required
+          autoComplete="off"
+          {...propsCampo("nome")}
+        />
+        <Campo
+          etichetta="Cognome"
+          required
+          autoComplete="off"
+          {...propsCampo("cognome")}
+        />
+        <Campo
+          etichetta="E-mail"
+          type="email"
+          required
+          autoComplete="off"
+          {...propsCampo("email")}
+        />
         <Campo
           etichetta="Codice fiscale"
           required
@@ -101,7 +143,12 @@ export function InserisciUtenteForm() {
           autoComplete="off"
           {...propsCampo("codiceFiscale")}
         />
-        <Campo etichetta="Data di nascita" type="date" required {...propsCampo("dataNascita")} />
+        <Campo
+          etichetta="Data di nascita"
+          type="date"
+          required
+          {...propsCampo("dataNascita")}
+        />
 
         {/* Stesso aspetto di Campo (CampoForm), per un select nativo accessibile da tastiera. */}
         <label className="flex flex-col gap-1.5">
@@ -123,13 +170,27 @@ export function InserisciUtenteForm() {
               </option>
             ))}
           </select>
-          {errori.ruolo && <span className="text-sm font-medium text-destructive">{errori.ruolo}</span>}
+          {errori.ruolo && (
+            <span className="text-sm font-medium text-destructive">
+              {errori.ruolo}
+            </span>
+          )}
         </label>
 
         {valori.ruolo === "MEDICO" && (
           <>
-            <Campo etichetta="Codice medico" required autoComplete="off" {...propsCampo("codiceMedico")} />
-            <Campo etichetta="Specializzazione" required autoComplete="off" {...propsCampo("specializzazione")} />
+            <Campo
+              etichetta="Codice medico"
+              required
+              autoComplete="off"
+              {...propsCampo("codiceMedico")}
+            />
+            <Campo
+              etichetta="Specializzazione"
+              required
+              autoComplete="off"
+              {...propsCampo("specializzazione")}
+            />
           </>
         )}
       </div>

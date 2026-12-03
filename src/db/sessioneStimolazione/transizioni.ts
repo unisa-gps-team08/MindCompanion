@@ -18,7 +18,9 @@ import type { StatoSessione } from "@/lib/andamento";
  * sospendi() del class diagram (UC_PZ_1 E1.1):
  * porta la sessione da `IN_SVOLGIMENTO` a `SOSPESA` in seguito a perdita di connessione.
  */
-export async function sospendi(sessioneId: string): Promise<SessioneStimolazioneDettaglio> {
+export async function sospendi(
+  sessioneId: string,
+): Promise<SessioneStimolazioneDettaglio> {
   const documento = await trovaSessioneOBattiErrore(sessioneId);
   verificaTransizione(documento.stato as StatoSessione, "SOSPESA", "sospendi");
 
@@ -32,9 +34,15 @@ export async function sospendi(sessioneId: string): Promise<SessioneStimolazione
  * riattiva la sessione da `SOSPESA` a `IN_SVOLGIMENTO` e individua il primo esercizio non ancora
  * concluso (oppure segnala `tuttiEserciziConclusi: true` se tutti gli esercizi sono già conclusi).
  */
-export async function riprendi(sessioneId: string): Promise<EsitoRipresaSessione> {
+export async function riprendi(
+  sessioneId: string,
+): Promise<EsitoRipresaSessione> {
   const documento = await trovaSessioneOBattiErrore(sessioneId);
-  verificaTransizione(documento.stato as StatoSessione, "IN_SVOLGIMENTO", "riprendi");
+  verificaTransizione(
+    documento.stato as StatoSessione,
+    "IN_SVOLGIMENTO",
+    "riprendi",
+  );
 
   documento.stato = "IN_SVOLGIMENTO";
   await documento.save();
@@ -62,9 +70,15 @@ export async function riprendi(sessioneId: string): Promise<EsitoRipresaSessione
  * verifica che tutti gli esercizi siano conclusi, calcola il punteggio (0..100), lo cifra con
  * AES-256 tramite setter Mongoose e porta la sessione a `COMPLETATA`.
  */
-export async function completa(sessioneId: string): Promise<SessioneStimolazioneDettaglio> {
+export async function completa(
+  sessioneId: string,
+): Promise<SessioneStimolazioneDettaglio> {
   const documento = await trovaSessioneOBattiErrore(sessioneId);
-  verificaTransizione(documento.stato as StatoSessione, "COMPLETATA", "completa");
+  verificaTransizione(
+    documento.stato as StatoSessione,
+    "COMPLETATA",
+    "completa",
+  );
 
   const eserciziDecifrati = documento.esercizi.map((esercizio) => ({
     risposte: leggiRisposteSubdocumento(esercizio),
