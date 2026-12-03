@@ -1,10 +1,9 @@
 import mongoose, {
   Schema,
-  model,
-  models,
+  Types,
+  type ClientSession,
   type InferSchemaType,
   type Model,
-  type Types,
 } from "mongoose";
 import {
   ESERCIZI_MAX,
@@ -21,6 +20,8 @@ import {
 // riattiva; revisiona è ammessa solo da ATTIVO; elimina da ATTIVO o SOSPESO.
 // I parametri clinici non sono dati sanitari cifrati: descrivono l'allenamento, non la salute.
 
+// Codice MongoDB (IllegalOperation) restituito da un'istanza standalone senza transazioni.
+const CODICE_TRANSAZIONE_NON_SUPPORTATA = 20;
 const COLLEZIONE_SESSIONI_STIMOLAZIONE = "sessioniStimolazione";
 const REGEX_ID = /^[a-f0-9]{24}$/i;
 
@@ -67,8 +68,11 @@ const pianoStimolazioneSchema = new Schema(
 export type PianoStimolazione = InferSchemaType<typeof pianoStimolazioneSchema>;
 
 export const PianoStimolazione =
-  (models.PianoStimolazione as Model<PianoStimolazione>) ??
-  model<PianoStimolazione>("PianoStimolazione", pianoStimolazioneSchema);
+  (mongoose.models.PianoStimolazione as Model<PianoStimolazione>) ??
+  mongoose.model<PianoStimolazione>(
+    "PianoStimolazione",
+    pianoStimolazioneSchema,
+  );
 
 type DocumentoPiano = PianoStimolazione & { _id: Types.ObjectId };
 
@@ -200,26 +204,167 @@ export async function riattiva(
   return cambiaStato(pazienteId, "SOSPESO", "ATTIVO");
 }
 
-/**
- * elimina (RF_MD_10): elimina il piano del paziente, da ATTIVO o da SOSPESO, e imposta
- * `piano: null` sulle sue sessioni, che restano legate al paziente. Le sessioni si aggiornano
- * sulla collezione, senza importare il model di SessioneStimolazione. Restituisce false se il
- * paziente non aveva un piano.
- * Senza transazioni (MongoDB standalone) il piano si elimina per primo: se l'aggiornamento delle
- * sessioni fallisce, l'operazione si può ripetere senza ripristinare nulla, perché `piano: null`
- * si applica anche a quelle già scollegate.
- */
-export async function elimina(pazienteId: string): Promise<boolean> {
-  if (!isIdValido(pazienteId)) return false;
-  const eliminato = await PianoStimolazione.findOneAndDelete({
-    paziente: pazienteId,
-  });
-  if (!eliminato) return false;
+function isTransazioneNonSupportata(errore: unknown): boolean {
+  if (typeof errore !== "object" || errore === null) return false;
+  const codice = "code" in errore ? errore.code : undefined;
+  const messaggio =
+    "message" in errore && typeof errore.message === "string"
+      ? errore.message
+      : "";
+  if (
+    codice === CODICE_TRANSAZIONE_NON_SUPPORTATA &&
+    (messaggio.includes("replica set") ||
+      messaggio.toLowerCase().includes("transaction"))
+  ) {
+    return true;
+  }
+  return messaggio.includes("does not support retryable writes");
+}
+
+type RiferimentoSessione = {
+  _id: Types.ObjectId;
+  piano: Types.ObjectId | null;
+};
+
+type CollezioneSessioni = ReturnType<typeof mongoose.connection.collection>;
+
+function creaFiltroSessioniCollegate(piano: DocumentoPiano) {
+  return {
+    $or: [
+      { paziente: piano.paziente, piano: { $ne: null } },
+      { piano: piano._id },
+    ],
+  };
+}
+
+/** Ripristina i riferimenti `piano` sulle sessioni scollegate in caso di rollback compensativo. */
+async function ripristinaRiferimentiSessioni(
+  collezioneSessioni: CollezioneSessioni,
+  sessioni: ReadonlyArray<RiferimentoSessione>,
+): Promise<void> {
+  if (sessioni.length === 0) return;
+  await collezioneSessioni.bulkWrite(
+    sessioni.map((sessione) => ({
+      updateOne: {
+        filter: { _id: sessione._id },
+        update: { $set: { piano: sessione.piano } },
+      },
+    })),
+    { ordered: false },
+  );
+}
+
+/** Elimina il piano e scollega le sessioni nella stessa transazione MongoDB (replica set). */
+async function eliminaInTransazione(
+  pazienteObjectId: Types.ObjectId,
+  session: ClientSession,
+): Promise<boolean> {
+  const piano = await PianoStimolazione.findOne(
+    { paziente: pazienteObjectId },
+    null,
+    { session },
+  ).lean<DocumentoPiano>();
+  if (!piano) return false;
+
+  const esito = await PianoStimolazione.deleteOne(
+    { _id: piano._id },
+    { session },
+  );
+  if (esito.deletedCount === 0) return false;
 
   await mongoose.connection
     .collection(COLLEZIONE_SESSIONI_STIMOLAZIONE)
-    .updateMany({ paziente: eliminato.paziente }, { $set: { piano: null } });
+    .updateMany(
+      creaFiltroSessioniCollegate(piano),
+      { $set: { piano: null } },
+      { session },
+    );
   return true;
+}
+
+/**
+ * Fallback per MongoDB standalone (senza transazioni): scollega prima le sessioni salvando
+ * i riferimenti originali, elimina il piano ed esegue un passaggio finale anti-orfani.
+ * Se un passo fallisce per errore di rete o database, esegue un rollback compensativo
+ * ripristinando il piano (se già eliminato) e i riferimenti `piano` sulle sessioni.
+ */
+async function eliminaConRollbackCompensativo(
+  pazienteObjectId: Types.ObjectId,
+): Promise<boolean> {
+  const piano = await PianoStimolazione.findOne({
+    paziente: pazienteObjectId,
+  }).lean<DocumentoPiano>();
+  if (!piano) return false;
+
+  const collezioneSessioni = mongoose.connection.collection(
+    COLLEZIONE_SESSIONI_STIMOLAZIONE,
+  );
+  const filtroSessioni = creaFiltroSessioniCollegate(piano);
+  const sessioniCollegate = (await collezioneSessioni
+    .find(filtroSessioni, { projection: { _id: 1, piano: 1 } })
+    .toArray()) as RiferimentoSessione[];
+
+  let pianoEliminato = false;
+
+  try {
+    await collezioneSessioni.updateMany(filtroSessioni, {
+      $set: { piano: null },
+    });
+
+    const esitoDelete = await PianoStimolazione.deleteOne({ _id: piano._id });
+    if (esitoDelete.deletedCount === 0) {
+      return false;
+    }
+    pianoEliminato = true;
+
+    // Passaggio idempotente finale per scollegare eventuali sessioni create in concorrenza.
+    await collezioneSessioni.updateMany(filtroSessioni, {
+      $set: { piano: null },
+    });
+    return true;
+  } catch (errore: unknown) {
+    // Rollback compensativo best-effort: lascia prevalere sempre l'errore originale.
+    try {
+      if (pianoEliminato) {
+        await PianoStimolazione.collection.insertOne(piano);
+      }
+      await ripristinaRiferimentiSessioni(
+        collezioneSessioni,
+        sessioniCollegate,
+      );
+    } catch {
+      // Se il database resta irraggiungibile durante il rollback, si propaga l'errore originale.
+    }
+    throw errore;
+  }
+}
+
+/**
+ * elimina (RF_MD_10): elimina il piano del paziente, da ATTIVO o da SOSPESO, e imposta
+ * `piano: null` su tutte le sessioni collegate, che restano al paziente. Restituisce false
+ * se il paziente non aveva un piano.
+ * Esegue eliminazione e scollegamento in una transazione atomica quando MongoDB opera in
+ * replica set; su istanze standalone ricade su una sequenza con rollback compensativo per
+ * evitare riferimenti orfani in caso di errore di rete o di database.
+ */
+export async function elimina(pazienteId: string): Promise<boolean> {
+  if (!isIdValido(pazienteId)) return false;
+  const pazienteObjectId = new Types.ObjectId(pazienteId);
+  const session = await mongoose.startSession();
+  try {
+    let eliminato = false;
+    await session.withTransaction(async () => {
+      eliminato = await eliminaInTransazione(pazienteObjectId, session);
+    });
+    return eliminato;
+  } catch (errore: unknown) {
+    if (isTransazioneNonSupportata(errore)) {
+      return eliminaConRollbackCompensativo(pazienteObjectId);
+    }
+    throw errore;
+  } finally {
+    await session.endSession();
+  }
 }
 
 /**

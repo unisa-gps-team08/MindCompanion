@@ -3,6 +3,7 @@ import { Paziente } from "@/db/models/Paziente";
 import {
   PianoStimolazione,
   creaPiano,
+  elimina,
   getPiano,
 } from "@/db/models/PianoStimolazione";
 import { richiediRuolo, type EsitoAutorizzazione } from "@/lib/autorizzazione";
@@ -118,5 +119,36 @@ export async function POST(request: Request, { params }: Contesto) {
       return rispostaJson({ errore: MESSAGGIO_PIANO_ESISTENTE }, 409);
     }
     return risposta503();
+  }
+}
+
+/**
+ * EliminazionePianoStimolazioneControl (RF_MD_10, statechart del piano):
+ * il medico associato elimina il piano di stimolazione (da ATTIVO o SOSPESO) scollegando le
+ * sessioni del paziente (`piano: null`). In caso di errore DB o di rete, `elimina()` esegue
+ * il rollback e la route risponde 503 senza esporre dettagli interni.
+ */
+export async function DELETE(_request: Request, { params }: Contesto) {
+  try {
+    const accesso = await verificaAccessoPaziente(params);
+    if (accesso.risposta) return accesso.risposta;
+
+    const eliminato = await elimina(accesso.pazienteId);
+    if (!eliminato) {
+      return rispostaJson(
+        { errore: MESSAGGIO_PIANO_ASSENTE, pianoAssente: true },
+        404,
+      );
+    }
+
+    return rispostaJson({ id: accesso.pazienteId }, 200);
+  } catch {
+    return rispostaJson(
+      {
+        errore:
+          "Impossibile completare l'eliminazione del piano di stimolazione. Le modifiche sono state annullate: riprova più tardi.",
+      },
+      503,
+    );
   }
 }
