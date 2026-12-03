@@ -29,7 +29,9 @@ export default function LoginPage() {
       });
 
       if (!risposta.ok) {
-        const dati = (await risposta.json().catch(() => ({}))) as { errore?: string };
+        const dati = (await risposta.json().catch(() => ({}))) as {
+          errore?: string;
+        };
         setErrore(dati.errore ?? "Accesso non riuscito.");
         return;
       }
@@ -37,14 +39,19 @@ export default function LoginPage() {
       const { area } = (await risposta.json()) as { area: string };
       router.push(area);
     } catch {
-      setErrore("Servizio non raggiungibile, controlla la connessione e riprova.");
+      setErrore(
+        "Servizio non raggiungibile, controlla la connessione e riprova.",
+      );
     } finally {
       setInCorso(false);
     }
   }
 
   return (
-    <SchedaAccesso titolo="Accedi" descrizione="Inserisci l'e-mail e la password del tuo account.">
+    <SchedaAccesso
+      titolo="Accedi"
+      descrizione="Inserisci l'e-mail e la password del tuo account."
+    >
       <form onSubmit={accedi} className="flex flex-col gap-5">
         <Campo
           etichetta="E-mail"

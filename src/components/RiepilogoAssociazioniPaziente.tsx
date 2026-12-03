@@ -50,11 +50,15 @@ export function RiepilogoAssociazioniPaziente({
 
   return (
     <section className="border p-4">
-      <h2 className="font-semibold">Associazioni attuali di {nomeCompletoUtente(paziente)}</h2>
+      <h2 className="font-semibold">
+        Associazioni attuali di {nomeCompletoUtente(paziente)}
+      </h2>
 
       <ul className="mt-2 list-disc pl-5 text-sm">
         <li>Medico: {paziente.associazioni.medicoNome ?? "Nessuno"}</li>
-        <li>Nutrizionista: {paziente.associazioni.nutrizionistaNome ?? "Nessuno"}</li>
+        <li>
+          Nutrizionista: {paziente.associazioni.nutrizionistaNome ?? "Nessuno"}
+        </li>
         <li>
           Tutori:{" "}
           {paziente.associazioni.tutoriNomi.length > 0
@@ -65,9 +69,9 @@ export function RiepilogoAssociazioniPaziente({
 
       {figuraSingolaGiaPresente && (
         <p className="mt-2 text-sm" role="status">
-          È già presente un {ETICHETTE_RUOLO[ruoloSelezionato].toLowerCase()}. La nuova
-          associazione sarà rifiutata: per sostituirlo occorre la funzione di modifica delle
-          associazioni.
+          È già presente un {ETICHETTE_RUOLO[ruoloSelezionato].toLowerCase()}.
+          La nuova associazione sarà rifiutata: per sostituirlo occorre la
+          funzione di modifica delle associazioni.
         </p>
       )}
     </section>

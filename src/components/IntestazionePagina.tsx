@@ -16,7 +16,12 @@ type IntestazionePaginaProps = {
 };
 
 // Intestazione comune delle pagine: link per tornare indietro, titolo e descrizione.
-export function IntestazionePagina({ titolo, descrizione, indietro, className }: IntestazionePaginaProps) {
+export function IntestazionePagina({
+  titolo,
+  descrizione,
+  indietro,
+  className,
+}: IntestazionePaginaProps) {
   return (
     <header className={cn("flex flex-col gap-5", className)}>
       {indietro && (
@@ -32,9 +37,18 @@ export function IntestazionePagina({ titolo, descrizione, indietro, className }:
         </Link>
       )}
       <div className="flex flex-col gap-2">
-        <h1 className={cn(INGRESSO, "text-4xl tracking-[-0.02em]")}>{titolo}</h1>
+        <h1 className={cn(INGRESSO, "text-4xl tracking-[-0.02em]")}>
+          {titolo}
+        </h1>
         {descrizione && (
-          <p className={cn(INGRESSO, "text-lg text-muted-foreground [animation-delay:150ms]")}>{descrizione}</p>
+          <p
+            className={cn(
+              INGRESSO,
+              "text-lg text-muted-foreground [animation-delay:150ms]",
+            )}
+          >
+            {descrizione}
+          </p>
         )}
       </div>
     </header>

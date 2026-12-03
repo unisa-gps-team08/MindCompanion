@@ -13,9 +13,14 @@ export function PastoLettura({ titolo, pasto }: PastoLetturaProps) {
       {pasto && pasto.alimenti.length > 0 ? (
         <ul className="flex flex-col divide-y">
           {pasto.alimenti.map((alimento, indice) => (
-            <li key={`${alimento}-${indice}`} className="flex items-baseline justify-between gap-4 py-2">
+            <li
+              key={`${alimento}-${indice}`}
+              className="flex items-baseline justify-between gap-4 py-2"
+            >
               <span className="min-w-0 break-words">{alimento}</span>
-              <span className="shrink-0 text-muted-foreground">{pasto.porzioni[indice]}</span>
+              <span className="shrink-0 text-muted-foreground">
+                {pasto.porzioni[indice]}
+              </span>
             </li>
           ))}
         </ul>

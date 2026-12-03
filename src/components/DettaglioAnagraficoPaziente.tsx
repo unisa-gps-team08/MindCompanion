@@ -1,13 +1,25 @@
 import type { ComponentType, SVGProps } from "react";
 import Link from "next/link";
-import { ArrowRight, ClipboardList, Mail, Puzzle, TrendingUp, Users, Utensils } from "lucide-react";
+import {
+  ArrowRight,
+  ClipboardList,
+  Mail,
+  Puzzle,
+  TrendingUp,
+  Users,
+  Utensils,
+} from "lucide-react";
 import { BadgeRuolo } from "@/components/BadgeRuolo";
 import { AvatarUtente } from "@/components/PannelloMenuUtente";
 import { buttonVariants } from "@/components/ui/button";
 import { calcolaIniziali } from "@/lib/navigazione";
-import { formattaDataNascita, type PazienteAssociato } from "@/lib/validazioneRicercaPazienti";
+import {
+  formattaDataNascita,
+  type PazienteAssociato,
+} from "@/lib/validazioneRicercaPazienti";
 
-export type IconaAzioneScheda = "alimentazione" | "esercizi" | "andamento" | "questionari";
+export type IconaAzioneScheda =
+  "alimentazione" | "esercizi" | "andamento" | "questionari";
 
 export type AzioneSchedaPaziente = {
   titolo: string;
@@ -23,7 +35,10 @@ type DettaglioAnagraficoPazienteProps = {
   azioni: readonly AzioneSchedaPaziente[];
 };
 
-const ICONE_AZIONE: Record<IconaAzioneScheda, ComponentType<SVGProps<SVGSVGElement>>> = {
+const ICONE_AZIONE: Record<
+  IconaAzioneScheda,
+  ComponentType<SVGProps<SVGSVGElement>>
+> = {
   alimentazione: Utensils,
   esercizi: Puzzle,
   andamento: TrendingUp,
@@ -41,8 +56,12 @@ function CampoAnagrafico({
 }) {
   return (
     <div>
-      <dt className="text-xs font-medium tracking-wide text-muted-foreground uppercase">{etichetta}</dt>
-      <dd className={classeValore ?? "mt-0.5 text-sm text-foreground"}>{valore}</dd>
+      <dt className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+        {etichetta}
+      </dt>
+      <dd className={classeValore ?? "mt-0.5 text-sm text-foreground"}>
+        {valore}
+      </dd>
     </div>
   );
 }
@@ -62,7 +81,11 @@ export function DettaglioAnagraficoPaziente({
     <div className="flex flex-col gap-5">
       <header className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border bg-card p-5 shadow-xs">
         <div className="flex items-center gap-4">
-          <AvatarUtente iniziali={iniziali} className="size-14 shrink-0" classeTesto="text-lg" />
+          <AvatarUtente
+            iniziali={iniziali}
+            className="size-14 shrink-0"
+            classeTesto="text-lg"
+          />
           <div className="flex flex-col gap-1.5">
             <div className="flex flex-wrap items-center gap-2.5">
               <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
@@ -86,10 +109,25 @@ export function DettaglioAnagraficoPaziente({
             Dati anagrafici
           </h2>
           <dl className="mt-4 grid gap-3 sm:grid-cols-2">
-            <CampoAnagrafico etichetta="Nome" valore={paziente.nome} classeValore="mt-0.5 text-sm font-medium text-foreground" />
-            <CampoAnagrafico etichetta="Cognome" valore={paziente.cognome} classeValore="mt-0.5 text-sm font-medium text-foreground" />
-            <CampoAnagrafico etichetta="Codice fiscale" valore={paziente.codiceFiscale} classeValore="mt-0.5 font-mono text-sm text-foreground" />
-            <CampoAnagrafico etichetta="Data di nascita" valore={formattaDataNascita(paziente.dataNascita)} />
+            <CampoAnagrafico
+              etichetta="Nome"
+              valore={paziente.nome}
+              classeValore="mt-0.5 text-sm font-medium text-foreground"
+            />
+            <CampoAnagrafico
+              etichetta="Cognome"
+              valore={paziente.cognome}
+              classeValore="mt-0.5 text-sm font-medium text-foreground"
+            />
+            <CampoAnagrafico
+              etichetta="Codice fiscale"
+              valore={paziente.codiceFiscale}
+              classeValore="mt-0.5 font-mono text-sm text-foreground"
+            />
+            <CampoAnagrafico
+              etichetta="Data di nascita"
+              valore={formattaDataNascita(paziente.dataNascita)}
+            />
             <div className="sm:col-span-2">
               <dt className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
                 E-mail
@@ -150,7 +188,10 @@ export function DettaglioAnagraficoPaziente({
       </div>
 
       {azioni.length > 0 && (
-        <section aria-labelledby="titolo-azioni-paziente" className="flex flex-col gap-3">
+        <section
+          aria-labelledby="titolo-azioni-paziente"
+          className="flex flex-col gap-3"
+        >
           <h2 id="titolo-azioni-paziente" className="text-lg font-semibold">
             Percorsi e documenti
           </h2>
@@ -167,14 +208,21 @@ export function DettaglioAnagraficoPaziente({
                       <Icona aria-hidden="true" className="size-5" />
                     </div>
                     <div className="flex flex-col gap-1">
-                      <h3 className="text-base font-semibold">{azione.titolo}</h3>
-                      <p className="text-sm text-muted-foreground">{azione.descrizione}</p>
+                      <h3 className="text-base font-semibold">
+                        {azione.titolo}
+                      </h3>
+                      <p className="text-sm text-muted-foreground">
+                        {azione.descrizione}
+                      </p>
                     </div>
                   </div>
                   <div>
                     <Link
                       href={`${percorsoBaseScheda}/${paziente.id}/${azione.percorsoRelativo}`}
-                      className={buttonVariants({ variant: "default", size: "default" })}
+                      className={buttonVariants({
+                        variant: "default",
+                        size: "default",
+                      })}
                     >
                       <span>{azione.etichettaPulsante}</span>
                       <ArrowRight aria-hidden="true" className="size-4" />

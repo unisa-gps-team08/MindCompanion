@@ -16,7 +16,11 @@ type Esito =
   | { tipo: "negato"; messaggio: string }
   | { tipo: "errore"; messaggio: string };
 
-type Risposta = { piano?: PianoAlimentareDettaglio; pianoAssente?: boolean; errore?: string };
+type Risposta = {
+  piano?: PianoAlimentareDettaglio;
+  pianoAssente?: boolean;
+  errore?: string;
+};
 
 type EndpointPiano =
   | {
@@ -57,9 +61,15 @@ async function leggiEsito(risposta: Response): Promise<Esito> {
     };
   }
   if (risposta.status === 403) {
-    return { tipo: "negato", messaggio: dati.errore ?? "Accesso negato a questo piano alimentare." };
+    return {
+      tipo: "negato",
+      messaggio: dati.errore ?? "Accesso negato a questo piano alimentare.",
+    };
   }
-  return { tipo: "errore", messaggio: dati.errore ?? "Impossibile caricare il piano alimentare." };
+  return {
+    tipo: "errore",
+    messaggio: dati.errore ?? "Impossibile caricare il piano alimentare.",
+  };
 }
 
 // VisualizzaPianoAlimentarePage (RF_NT_7, RF_PZ_3, RF_TT_1): legge il piano dall'API del ruolo
@@ -78,7 +88,11 @@ export function VisualizzaPianoAlimentarePage({
   // il toast una volta e si toglie il parametro, così un ricaricamento non lo ripete.
   const [toast, setToast] = useState<DatiToast | null>(() =>
     gestionePiano && parametri.get("esito") === "modificato"
-      ? { id: Date.now(), tipo: "successo", messaggio: "Piano alimentare aggiornato." }
+      ? {
+          id: Date.now(),
+          tipo: "successo",
+          messaggio: "Piano alimentare aggiornato.",
+        }
       : null,
   );
   const chiudiToast = useCallback(() => setToast(null), []);
@@ -88,9 +102,12 @@ export function VisualizzaPianoAlimentarePage({
     }
   }, [gestionePiano, parametri, pathname, router]);
   const [tentativo, setTentativo] = useState(0);
-  const [stato, setStato] = useState<{ chiave: string; esito: Esito } | null>(null);
+  const [stato, setStato] = useState<{ chiave: string; esito: Esito } | null>(
+    null,
+  );
   const urlPiano =
-    endpointApi ?? `${endpointApiBase}/${encodeURIComponent(pazienteId ?? "")}/meal-plan`;
+    endpointApi ??
+    `${endpointApiBase}/${encodeURIComponent(pazienteId ?? "")}/meal-plan`;
   const chiave = `${urlPiano}|${tentativo}`;
   const esito = stato?.chiave === chiave ? stato.esito : null;
 
@@ -108,10 +125,15 @@ export function VisualizzaPianoAlimentarePage({
         setStato({ chiave, esito: await leggiEsito(risposta) });
       })
       .catch((errore: unknown) => {
-        if (errore instanceof DOMException && errore.name === "AbortError") return;
+        if (errore instanceof DOMException && errore.name === "AbortError")
+          return;
         setStato({
           chiave,
-          esito: { tipo: "errore", messaggio: "Servizio non raggiungibile, controlla la connessione e riprova." },
+          esito: {
+            tipo: "errore",
+            messaggio:
+              "Servizio non raggiungibile, controlla la connessione e riprova.",
+          },
         });
       });
     return () => controller.abort();
@@ -119,7 +141,11 @@ export function VisualizzaPianoAlimentarePage({
 
   if (!esito) {
     return (
-      <div aria-busy="true" aria-label="Caricamento del piano alimentare" className="flex flex-col gap-4">
+      <div
+        aria-busy="true"
+        aria-label="Caricamento del piano alimentare"
+        className="flex flex-col gap-4"
+      >
         <Skeleton className="h-11 w-64" />
         <Skeleton className="h-11 w-full" />
         <div className="grid gap-4 md:grid-cols-2">
@@ -149,7 +175,10 @@ export function VisualizzaPianoAlimentarePage({
       <div className="flex flex-col items-start gap-4 rounded-xl border bg-card p-6">
         <p className="text-lg">{esito.messaggio}</p>
         {gestionePiano && percorsoScheda && (
-          <Link href={`${percorsoScheda}/piano-alimentare/nuovo`} className={buttonVariants({ className: "h-11 px-4 text-base" })}>
+          <Link
+            href={`${percorsoScheda}/piano-alimentare/nuovo`}
+            className={buttonVariants({ className: "h-11 px-4 text-base" })}
+          >
             Crea piano alimentare
           </Link>
         )}
@@ -162,7 +191,11 @@ export function VisualizzaPianoAlimentarePage({
       tipo="errore"
       azione={
         esito.tipo === "errore" ? (
-          <Button variant="outline" className="h-11 px-4 text-[1em]" onClick={() => setTentativo((n) => n + 1)}>
+          <Button
+            variant="outline"
+            className="h-11 px-4 text-[1em]"
+            onClick={() => setTentativo((n) => n + 1)}
+          >
             Riprova
           </Button>
         ) : undefined

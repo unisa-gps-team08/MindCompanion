@@ -65,7 +65,9 @@ export function EliminaUtenteDialog({
         return;
       }
 
-      const dati = (await risposta.json().catch(() => ({}))) as RispostaEliminazione;
+      const dati = (await risposta
+        .json()
+        .catch(() => ({}))) as RispostaEliminazione;
       if (risposta.status === 404) {
         setErrore(null);
         onNonTrovato(utente, dati.errore ?? "Utente non trovato.");
@@ -80,7 +82,9 @@ export function EliminaUtenteDialog({
       setErrore(null);
       onEliminato(utente);
     } catch {
-      setErrore("Servizio non raggiungibile, controlla la connessione e riprova.");
+      setErrore(
+        "Servizio non raggiungibile, controlla la connessione e riprova.",
+      );
     } finally {
       setInCorso(false);
     }
@@ -97,8 +101,9 @@ export function EliminaUtenteDialog({
             Conferma eliminazione utente
           </AlertDialogTitle>
           <AlertDialogDescription>
-            Stai per eliminare definitivamente questo utente dalla piattaforma MindCompanion. Tutti
-            i suoi dati e associazioni andranno persi. Sei sicuro di voler continuare?
+            Stai per eliminare definitivamente questo utente dalla piattaforma
+            MindCompanion. Tutti i suoi dati e associazioni andranno persi. Sei
+            sicuro di voler continuare?
           </AlertDialogDescription>
         </AlertDialogHeader>
 
@@ -112,7 +117,9 @@ export function EliminaUtenteDialog({
             <dd className="text-foreground">{ETICHETTE_RUOLO[utente.ruolo]}</dd>
             <dt className="font-medium text-muted-foreground">E-mail</dt>
             <dd className="break-all text-foreground">{utente.email}</dd>
-            <dt className="font-medium text-muted-foreground">Codice fiscale</dt>
+            <dt className="font-medium text-muted-foreground">
+              Codice fiscale
+            </dt>
             <dd className="font-mono text-xs tracking-wide text-foreground">
               {utente.codiceFiscale}
             </dd>

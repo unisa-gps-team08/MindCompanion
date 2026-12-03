@@ -3,7 +3,8 @@ import type { Livello } from "./tipi";
 // Parametri del Generatore Esercizi (#87). Le famiglie leggono i valori per livello solo da qui,
 // così la calibrazione si tara in un punto solo.
 
-export type DistanzaCategorie = "AREE_DIVERSE" | "SORELLE" | "SORELLE_INSIDIOSE";
+export type DistanzaCategorie =
+  "AREE_DIVERSE" | "SORELLE" | "SORELLE_INSIDIOSE";
 
 export type ParametriLivello = {
   /** Nome mostrato al paziente, es. "2 (Base)" nel mockup UI_PZ_1. */
@@ -17,7 +18,13 @@ export type ParametriLivello = {
   simboliDaContare: number;
   /** Caratteri dei codici di CONFRONTO_CODICI (#89). */
   caratteriCodice: number;
-  numeri: { min: number; max: number; operazioni: 1 | 2; euro: boolean; centesimi: boolean };
+  numeri: {
+    min: number;
+    max: number;
+    operazioni: 1 | 2;
+    euro: boolean;
+    centesimi: boolean;
+  };
 };
 
 export const PARAMETRI_LIVELLO: Readonly<Record<Livello, ParametriLivello>> = {

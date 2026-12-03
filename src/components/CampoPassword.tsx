@@ -51,16 +51,27 @@ export function CampoPassword({
         <button
           type="button"
           onClick={() => setVisibile((precedente) => !precedente)}
-          aria-label={visibile ? `Nascondi ${etichetta.toLowerCase()}` : `Mostra ${etichetta.toLowerCase()}`}
+          aria-label={
+            visibile
+              ? `Nascondi ${etichetta.toLowerCase()}`
+              : `Mostra ${etichetta.toLowerCase()}`
+          }
           aria-pressed={visibile}
           aria-controls={idCampo}
           className="absolute inset-y-0 right-0 flex w-12 items-center justify-center rounded-r-lg text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/40"
         >
-          {visibile ? <EyeOffIcon className="size-5" aria-hidden="true" /> : <EyeIcon className="size-5" aria-hidden="true" />}
+          {visibile ? (
+            <EyeOffIcon className="size-5" aria-hidden="true" />
+          ) : (
+            <EyeIcon className="size-5" aria-hidden="true" />
+          )}
         </button>
       </div>
       {errore && (
-        <span id={`${idCampo}-errore`} className="text-sm font-medium text-destructive">
+        <span
+          id={`${idCampo}-errore`}
+          className="text-sm font-medium text-destructive"
+        >
           {errore}
         </span>
       )}

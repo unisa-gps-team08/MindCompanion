@@ -2,10 +2,19 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+  type KeyboardEvent,
+} from "react";
 import { Avviso } from "@/components/Avviso";
 import { PastiSettimanaFieldset } from "@/components/PastiSettimanaFieldset";
-import { RaccomandazioniPiano, type Raccomandazione } from "@/components/RaccomandazioniPiano";
+import {
+  RaccomandazioniPiano,
+  type Raccomandazione,
+} from "@/components/RaccomandazioniPiano";
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
   bozzaInPiano,
@@ -14,8 +23,15 @@ import {
   type BozzaPianoAlimentare,
   type VoceAlimento,
 } from "@/lib/bozzaPianoAlimentare";
-import { GIORNI_SETTIMANA, type GiornoSettimana, type PianoAlimentareDettaglio } from "@/lib/pianoAlimentare";
-import { validaPianoAlimentare, type ErroriPianoAlimentare } from "@/lib/validazionePianoAlimentare";
+import {
+  GIORNI_SETTIMANA,
+  type GiornoSettimana,
+  type PianoAlimentareDettaglio,
+} from "@/lib/pianoAlimentare";
+import {
+  validaPianoAlimentare,
+  type ErroriPianoAlimentare,
+} from "@/lib/validazionePianoAlimentare";
 
 const PERCORSO_RITORNO = "/nutrizionista";
 
@@ -25,12 +41,17 @@ export const PARAMETRO_ESITO_MODIFICA = "esito=modificato";
 // Invio in un campo di testo pubblicherebbe il piano a metà compilazione: si pubblica
 // solo con il pulsante.
 function bloccaInvioDaCampo(evento: KeyboardEvent<HTMLFormElement>) {
-  if (evento.key === "Enter" && evento.target instanceof HTMLInputElement) evento.preventDefault();
+  if (evento.key === "Enter" && evento.target instanceof HTMLInputElement)
+    evento.preventDefault();
 }
 
 /** Primo giorno con un errore su un pasto, per mostrarne subito la scheda. */
-function primoGiornoConErrori(errori: ErroriPianoAlimentare): GiornoSettimana | undefined {
-  return GIORNI_SETTIMANA.find((giorno) => Object.keys(errori).some((chiave) => chiave.startsWith(`pasti.${giorno}.`)));
+function primoGiornoConErrori(
+  errori: ErroriPianoAlimentare,
+): GiornoSettimana | undefined {
+  return GIORNI_SETTIMANA.find((giorno) =>
+    Object.keys(errori).some((chiave) => chiave.startsWith(`pasti.${giorno}.`)),
+  );
 }
 
 type CreaPianoAlimentareFormProps = {
@@ -42,7 +63,10 @@ type CreaPianoAlimentareFormProps = {
 // CreaPianoAlimentareForm (RF_NT_1, UI_NT_1): il nutrizionista compila i pasti della settimana,
 // giorno per giorno, e le raccomandazioni, poi pubblica il piano del paziente. Con un piano
 // iniziale è il form di ModificaPianoAlimentare (RF_NT_4).
-export function CreaPianoAlimentareForm({ pazienteId, pianoIniziale }: CreaPianoAlimentareFormProps) {
+export function CreaPianoAlimentareForm({
+  pazienteId,
+  pianoIniziale,
+}: CreaPianoAlimentareFormProps) {
   const router = useRouter();
   const modifica = pianoIniziale !== undefined;
   const percorsoPiano = `/nutrizionista/pazienti/${encodeURIComponent(pazienteId)}/piano-alimentare`;
@@ -61,13 +85,23 @@ export function CreaPianoAlimentareForm({ pazienteId, pianoIniziale }: CreaPiano
   // così chi usa tastiera o lettore di schermo arriva subito all'errore.
   useEffect(() => {
     if (tentativiFalliti === 0) return;
-    modulo.current?.querySelector<HTMLElement>('input[aria-invalid="true"], textarea[aria-invalid="true"], [data-errore]')?.focus();
+    modulo.current
+      ?.querySelector<HTMLElement>(
+        'input[aria-invalid="true"], textarea[aria-invalid="true"], [data-errore]',
+      )
+      ?.focus();
   }, [tentativiFalliti]);
 
-  function aggiornaVoci(chiave: string, cambia: (voci: VoceAlimento[]) => VoceAlimento[]) {
+  function aggiornaVoci(
+    chiave: string,
+    cambia: (voci: VoceAlimento[]) => VoceAlimento[],
+  ) {
     setBozza((precedente) => ({
       ...precedente,
-      pasti: { ...precedente.pasti, [chiave]: cambia(precedente.pasti[chiave] ?? []) },
+      pasti: {
+        ...precedente.pasti,
+        [chiave]: cambia(precedente.pasti[chiave] ?? []),
+      },
     }));
   }
 
@@ -89,7 +123,10 @@ export function CreaPianoAlimentareForm({ pazienteId, pianoIniziale }: CreaPiano
     if (!esito.valido) {
       const numero = Object.keys(esito.errori).length;
       const azione = modifica ? "salvato" : "pubblicato";
-      mostraErrori(esito.errori, `Il piano non è stato ${azione}: ${numero} ${numero === 1 ? "punto" : "punti"} da correggere.`);
+      mostraErrori(
+        esito.errori,
+        `Il piano non è stato ${azione}: ${numero} ${numero === 1 ? "punto" : "punti"} da correggere.`,
+      );
       return;
     }
 
@@ -97,21 +134,37 @@ export function CreaPianoAlimentareForm({ pazienteId, pianoIniziale }: CreaPiano
     setMessaggio(null);
     setInCorso(true);
     try {
-      const risposta = await fetch(`/api/nutritionist/patients/${encodeURIComponent(pazienteId)}/meal-plan`, {
-        method: modifica ? "PUT" : "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(esito.valori),
-      });
+      const risposta = await fetch(
+        `/api/nutritionist/patients/${encodeURIComponent(pazienteId)}/meal-plan`,
+        {
+          method: modifica ? "PUT" : "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(esito.valori),
+        },
+      );
       if (risposta.ok) {
         // In modifica si torna al piano, che mostra il toast e le modifiche salvate.
-        if (modifica) router.push(`${percorsoPiano}?${PARAMETRO_ESITO_MODIFICA}`);
+        if (modifica)
+          router.push(`${percorsoPiano}?${PARAMETRO_ESITO_MODIFICA}`);
         else setPubblicato(true);
         return;
       }
-      const dati = (await risposta.json().catch(() => ({}))) as { errore?: string; campi?: ErroriPianoAlimentare };
-      mostraErrori(dati.campi ?? {}, dati.errore ?? (modifica ? "Salvataggio non riuscito." : "Pubblicazione non riuscita."));
+      const dati = (await risposta.json().catch(() => ({}))) as {
+        errore?: string;
+        campi?: ErroriPianoAlimentare;
+      };
+      mostraErrori(
+        dati.campi ?? {},
+        dati.errore ??
+          (modifica
+            ? "Salvataggio non riuscito."
+            : "Pubblicazione non riuscita."),
+      );
     } catch {
-      mostraErrori(errori, "Servizio non raggiungibile, controlla la connessione e riprova.");
+      mostraErrori(
+        errori,
+        "Servizio non raggiungibile, controlla la connessione e riprova.",
+      );
     } finally {
       setInCorso(false);
     }
@@ -119,10 +172,16 @@ export function CreaPianoAlimentareForm({ pazienteId, pianoIniziale }: CreaPiano
 
   if (pubblicato) {
     return (
-      <div role="status" className="flex flex-col items-start gap-4 rounded-xl border p-6 text-lg">
+      <div
+        role="status"
+        className="flex flex-col items-start gap-4 rounded-xl border p-6 text-lg"
+      >
         <p className="font-semibold">Piano alimentare pubblicato.</p>
         <p>I pasti e le raccomandazioni sono salvati nel piano del paziente.</p>
-        <Link href={PERCORSO_RITORNO} className={buttonVariants({ className: "h-11 px-4 text-base" })}>
+        <Link
+          href={PERCORSO_RITORNO}
+          className={buttonVariants({ className: "h-11 px-4 text-base" })}
+        >
           Torna ai pazienti
         </Link>
       </div>
@@ -130,16 +189,26 @@ export function CreaPianoAlimentareForm({ pazienteId, pianoIniziale }: CreaPiano
   }
 
   const etichettaInvio = modifica
-    ? inCorso ? "Salvataggio in corso…" : "Salva modifiche"
-    : inCorso ? "Pubblicazione in corso…" : "Pubblica piano alimentare";
+    ? inCorso
+      ? "Salvataggio in corso…"
+      : "Salva modifiche"
+    : inCorso
+      ? "Pubblicazione in corso…"
+      : "Pubblica piano alimentare";
 
   return (
-    <form ref={modulo} onSubmit={invia} onKeyDown={bloccaInvioDaCampo} noValidate className="flex min-w-0 flex-col gap-6">
+    <form
+      ref={modulo}
+      onSubmit={invia}
+      onKeyDown={bloccaInvioDaCampo}
+      noValidate
+      className="flex min-w-0 flex-col gap-6"
+    >
       {/* UC_NT_1, flusso 4.a1: il questionario alimentare non è in questo sprint. */}
       {!modifica && (
         <Avviso tipo="informazione">
-          Le risposte al questionario alimentare non sono ancora disponibili. Puoi comunque compilare
-          e pubblicare il piano alimentare del paziente.
+          Le risposte al questionario alimentare non sono ancora disponibili.
+          Puoi comunque compilare e pubblicare il piano alimentare del paziente.
         </Avviso>
       )}
       <PastiSettimanaFieldset
@@ -150,20 +219,36 @@ export function CreaPianoAlimentareForm({ pazienteId, pianoIniziale }: CreaPiano
         onAggiornaVoci={aggiornaVoci}
       />
 
-      <RaccomandazioniPiano valori={bozza} errori={errori} onModifica={aggiornaRaccomandazione} />
+      <RaccomandazioniPiano
+        valori={bozza}
+        errori={errori}
+        onModifica={aggiornaRaccomandazione}
+      />
 
       <div className="flex flex-col-reverse gap-3 border-t pt-6 sm:flex-row sm:justify-end">
         <Link
           href={modifica ? percorsoPiano : PERCORSO_RITORNO}
-          className={buttonVariants({ variant: "outline", className: "h-11 px-4 text-base" })}
+          className={buttonVariants({
+            variant: "outline",
+            className: "h-11 px-4 text-base",
+          })}
         >
           Annulla
         </Link>
-        <Button type="submit" className="h-11 px-4 text-base" disabled={inCorso}>
+        <Button
+          type="submit"
+          className="h-11 px-4 text-base"
+          disabled={inCorso}
+        >
           {etichettaInvio}
         </Button>
       </div>
-      <p role="status" data-errore={messaggio ? true : undefined} tabIndex={-1} className="text-base text-destructive outline-none empty:hidden">
+      <p
+        role="status"
+        data-errore={messaggio ? true : undefined}
+        tabIndex={-1}
+        className="text-base text-destructive outline-none empty:hidden"
+      >
         {messaggio}
       </p>
     </form>

@@ -70,7 +70,10 @@ export type EsercizioGenerato = {
  * Ciò che il paziente può vedere di un esercizio: niente risposta corretta, niente chiave e
  * solo gli aiuti già sbloccati. È l'unica forma con cui un esercizio esce dal server.
  */
-export type EsercizioPaziente = Omit<EsercizioGenerato, "rispostaCorretta" | "aiuti" | "chiave"> & {
+export type EsercizioPaziente = Omit<
+  EsercizioGenerato,
+  "rispostaCorretta" | "aiuti" | "chiave"
+> & {
   aiuti: readonly string[];
 };
 
@@ -149,7 +152,8 @@ export type StatisticheGenerazione = {
   millisecondi: number;
 };
 
-export type MotivoErroreGenerazione = "PARAMETRI_NON_VALIDI" | "POPOLAZIONE_NON_VALIDA";
+export type MotivoErroreGenerazione =
+  "PARAMETRI_NON_VALIDI" | "POPOLAZIONE_NON_VALIDA";
 
 /** Errore del generatore: la sessione lo trasforma in una risposta 503 con "Riprova" (#102). */
 export class ErroreGenerazione extends Error {

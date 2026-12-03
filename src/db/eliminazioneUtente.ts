@@ -17,8 +17,14 @@ export type EsitoEliminazioneUtente =
 function isTransazioneNonSupportata(errore: unknown): boolean {
   if (typeof errore !== "object" || errore === null) return false;
   const codice = "code" in errore ? errore.code : undefined;
-  const messaggio = "message" in errore && typeof errore.message === "string" ? errore.message : "";
-  return codice === CODICE_TRANSAZIONE_NON_SUPPORTATA && messaggio.includes("replica set");
+  const messaggio =
+    "message" in errore && typeof errore.message === "string"
+      ? errore.message
+      : "";
+  return (
+    codice === CODICE_TRANSAZIONE_NON_SUPPORTATA &&
+    messaggio.includes("replica set")
+  );
 }
 
 /** Rimuove i riferimenti dell'utente da tutti i pazienti associati per evitare associazioni orfane. */
@@ -29,15 +35,27 @@ async function rimuoviAssociazioni(
 ): Promise<void> {
   const opzioni = session ? { session } : {};
   if (ruolo === "MEDICO") {
-    await Paziente.updateMany({ medico: utenteId }, { $set: { medico: null } }, opzioni);
+    await Paziente.updateMany(
+      { medico: utenteId },
+      { $set: { medico: null } },
+      opzioni,
+    );
     return;
   }
   if (ruolo === "NUTRIZIONISTA") {
-    await Paziente.updateMany({ nutrizionista: utenteId }, { $set: { nutrizionista: null } }, opzioni);
+    await Paziente.updateMany(
+      { nutrizionista: utenteId },
+      { $set: { nutrizionista: null } },
+      opzioni,
+    );
     return;
   }
   if (ruolo === "TUTORE") {
-    await Paziente.updateMany({ tutori: utenteId }, { $pull: { tutori: utenteId } }, opzioni);
+    await Paziente.updateMany(
+      { tutori: utenteId },
+      { $pull: { tutori: utenteId } },
+      opzioni,
+    );
   }
 }
 
@@ -77,7 +95,10 @@ async function eseguiEliminazione(
   }
 
   await SessioneAccesso.deleteMany({ utente: utenteId }, opzioni);
-  const eliminazione = await Utente.deleteOne({ _id: utenteId, ruolo: { $ne: "AMMINISTRATORE" } }, opzioni);
+  const eliminazione = await Utente.deleteOne(
+    { _id: utenteId, ruolo: { $ne: "AMMINISTRATORE" } },
+    opzioni,
+  );
   if (eliminazione.deletedCount === 0) return { esito: "non_trovato" };
 
   // In assenza di transazione (MongoDB standalone), un secondo passaggio idempotente dopo la
@@ -98,7 +119,9 @@ async function eseguiEliminazione(
  * Utente in una transazione atomica quando MongoDB opera in replica set; su istanze standalone
  * (es. Docker Compose locale) ricade su una sequenza idempotente con pulizia finale anti-orfani.
  */
-export async function eliminaUtente(id: string): Promise<EsitoEliminazioneUtente> {
+export async function eliminaUtente(
+  id: string,
+): Promise<EsitoEliminazioneUtente> {
   const utenteId = new Types.ObjectId(id);
   const session = await mongoose.startSession();
   try {

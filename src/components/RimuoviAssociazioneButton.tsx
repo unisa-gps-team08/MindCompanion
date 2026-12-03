@@ -2,7 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import type { AssociazioniPazienteAttuali, RuoloFigura } from "@/lib/associazioniPaziente";
+import type {
+  AssociazioniPazienteAttuali,
+  RuoloFigura,
+} from "@/lib/associazioniPaziente";
 
 type RimuoviAssociazioneButtonProps = {
   pazienteId: string;
@@ -12,7 +15,10 @@ type RimuoviAssociazioneButtonProps = {
   /** Obbligatorio per i tutori: indica quale tutore togliere. */
   tutoreId?: string;
   /** Chiamata a rimozione avvenuta: il messaggio lo mostra chi usa il pulsante, perché il pulsante sparisce. */
-  onRimossa: (associazioni: AssociazioniPazienteAttuali | null, messaggio: string) => void;
+  onRimossa: (
+    associazioni: AssociazioniPazienteAttuali | null,
+    messaggio: string,
+  ) => void;
 };
 
 // RimuoviAssociazioneButton (RF_AD_11): chiede conferma, poi toglie il legame.
@@ -40,7 +46,9 @@ export function RimuoviAssociazioneButton({
     if (!dialogo) return;
     if (dialogoAperto && !dialogo.open) {
       dialogo.showModal();
-      dialogo.querySelector<HTMLButtonElement>("[data-focus-iniziale]")?.focus();
+      dialogo
+        .querySelector<HTMLButtonElement>("[data-focus-iniziale]")
+        ?.focus();
     } else if (!dialogoAperto && dialogo.open) {
       dialogo.close();
     }
@@ -58,9 +66,12 @@ export function RimuoviAssociazioneButton({
       const parametri = new URLSearchParams({ ruoloFigura });
       if (tutoreId) parametri.set("tutoreId", tutoreId);
 
-      const risposta = await fetch(`/api/admin/associations/${pazienteId}?${parametri.toString()}`, {
-        method: "DELETE",
-      });
+      const risposta = await fetch(
+        `/api/admin/associations/${pazienteId}?${parametri.toString()}`,
+        {
+          method: "DELETE",
+        },
+      );
       const dati = (await risposta.json().catch(() => ({}))) as {
         errore?: string;
         messaggio?: string;
@@ -74,9 +85,14 @@ export function RimuoviAssociazioneButton({
       // Si chiude il modale prima di aggiornare l'elenco: il pulsante sparisce e il dialogo non deve restare aperto.
       dialogoRef.current?.close();
       setDialogoAperto(false);
-      onRimossa(dati.associazioni ?? null, dati.messaggio ?? "Associazione rimossa.");
+      onRimossa(
+        dati.associazioni ?? null,
+        dati.messaggio ?? "Associazione rimossa.",
+      );
     } catch {
-      setErrore("Servizio non raggiungibile: l'associazione non è stata rimossa.");
+      setErrore(
+        "Servizio non raggiungibile: l'associazione non è stata rimossa.",
+      );
     } finally {
       setInRimozione(false);
     }
@@ -101,12 +117,18 @@ export function RimuoviAssociazioneButton({
         onClose={() => setDialogoAperto(false)}
         className="m-auto w-full max-w-md rounded-lg border bg-white p-6 shadow-lg backdrop:bg-black/40"
       >
-        <h3 id={`titolo-rimozione-${idBase}`} className="text-lg font-semibold text-gray-900">
+        <h3
+          id={`titolo-rimozione-${idBase}`}
+          className="text-lg font-semibold text-gray-900"
+        >
           Conferma rimozione associazione
         </h3>
-        <p id={`descrizione-rimozione-${idBase}`} className="mt-2 text-sm text-gray-700">
-          Vuoi rimuovere l&apos;associazione tra <strong>{nomePaziente}</strong> e {etichettaRuolo}{" "}
-          <strong>{nomeFigura}</strong>?
+        <p
+          id={`descrizione-rimozione-${idBase}`}
+          className="mt-2 text-sm text-gray-700"
+        >
+          Vuoi rimuovere l&apos;associazione tra <strong>{nomePaziente}</strong>{" "}
+          e {etichettaRuolo} <strong>{nomeFigura}</strong>?
         </p>
         <p className="mt-2 text-xs text-gray-500">
           Gli account utente non verranno eliminati.{" "}
@@ -131,7 +153,11 @@ export function RimuoviAssociazioneButton({
           >
             Annulla
           </Button>
-          <Button type="button" disabled={inRimozione} onClick={confermaRimozione}>
+          <Button
+            type="button"
+            disabled={inRimozione}
+            onClick={confermaRimozione}
+          >
             {inRimozione ? "Rimozione..." : "Conferma rimozione"}
           </Button>
         </div>

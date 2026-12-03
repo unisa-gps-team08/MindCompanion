@@ -1,5 +1,9 @@
 import { Types } from "mongoose";
-import { LIVELLI, NUMERO_ESERCIZI_MAX, NUMERO_ESERCIZI_MIN } from "@/db/generatore/tipi";
+import {
+  LIVELLI,
+  NUMERO_ESERCIZI_MAX,
+  NUMERO_ESERCIZI_MIN,
+} from "@/db/generatore/tipi";
 import type { StatoSessione } from "@/lib/andamento";
 import { verificaRisposta } from "./calcoli";
 import {
@@ -35,7 +39,10 @@ import {
  * Ingresso per `salvaAvanzamento`: mantiene la compatibilità con `RispostaEsercizioInput`
  * consentendo anche di omettere `corretta`, sempre verificata/calcolata tramite `verificaRisposta`.
  */
-export type RispostaAvanzamentoInput = Omit<RispostaEsercizioInput, "corretta"> & {
+export type RispostaAvanzamentoInput = Omit<
+  RispostaEsercizioInput,
+  "corretta"
+> & {
   corretta?: boolean;
 };
 
@@ -44,19 +51,30 @@ function trovaIndiceEsercizio(
   identificatore: string | number,
 ): number {
   if (typeof identificatore === "number") {
-    if (!Number.isInteger(identificatore) || identificatore < 0 || identificatore >= esercizi.length) {
+    if (
+      !Number.isInteger(identificatore) ||
+      identificatore < 0 ||
+      identificatore >= esercizi.length
+    ) {
       throw new Error("Indice esercizio non valido per la sessione.");
     }
     return identificatore;
   }
-  const perId = esercizi.findIndex((esercizio) => esercizio._id?.toString() === identificatore);
+  const perId = esercizi.findIndex(
+    (esercizio) => esercizio._id?.toString() === identificatore,
+  );
   if (perId !== -1) return perId;
-  const perChiave = esercizi.findIndex((esercizio) => esercizio.chiave === identificatore);
+  const perChiave = esercizi.findIndex(
+    (esercizio) => esercizio.chiave === identificatore,
+  );
   if (perChiave !== -1) return perChiave;
   throw new Error("Esercizio non trovato nella sessione.");
 }
 
-function isStessaRisposta(prima: RispostaEsercizio, seconda: RispostaEsercizio): boolean {
+function isStessaRisposta(
+  prima: RispostaEsercizio,
+  seconda: RispostaEsercizio,
+): boolean {
   return (
     prima.rispostaData === seconda.rispostaData &&
     prima.corretta === seconda.corretta &&
@@ -76,7 +94,10 @@ function validaECalcolaRisposta(
   if (typeof risposta.rispostaData !== "string") {
     throw new Error("Il campo rispostaData deve essere una stringa.");
   }
-  if (risposta.corretta !== undefined && typeof risposta.corretta !== "boolean") {
+  if (
+    risposta.corretta !== undefined &&
+    typeof risposta.corretta !== "boolean"
+  ) {
     throw new Error("Il campo corretta deve essere booleano.");
   }
   if (!isLivelloAiutoValido(risposta.livelloAiuto)) {
@@ -86,14 +107,24 @@ function validaECalcolaRisposta(
     throw new Error("Il campo confermata deve essere booleano.");
   }
 
-  verificaLivelloAiuto(risposteEsistenti, risposta.livelloAiuto, stato, operazione);
+  verificaLivelloAiuto(
+    risposteEsistenti,
+    risposta.livelloAiuto,
+    stato,
+    operazione,
+  );
 
   const correttaEffettiva = verificaRisposta(
     toCompatibileDaSubdocumento(esercizio),
     risposta.rispostaData,
   );
-  if (risposta.corretta !== undefined && risposta.corretta !== correttaEffettiva) {
-    throw new Error("Il campo corretta non è coerente con la risposta fornita per l'esercizio.");
+  if (
+    risposta.corretta !== undefined &&
+    risposta.corretta !== correttaEffettiva
+  ) {
+    throw new Error(
+      "Il campo corretta non è coerente con la risposta fornita per l'esercizio.",
+    );
   }
 
   return normalizzaRispostaInput({
@@ -119,7 +150,9 @@ export async function avvia(
     throw new Error("Identificativo piano di stimolazione non valido.");
   }
   if (!LIVELLI.includes(parametri.livelloDifficolta)) {
-    throw new Error("Livello di difficoltà non valido: deve essere compreso tra 1 e 5.");
+    throw new Error(
+      "Livello di difficoltà non valido: deve essere compreso tra 1 e 5.",
+    );
   }
   if (
     parametri.esercizi.length < NUMERO_ESERCIZI_MIN ||
@@ -142,7 +175,9 @@ export async function avvia(
       tipo: esercizio.tipo,
       livelloDifficolta: esercizio.livelloDifficolta,
       quesito: esercizio.quesito,
-      ...(esercizio.stimolo !== undefined ? { stimolo: esercizio.stimolo } : {}),
+      ...(esercizio.stimolo !== undefined
+        ? { stimolo: esercizio.stimolo }
+        : {}),
       ...(esercizio.memorizzazione !== undefined
         ? {
             memorizzazione: {
@@ -215,8 +250,11 @@ export async function salvaRisposteConfermate(
   const stato = documento.stato as StatoSessione;
   verificaTransizione(stato, "INTERROTTA", "salvaRisposteConfermate");
 
-  const confermatePerIndice: RispostaEsercizio[][] = documento.esercizi.map((esercizio) =>
-    leggiRisposteSubdocumento(esercizio).filter((risposta) => risposta.confermata),
+  const confermatePerIndice: RispostaEsercizio[][] = documento.esercizi.map(
+    (esercizio) =>
+      leggiRisposteSubdocumento(esercizio).filter(
+        (risposta) => risposta.confermata,
+      ),
   );
 
   for (const voce of risposte) {
@@ -225,7 +263,11 @@ export async function salvaRisposteConfermate(
     if (!rispostaNormalizzata.confermata) continue;
 
     const esistenti = confermatePerIndice[indice];
-    if (esistenti.some((risposta) => isStessaRisposta(risposta, rispostaNormalizzata))) {
+    if (
+      esistenti.some((risposta) =>
+        isStessaRisposta(risposta, rispostaNormalizzata),
+      )
+    ) {
       continue;
     }
     if (isEsercizioConcluso(esistenti)) {

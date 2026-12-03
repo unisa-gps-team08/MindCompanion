@@ -23,8 +23,12 @@ const PRESTAZIONE_PREDEFINITA = 0.5;
  * - `0.25` dopo il secondo aiuto (`livelloAiuto === 2`);
  * - `0` se errato o privo di risposta confermata corretta.
  */
-export function calcolaPunteggioEsercizio(risposte: readonly RispostaEsercizio[]): number {
-  const corretta = risposte.find((risposta) => risposta.confermata && risposta.corretta);
+export function calcolaPunteggioEsercizio(
+  risposte: readonly RispostaEsercizio[],
+): number {
+  const corretta = risposte.find(
+    (risposta) => risposta.confermata && risposta.corretta,
+  );
   if (!corretta) return 0;
   if (corretta.livelloAiuto === 0) return 1;
   if (corretta.livelloAiuto === 1) return 0.5;
@@ -36,10 +40,13 @@ export function calcolaPunteggioEsercizio(risposte: readonly RispostaEsercizio[]
  * Calcola il punteggio percentuale della sessione: `Math.round(media * 100)` sui punteggi dei singoli
  * esercizi (0..100).
  */
-export function calcolaPunteggio(esercizi: readonly EsercizioConRisposte[]): number {
+export function calcolaPunteggio(
+  esercizi: readonly EsercizioConRisposte[],
+): number {
   if (esercizi.length === 0) return 0;
   const somma = esercizi.reduce(
-    (totale, esercizio) => totale + calcolaPunteggioEsercizio(esercizio.risposte),
+    (totale, esercizio) =>
+      totale + calcolaPunteggioEsercizio(esercizio.risposte),
     0,
   );
   return Math.round((somma / esercizi.length) * 100);
@@ -52,17 +59,31 @@ export function calcolaPunteggio(esercizi: readonly EsercizioConRisposte[]): num
  */
 export function calcolaPrestazioniDaSessioni(
   sessioni: readonly {
-    esercizi: readonly { area: AreaCognitiva; risposte: readonly RispostaEsercizio[] }[];
+    esercizi: readonly {
+      area: AreaCognitiva;
+      risposte: readonly RispostaEsercizio[];
+    }[];
   }[],
 ): PrestazioniPerArea {
-  const totali: Record<AreaCognitiva, number> = { MEMORIA: 0, ATTENZIONE: 0, LINGUAGGIO: 0 };
-  const primiTentativi: Record<AreaCognitiva, number> = { MEMORIA: 0, ATTENZIONE: 0, LINGUAGGIO: 0 };
+  const totali: Record<AreaCognitiva, number> = {
+    MEMORIA: 0,
+    ATTENZIONE: 0,
+    LINGUAGGIO: 0,
+  };
+  const primiTentativi: Record<AreaCognitiva, number> = {
+    MEMORIA: 0,
+    ATTENZIONE: 0,
+    LINGUAGGIO: 0,
+  };
 
   for (const sessione of sessioni) {
     for (const esercizio of sessione.esercizi) {
       totali[esercizio.area] += 1;
       const risoltoAlPrimoTentativo = esercizio.risposte.some(
-        (risposta) => risposta.confermata && risposta.corretta && risposta.livelloAiuto === 0,
+        (risposta) =>
+          risposta.confermata &&
+          risposta.corretta &&
+          risposta.livelloAiuto === 0,
       );
       if (risoltoAlPrimoTentativo) {
         primiTentativi[esercizio.area] += 1;
@@ -71,11 +92,18 @@ export function calcolaPrestazioniDaSessioni(
   }
 
   return {
-    MEMORIA: totali.MEMORIA === 0 ? PRESTAZIONE_PREDEFINITA : primiTentativi.MEMORIA / totali.MEMORIA,
+    MEMORIA:
+      totali.MEMORIA === 0
+        ? PRESTAZIONE_PREDEFINITA
+        : primiTentativi.MEMORIA / totali.MEMORIA,
     ATTENZIONE:
-      totali.ATTENZIONE === 0 ? PRESTAZIONE_PREDEFINITA : primiTentativi.ATTENZIONE / totali.ATTENZIONE,
+      totali.ATTENZIONE === 0
+        ? PRESTAZIONE_PREDEFINITA
+        : primiTentativi.ATTENZIONE / totali.ATTENZIONE,
     LINGUAGGIO:
-      totali.LINGUAGGIO === 0 ? PRESTAZIONE_PREDEFINITA : primiTentativi.LINGUAGGIO / totali.LINGUAGGIO,
+      totali.LINGUAGGIO === 0
+        ? PRESTAZIONE_PREDEFINITA
+        : primiTentativi.LINGUAGGIO / totali.LINGUAGGIO,
   };
 }
 
@@ -85,7 +113,8 @@ export type EsercizioCompatibile = {
   livelloDifficolta: Livello;
   quesito: string;
   stimolo?: string | null;
-  memorizzazione?: Memorizzazione | { elementi: readonly string[]; secondi: number } | null;
+  memorizzazione?:
+    Memorizzazione | { elementi: readonly string[]; secondi: number } | null;
   opzioniRisposta: readonly string[];
   rispostaCorretta: string;
   aiuti: readonly string[];
@@ -93,7 +122,9 @@ export type EsercizioCompatibile = {
 };
 
 /** Converte un esercizio persistito/subdocumento Mongoose nel contratto `EsercizioGenerato` (#87). */
-export function toEsercizioGenerato(esercizio: EsercizioCompatibile): EsercizioGenerato {
+export function toEsercizioGenerato(
+  esercizio: EsercizioCompatibile,
+): EsercizioGenerato {
   if (esercizio.aiuti.length !== 2) {
     throw new Error("Ogni esercizio deve avere esattamente 2 aiuti.");
   }
@@ -120,12 +151,18 @@ export function toEsercizioGenerato(esercizio: EsercizioCompatibile): EsercizioG
 }
 
 /** Delega `Esercizio.verificaRisposta(risposta)` al Generatore Esercizi (#87). */
-export function verificaRisposta(esercizio: EsercizioCompatibile, risposta: string): boolean {
+export function verificaRisposta(
+  esercizio: EsercizioCompatibile,
+  risposta: string,
+): boolean {
   return verificaRispostaGeneratore(toEsercizioGenerato(esercizio), risposta);
 }
 
 /** Delega `Esercizio.getAiuto(livelloAiuto)` al Generatore Esercizi (#87). */
-export function getAiuto(esercizio: EsercizioCompatibile, livelloAiuto: number): string | undefined {
+export function getAiuto(
+  esercizio: EsercizioCompatibile,
+  livelloAiuto: number,
+): string | undefined {
   return getAiutoGeneratore(toEsercizioGenerato(esercizio), livelloAiuto);
 }
 

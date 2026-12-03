@@ -13,13 +13,21 @@
         {
           "giorno": "LUNEDI",
           "tipo": "COLAZIONE",
-          "alimenti": ["Latte parzialmente scremato", "Fette biscottate integrali", "Marmellata senza zucchero"],
+          "alimenti": [
+            "Latte parzialmente scremato",
+            "Fette biscottate integrali",
+            "Marmellata senza zucchero"
+          ],
           "porzioni": ["200 ml", "4 fette", "1 cucchiaino"]
         },
         {
           "giorno": "LUNEDI",
           "tipo": "PRANZO",
-          "alimenti": ["Pasta integrale al pomodoro", "Zucchine al vapore", "Mela"],
+          "alimenti": [
+            "Pasta integrale al pomodoro",
+            "Zucchine al vapore",
+            "Mela"
+          ],
           "porzioni": ["70 g", "150 g", "1 frutto"]
         },
         {

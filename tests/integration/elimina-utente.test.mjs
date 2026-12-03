@@ -24,8 +24,13 @@ function creaUriDatabaseIsolato(uriBase) {
 
 function estraiCookieSessione(response) {
   const cookies = response.headers.getSetCookie();
-  const cookieSessione = cookies.find((valore) => valore.startsWith("sessione="));
-  assert.ok(cookieSessione, "La risposta di login non contiene il cookie di sessione");
+  const cookieSessione = cookies.find((valore) =>
+    valore.startsWith("sessione="),
+  );
+  assert.ok(
+    cookieSessione,
+    "La risposta di login non contiene il cookie di sessione",
+  );
   return cookieSessione.split(";")[0];
 }
 
@@ -34,7 +39,11 @@ async function attendiServerPronto(baseUrl, server) {
   let ultimoErrore;
 
   while (Date.now() < deadline) {
-    assert.equal(server.exitCode, null, "Next.js si è arrestato prima di diventare pronto");
+    assert.equal(
+      server.exitCode,
+      null,
+      "Next.js si è arrestato prima di diventare pronto",
+    );
     try {
       const response = await fetch(`${baseUrl}/api/health`, {
         signal: AbortSignal.timeout(5_000),
@@ -46,7 +55,9 @@ async function attendiServerPronto(baseUrl, server) {
     await setTimeout(500);
   }
 
-  throw new Error("Next.js non ha risposto su /api/health entro il timeout", { cause: ultimoErrore });
+  throw new Error("Next.js non ha risposto su /api/health entro il timeout", {
+    cause: ultimoErrore,
+  });
 }
 
 async function effettuaLogin(baseUrl, email) {
@@ -66,14 +77,23 @@ test(
   "DELETE /api/admin/users/:id rimuove il paziente e non lascia piani di stimolazione orfani (RF_AD_3)",
   { timeout: 60_000 },
   async (context) => {
-    assert.ok(process.env.MONGODB_URI, "Imposta MONGODB_URI verso un database di test");
+    assert.ok(
+      process.env.MONGODB_URI,
+      "Imposta MONGODB_URI verso un database di test",
+    );
 
     const uriTest = creaUriDatabaseIsolato(process.env.MONGODB_URI);
     const envTest = { ...process.env, MONGODB_URI: uriTest };
 
-    await execFileAsync(process.execPath, ["src/db/setup/applica.mjs", "--reset"], { env: envTest });
+    await execFileAsync(
+      process.execPath,
+      ["src/db/setup/applica.mjs", "--reset"],
+      { env: envTest },
+    );
 
-    const connessione = await mongoose.createConnection(uriTest, { serverSelectionTimeoutMS: 10_000 }).asPromise();
+    const connessione = await mongoose
+      .createConnection(uriTest, { serverSelectionTimeoutMS: 10_000 })
+      .asPromise();
     context.after(async () => {
       try {
         await connessione.dropDatabase();
@@ -89,7 +109,14 @@ test(
     const baseUrl = `http://127.0.0.1:${port}`;
     const server = spawn(
       process.execPath,
-      ["node_modules/next/dist/bin/next", "start", "--hostname", "127.0.0.1", "--port", port],
+      [
+        "node_modules/next/dist/bin/next",
+        "start",
+        "--hostname",
+        "127.0.0.1",
+        "--port",
+        port,
+      ],
       { env: envTest, stdio: "inherit" },
     );
     const serverClosed = once(server, "close");
@@ -105,17 +132,43 @@ test(
     const cookieAdmin = await effettuaLogin(baseUrl, EMAIL_ADMIN_SEED);
 
     // Precondizioni: utente, piano di stimolazione, piano alimentare, 8 sessioni del seed presenti prima del DELETE.
-    assert.equal(await db.collection("utenti").countDocuments({ _id: pazienteId }), 1);
-    assert.equal(await db.collection("pianiStimolazione").countDocuments({ paziente: pazienteId }), 1);
-    assert.equal(await db.collection("pianiAlimentari").countDocuments({ paziente: pazienteId }), 1);
-    assert.equal(await db.collection("sessioniStimolazione").countDocuments({ paziente: pazienteId }), 8);
-    assert.equal(await db.collection("sessioniAccesso").countDocuments({ utente: pazienteId }), 1);
+    assert.equal(
+      await db.collection("utenti").countDocuments({ _id: pazienteId }),
+      1,
+    );
+    assert.equal(
+      await db
+        .collection("pianiStimolazione")
+        .countDocuments({ paziente: pazienteId }),
+      1,
+    );
+    assert.equal(
+      await db
+        .collection("pianiAlimentari")
+        .countDocuments({ paziente: pazienteId }),
+      1,
+    );
+    assert.equal(
+      await db
+        .collection("sessioniStimolazione")
+        .countDocuments({ paziente: pazienteId }),
+      8,
+    );
+    assert.equal(
+      await db
+        .collection("sessioniAccesso")
+        .countDocuments({ utente: pazienteId }),
+      1,
+    );
 
-    const rispostaDelete = await fetch(`${baseUrl}/api/admin/users/${ID_PAZIENTE_SEED}`, {
-      method: "DELETE",
-      headers: { Cookie: cookieAdmin },
-      signal: AbortSignal.timeout(10_000),
-    });
+    const rispostaDelete = await fetch(
+      `${baseUrl}/api/admin/users/${ID_PAZIENTE_SEED}`,
+      {
+        method: "DELETE",
+        headers: { Cookie: cookieAdmin },
+        signal: AbortSignal.timeout(10_000),
+      },
+    );
 
     assert.equal(rispostaDelete.status, 200);
     assert.equal(rispostaDelete.headers.get("cache-control"), "no-store");
@@ -129,23 +182,52 @@ test(
     assert.equal(rispostaElenco.status, 200);
     const { utenti } = await rispostaElenco.json();
     assert.equal(
-      utenti.some((utente) => utente.id === ID_PAZIENTE_SEED || utente.email === EMAIL_PAZIENTE_SEED),
+      utenti.some(
+        (utente) =>
+          utente.id === ID_PAZIENTE_SEED ||
+          utente.email === EMAIL_PAZIENTE_SEED,
+      ),
       false,
       "Il paziente eliminato non deve comparire nell'elenco utenti",
     );
 
     // Nessun riferimento orfano in MongoDB, in particolare nessun piano di stimolazione per il paziente.
-    assert.equal(await db.collection("utenti").countDocuments({ _id: pazienteId }), 0);
     assert.equal(
-      await db.collection("pianiStimolazione").countDocuments({ paziente: pazienteId }),
+      await db.collection("utenti").countDocuments({ _id: pazienteId }),
+      0,
+    );
+    assert.equal(
+      await db
+        .collection("pianiStimolazione")
+        .countDocuments({ paziente: pazienteId }),
       0,
       "Nessun piano di stimolazione deve puntare al paziente eliminato",
     );
-    assert.equal(await db.collection("pianiAlimentari").countDocuments({ paziente: pazienteId }), 0);
-    assert.equal(await db.collection("sessioniStimolazione").countDocuments({ paziente: pazienteId }), 0);
-    assert.equal(await db.collection("sessioniAccesso").countDocuments({ utente: pazienteId }), 0);
+    assert.equal(
+      await db
+        .collection("pianiAlimentari")
+        .countDocuments({ paziente: pazienteId }),
+      0,
+    );
+    assert.equal(
+      await db
+        .collection("sessioniStimolazione")
+        .countDocuments({ paziente: pazienteId }),
+      0,
+    );
+    assert.equal(
+      await db
+        .collection("sessioniAccesso")
+        .countDocuments({ utente: pazienteId }),
+      0,
+    );
 
     // Gli altri utenti del seed restano intatti.
-    assert.equal(await db.collection("utenti").countDocuments({ email: EMAIL_ALTRO_PAZIENTE_SEED }), 1);
+    assert.equal(
+      await db
+        .collection("utenti")
+        .countDocuments({ email: EMAIL_ALTRO_PAZIENTE_SEED }),
+      1,
+    );
   },
 );

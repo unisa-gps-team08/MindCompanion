@@ -1,0 +1,17 @@
+# File generati.
+pnpm-lock.yaml
+graphify-out/
+
+# Documentazione di progetto: resta com'è.
+docs/
+
+# Configurazione di progetto, agenti e CI: si modifica con una PR del team.
+.github/
+.claude/
+AGENTS.md
+CLAUDE.md
+package.json
+tsconfig.json
+components.json
+compose.yaml
+*.config.*

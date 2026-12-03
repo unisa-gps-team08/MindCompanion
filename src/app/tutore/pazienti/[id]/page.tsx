@@ -9,8 +9,8 @@ const AZIONE_QUESTIONARI: AzioneSchedaPaziente = {
   icona: "questionari",
 };
 
-// Scheda anagrafica del paziente associato al tutore (RF_TT_9). Le azioni (piano alimentare,
-// andamento) le aggiungono i rispettivi requisiti.
+// Scheda anagrafica del paziente associato al tutore (RF_TT_9). L'andamento lo aggiunge il suo
+// requisito.
 export default function SchedaPazienteTutorePage({ params }: { params: Promise<{ id: string }> }) {
   return (
     <SchedaPazienteAssociatoPage

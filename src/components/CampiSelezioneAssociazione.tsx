@@ -41,7 +41,9 @@ export function CampiSelezioneAssociazione({
           disabled={caricamento || pazienti.length === 0}
           className="rounded-lg border px-3 py-2"
         >
-          {pazienti.length === 0 && <option value="">Nessun paziente registrato</option>}
+          {pazienti.length === 0 && (
+            <option value="">Nessun paziente registrato</option>
+          )}
           {pazienti.map((paziente) => (
             <option key={paziente.id} value={paziente.id}>
               {nomeCompletoUtente(paziente)} — {paziente.codiceFiscale}
@@ -54,7 +56,9 @@ export function CampiSelezioneAssociazione({
         Figura da associare
         <select
           value={ruolo}
-          onChange={(evento) => onCambiaRuolo(evento.target.value as RuoloAssociabile)}
+          onChange={(evento) =>
+            onCambiaRuolo(evento.target.value as RuoloAssociabile)
+          }
           className="rounded-lg border px-3 py-2"
         >
           {RUOLI_ASSOCIABILI.map((voce) => (

@@ -29,12 +29,14 @@ export function creaCasuale(seme: number): Casuale {
   function intero(min: number, max: number): number {
     controllaIntero(min, "Il minimo");
     controllaIntero(max, "Il massimo");
-    if (min > max) throw new RangeError("Il minimo non può superare il massimo.");
+    if (min > max)
+      throw new RangeError("Il minimo non può superare il massimo.");
     return min + Math.floor(numero() * (max - min + 1));
   }
 
   function scegli<T>(elementi: readonly T[]): T {
-    if (elementi.length === 0) throw new RangeError("Non si può scegliere da un elenco vuoto.");
+    if (elementi.length === 0)
+      throw new RangeError("Non si può scegliere da un elenco vuoto.");
     return elementi[intero(0, elementi.length - 1)];
   }
 

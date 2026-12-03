@@ -1,4 +1,11 @@
-import { Schema, Types, model, models, type InferSchemaType, type Model } from "mongoose";
+import {
+  Schema,
+  Types,
+  model,
+  models,
+  type InferSchemaType,
+  type Model,
+} from "mongoose";
 import { cifra, decifra } from "@/db/crittografia";
 import { risposteVuote, type QuestionarioDaCompilare } from "@/lib/compilazioneQuestionario";
 import {
@@ -25,7 +32,10 @@ function decifraLista(valori: string[] | null | undefined) {
   return valori == null ? valori : Array.from(valori, decifra);
 }
 
-const OPZIONI_GETTER = { toJSON: { getters: true }, toObject: { getters: true } };
+const OPZIONI_GETTER = {
+  toJSON: { getters: true },
+  toObject: { getters: true },
+};
 
 /** Domanda incorporata nel questionario (SDD 4.2): testo, obbligatoria e opzioni. */
 const domandaSchema = new Schema(
@@ -41,7 +51,12 @@ const domandaSchema = new Schema(
 const questionarioSchema = new Schema(
   {
     tipo: { type: String, enum: TIPI_QUESTIONARIO, required: true },
-    stato: { type: String, enum: STATI_QUESTIONARIO, required: true, default: "CREATO" },
+    stato: {
+      type: String,
+      enum: STATI_QUESTIONARIO,
+      required: true,
+      default: "CREATO",
+    },
     domande: {
       type: [domandaSchema],
       validate: {
@@ -49,8 +64,18 @@ const questionarioSchema = new Schema(
         message: "Il questionario deve contenere almeno una domanda.",
       },
     },
-    risposte: { type: [String], default: undefined, set: cifraLista, get: decifraLista },
-    bozzaRisposte: { type: [String], default: undefined, set: cifraLista, get: decifraLista },
+    risposte: {
+      type: [String],
+      default: undefined,
+      set: cifraLista,
+      get: decifraLista,
+    },
+    bozzaRisposte: {
+      type: [String],
+      default: undefined,
+      set: cifraLista,
+      get: decifraLista,
+    },
     nota: { type: String, set: cifraTesto, get: decifraTesto },
     dataCreazione: { type: Date, required: true, default: Date.now },
     dataInvio: { type: Date, default: null },
@@ -59,7 +84,10 @@ const questionarioSchema = new Schema(
     autore: { type: Schema.Types.ObjectId, ref: "Utente", required: true },
     paziente: { type: Schema.Types.ObjectId, ref: "Paziente", required: true },
     // Tutore scelto o, se il paziente non ha tutori, il paziente stesso (RF_MD_9, RF_NT_3).
-    destinatari: { type: [{ type: Schema.Types.ObjectId, ref: "Utente" }], default: [] },
+    destinatari: {
+      type: [{ type: Schema.Types.ObjectId, ref: "Utente" }],
+      default: [],
+    },
   },
   { collection: "questionari", ...OPZIONI_GETTER },
 );
@@ -67,7 +95,8 @@ const questionarioSchema = new Schema(
 export type Questionario = InferSchemaType<typeof questionarioSchema>;
 
 export const Questionario =
-  (models.Questionario as Model<Questionario>) ?? model<Questionario>("Questionario", questionarioSchema);
+  (models.Questionario as Model<Questionario>) ??
+  model<Questionario>("Questionario", questionarioSchema);
 
 type DocumentoRiepilogo = {
   _id: Types.ObjectId;
@@ -85,7 +114,9 @@ function mappaRiepilogo(documento: DocumentoRiepilogo): RiepilogoQuestionario {
     numeroDomande: documento.domande.length,
     dataCreazione: documento.dataCreazione.toISOString(),
     dataInvio: documento.dataInvio ? documento.dataInvio.toISOString() : null,
-    dataCompletamento: documento.dataCompletamento ? documento.dataCompletamento.toISOString() : null,
+    dataCompletamento: documento.dataCompletamento
+      ? documento.dataCompletamento.toISOString()
+      : null,
   };
 }
 
@@ -100,7 +131,12 @@ export async function creaQuestionario(
   pazienteId: string,
   domande: DomandaQuestionario[],
 ): Promise<string> {
-  const questionario = await Questionario.create({ tipo, autore: autoreId, paziente: pazienteId, domande });
+  const questionario = await Questionario.create({
+    tipo,
+    autore: autoreId,
+    paziente: pazienteId,
+    domande,
+  });
   return questionario._id.toString();
 }
 
@@ -129,7 +165,13 @@ export async function esisteQuestionario(
   pazienteId: string,
   tipo: TipoQuestionario,
 ): Promise<boolean> {
-  return (await Questionario.exists({ _id: questionarioId, paziente: pazienteId, tipo })) !== null;
+  return (
+    (await Questionario.exists({
+      _id: questionarioId,
+      paziente: pazienteId,
+      tipo,
+    })) !== null
+  );
 }
 
 /**
