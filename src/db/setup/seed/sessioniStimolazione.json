@@ -1,0 +1,1494 @@
+{
+  "collezione": "sessioniStimolazione",
+  "nota": "I campi sanitari (punteggio ed esercizi.risposte) sono scritti in chiaro qui e vengono cifrati da applica.mjs prima dell'inserimento (campiCifrati dello schema).",
+  "documenti": [
+    {
+      "_id": {
+        "$oid": "665000000000000000000401"
+      },
+      "paziente": {
+        "$oid": "665000000000000000000005"
+      },
+      "piano": {
+        "$oid": "665000000000000000000101"
+      },
+      "data": {
+        "$date": "2026-11-11T09:30:00Z"
+      },
+      "stato": "COMPLETATA",
+      "punteggio": 55,
+      "livelloDifficolta": 2,
+      "esercizi": [
+        {
+          "area": "LINGUAGGIO",
+          "tipo": "INTRUSO_SEMANTICO",
+          "livelloDifficolta": 2,
+          "quesito": "Seleziona la parola che non appartiene al gruppo:",
+          "opzioniRisposta": [
+            "Bosco",
+            "Mosca",
+            "Zanzara",
+            "Farfalla"
+          ],
+          "rispostaCorretta": "Bosco",
+          "aiuti": [
+            "Guardiamo meglio. Tre parole indicano insetti, una no.",
+            "Nessun problema! «Mosca», «zanzara» e «farfalla» sono insetti."
+          ],
+          "chiave": "1a5d984c",
+          "risposte": [
+            {
+              "rispostaData": "Bosco",
+              "corretta": true,
+              "livelloAiuto": 0,
+              "confermata": true,
+              "dataOra": "2026-11-11T09:31:00.000Z"
+            }
+          ]
+        },
+        {
+          "area": "MEMORIA",
+          "tipo": "PAROLA_ASSENTE",
+          "livelloDifficolta": 2,
+          "quesito": "Quale parola non era nella lista?",
+          "memorizzazione": {
+            "elementi": [
+              "Bagno",
+              "Spiaggia",
+              "Violino",
+              "Topo"
+            ],
+            "secondi": 14
+          },
+          "opzioniRisposta": [
+            "Cioccolato",
+            "Bagno",
+            "Spiaggia",
+            "Violino"
+          ],
+          "rispostaCorretta": "Cioccolato",
+          "aiuti": [
+            "Stai andando bene. Ripensa a tutte le parole della lista.",
+            "Va tutto bene. «Bagno» era la prima parola della lista."
+          ],
+          "chiave": "1d47b288",
+          "risposte": [
+            {
+              "rispostaData": "Bagno",
+              "corretta": false,
+              "livelloAiuto": 0,
+              "confermata": true,
+              "dataOra": "2026-11-11T09:32:00.000Z"
+            },
+            {
+              "rispostaData": "Cioccolato",
+              "corretta": true,
+              "livelloAiuto": 1,
+              "confermata": true,
+              "dataOra": "2026-11-11T09:32:15.000Z"
+            }
+          ]
+        },
+        {
+          "area": "ATTENZIONE",
+          "tipo": "GIORNI_E_MESI",
+          "livelloDifficolta": 2,
+          "quesito": "Che mese viene dopo?",
+          "stimolo": "Questo mese è luglio.",
+          "opzioniRisposta": [
+            "Ottobre",
+            "Giugno",
+            "Luglio",
+            "Agosto"
+          ],
+          "rispostaCorretta": "Agosto",
+          "aiuti": [
+            "Stai andando bene. Conta un mese alla volta.",
+            "Proviamo insieme. La risposta non è Ottobre."
+          ],
+          "chiave": "d6642d9f",
+          "risposte": [
+            {
+              "rispostaData": "Agosto",
+              "corretta": true,
+              "livelloAiuto": 0,
+              "confermata": true,
+              "dataOra": "2026-11-11T09:33:00.000Z"
+            }
+          ]
+        },
+        {
+          "area": "MEMORIA",
+          "tipo": "ABBINAMENTO_COPPIE",
+          "livelloDifficolta": 2,
+          "quesito": "Cosa aveva Lucia?",
+          "memorizzazione": {
+            "elementi": [
+              "Lucia – portafoglio",
+              "Francesca – forchetta"
+            ],
+            "secondi": 14
+          },
+          "opzioniRisposta": [
+            "Lampada",
+            "Portafoglio",
+            "Forchetta",
+            "Spazzolino"
+          ],
+          "rispostaCorretta": "Portafoglio",
+          "aiuti": [
+            "Proviamo insieme. Ripensa a chi aveva ciascun oggetto.",
+            "Guardiamo meglio. Era una cosa che si usa per tenere i soldi."
+          ],
+          "chiave": "bb824089",
+          "risposte": [
+            {
+              "rispostaData": "Lampada",
+              "corretta": false,
+              "livelloAiuto": 0,
+              "confermata": true,
+              "dataOra": "2026-11-11T09:34:00.000Z"
+            },
+            {
+              "rispostaData": "Lampada",
+              "corretta": false,
+              "livelloAiuto": 1,
+              "confermata": true,
+              "dataOra": "2026-11-11T09:34:15.000Z"
+            },
+            {
+              "rispostaData": "Lampada",
+              "corretta": false,
+              "livelloAiuto": 2,
+              "confermata": true,
+              "dataOra": "2026-11-11T09:34:30.000Z"
+            }
+          ]
+        },
+        {
+          "area": "ATTENZIONE",
+          "tipo": "SEQUENZA_NUMERICA",
+          "livelloDifficolta": 2,
+          "quesito": "Quale numero viene dopo?",
+          "stimolo": "34, 31, 28, 25, ?",
+          "opzioniRisposta": [
+            "21",
+            "22",
+            "19",
+            "25"
+          ],
+          "rispostaCorretta": "22",
+          "aiuti": [
+            "Stai andando bene. Guarda di quanto cambia ogni numero.",
+            "Va tutto bene. Ogni numero diminuisce di 3."
+          ],
+          "chiave": "9ef75709",
+          "risposte": [
+            {
+              "rispostaData": "21",
+              "corretta": false,
+              "livelloAiuto": 0,
+              "confermata": true,
+              "dataOra": "2026-11-11T09:35:00.000Z"
+            },
+            {
+              "rispostaData": "21",
+              "corretta": false,
+              "livelloAiuto": 1,
+              "confermata": true,
+              "dataOra": "2026-11-11T09:35:15.000Z"
+            },
+            {
+              "rispostaData": "22",
+              "corretta": true,
+              "livelloAiuto": 2,
+              "confermata": true,
+              "dataOra": "2026-11-11T09:35:30.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_id": {
+        "$oid": "665000000000000000000402"
+      },
+      "paziente": {
+        "$oid": "665000000000000000000005"
+      },
+      "piano": {
+        "$oid": "665000000000000000000101"
+      },
+      "data": {
+        "$date": "2026-11-14T10:15:00Z"
+      },
+      "stato": "COMPLETATA",
+      "punteggio": 70,
+      "livelloDifficolta": 2,
+      "esercizi": [
+        {
+          "area": "LINGUAGGIO",
+          "tipo": "SINONIMO",
+          "livelloDifficolta": 3,
+          "quesito": "Quale parola ha lo stesso significato?",
+          "stimolo": "TERMINARE",
+          "opzioniRisposta": [
+            "Pulire",
+            "Partire",
+            "Concludere",
+            "Salire"
+          ],
+          "rispostaCorretta": "Concludere",
+          "aiuti": [
+            "Con calma, c'è tempo. Prova a usare «terminare» in una frase.",
+            "Un piccolo indizio. Ha un significato vicino a «finire»."
+          ],
+          "chiave": "41c49786",
+          "risposte": [
+            {
+              "rispostaData": "Concludere",
+              "corretta": true,
+              "livelloAiuto": 0,
+              "confermata": true,
+              "dataOra": "2026-11-14T10:16:00.000Z"
+            }
+          ]
+        },
+        {
+          "area": "MEMORIA",
+          "tipo": "PAROLA_ASSENTE",
+          "livelloDifficolta": 2,
+          "quesito": "Quale parola non era nella lista?",
+          "memorizzazione": {
+            "elementi": [
+              "Stivale",
+              "Budino",
+              "Mosca",
+              "Vento"
+            ],
+            "secondi": 14
+          },
+          "opzioniRisposta": [
+            "Vento",
+            "Budino",
+            "Mosca",
+            "Letto"
+          ],
+          "rispostaCorretta": "Letto",
+          "aiuti": [
+            "Va tutto bene. Ripensa a tutte le parole della lista.",
+            "Stai andando bene. «Mosca» era la terza parola della lista."
+          ],
+          "chiave": "2404898c",
+          "risposte": [
+            {
+              "rispostaData": "Letto",
+              "corretta": true,
+              "livelloAiuto": 0,
+              "confermata": true,
+              "dataOra": "2026-11-14T10:17:00.000Z"
+            }
+          ]
+        },
+        {
+          "area": "ATTENZIONE",
+          "tipo": "GIORNI_E_MESI",
+          "livelloDifficolta": 2,
+          "quesito": "Che mese viene dopo?",
+          "stimolo": "Questo mese è febbraio.",
+          "opzioniRisposta": [
+            "Gennaio",
+            "Maggio",
+            "Marzo",
+            "Febbraio"
+          ],
+          "rispostaCorretta": "Marzo",
+          "aiuti": [
+            "Con calma, c'è tempo. Conta un mese alla volta.",
+            "Nessun problema! La risposta non è Gennaio."
+          ],
+          "chiave": "78801c92",
+          "risposte": [
+            {
+              "rispostaData": "Gennaio",
+              "corretta": false,
+              "livelloAiuto": 0,
+              "confermata": true,
+              "dataOra": "2026-11-14T10:18:00.000Z"
+            },
+            {
+              "rispostaData": "Marzo",
+              "corretta": true,
+              "livelloAiuto": 1,
+              "confermata": true,
+              "dataOra": "2026-11-14T10:18:15.000Z"
+            }
+          ]
+        },
+        {
+          "area": "MEMORIA",
+          "tipo": "ABBINAMENTO_COPPIE",
+          "livelloDifficolta": 2,
+          "quesito": "Cosa aveva Teresa?",
+          "memorizzazione": {
+            "elementi": [
+              "Andrea – telecomando",
+              "Teresa – dadi"
+            ],
+            "secondi": 14
+          },
+          "opzioniRisposta": [
+            "Scala",
+            "Telecomando",
+            "Dadi",
+            "Tovagliolo"
+          ],
+          "rispostaCorretta": "Dadi",
+          "aiuti": [
+            "Ci sei quasi! Ripensa a chi aveva ciascun oggetto.",
+            "Proviamo insieme. Era una cosa che si usa nei giochi da tavolo."
+          ],
+          "chiave": "0a1db5d5",
+          "risposte": [
+            {
+              "rispostaData": "Scala",
+              "corretta": false,
+              "livelloAiuto": 0,
+              "confermata": true,
+              "dataOra": "2026-11-14T10:19:00.000Z"
+            },
+            {
+              "rispostaData": "Scala",
+              "corretta": false,
+              "livelloAiuto": 1,
+              "confermata": true,
+              "dataOra": "2026-11-14T10:19:15.000Z"
+            },
+            {
+              "rispostaData": "Scala",
+              "corretta": false,
+              "livelloAiuto": 2,
+              "confermata": true,
+              "dataOra": "2026-11-14T10:19:30.000Z"
+            }
+          ]
+        },
+        {
+          "area": "ATTENZIONE",
+          "tipo": "SEQUENZA_NUMERICA",
+          "livelloDifficolta": 2,
+          "quesito": "Quale numero viene dopo?",
+          "stimolo": "41, 36, 31, 26, ?",
+          "opzioniRisposta": [
+            "16",
+            "22",
+            "21",
+            "20"
+          ],
+          "rispostaCorretta": "21",
+          "aiuti": [
+            "Riproviamo con calma. Guarda di quanto cambia ogni numero.",
+            "Proviamo insieme. Ogni numero diminuisce di 5."
+          ],
+          "chiave": "9d3f26b1",
+          "risposte": [
+            {
+              "rispostaData": "21",
+              "corretta": true,
+              "livelloAiuto": 0,
+              "confermata": true,
+              "dataOra": "2026-11-14T10:20:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_id": {
+        "$oid": "665000000000000000000403"
+      },
+      "paziente": {
+        "$oid": "665000000000000000000005"
+      },
+      "piano": {
+        "$oid": "665000000000000000000101"
+      },
+      "data": {
+        "$date": "2026-11-17T09:45:00Z"
+      },
+      "stato": "COMPLETATA",
+      "punteggio": 80,
+      "livelloDifficolta": 2,
+      "esercizi": [
+        {
+          "area": "LINGUAGGIO",
+          "tipo": "INTRUSO_SEMANTICO",
+          "livelloDifficolta": 2,
+          "quesito": "Seleziona la parola che non appartiene al gruppo:",
+          "opzioniRisposta": [
+            "Ricotta",
+            "Anatra",
+            "Oca",
+            "Gallina"
+          ],
+          "rispostaCorretta": "Ricotta",
+          "aiuti": [
+            "Guardiamo meglio. Tre parole indicano animali della fattoria, una no.",
+            "Con calma, c'è tempo. «Anatra», «oca» e «gallina» sono animali della fattoria."
+          ],
+          "chiave": "8fa0332b",
+          "risposte": [
+            {
+              "rispostaData": "Ricotta",
+              "corretta": true,
+              "livelloAiuto": 0,
+              "confermata": true,
+              "dataOra": "2026-11-17T09:46:00.000Z"
+            }
+          ]
+        },
+        {
+          "area": "MEMORIA",
+          "tipo": "PAROLA_ASSENTE",
+          "livelloDifficolta": 2,
+          "quesito": "Quale parola non era nella lista?",
+          "memorizzazione": {
+            "elementi": [
+              "Pappagallo",
+              "Dama",
+              "Cappotto",
+              "Idraulico"
+            ],
+            "secondi": 14
+          },
+          "opzioniRisposta": [
+            "Fiume",
+            "Dama",
+            "Idraulico",
+            "Cappotto"
+          ],
+          "rispostaCorretta": "Fiume",
+          "aiuti": [
+            "Stai andando bene. Ripensa a tutte le parole della lista.",
+            "Un piccolo indizio. «Cappotto» era la terza parola della lista."
+          ],
+          "chiave": "1c4ec6bf",
+          "risposte": [
+            {
+              "rispostaData": "Dama",
+              "corretta": false,
+              "livelloAiuto": 0,
+              "confermata": true,
+              "dataOra": "2026-11-17T09:47:00.000Z"
+            },
+            {
+              "rispostaData": "Fiume",
+              "corretta": true,
+              "livelloAiuto": 1,
+              "confermata": true,
+              "dataOra": "2026-11-17T09:47:15.000Z"
+            }
+          ]
+        },
+        {
+          "area": "ATTENZIONE",
+          "tipo": "GIORNI_E_MESI",
+          "livelloDifficolta": 2,
+          "quesito": "Che mese c'era prima?",
+          "stimolo": "Questo mese è febbraio.",
+          "opzioniRisposta": [
+            "Febbraio",
+            "Dicembre",
+            "Gennaio",
+            "Marzo"
+          ],
+          "rispostaCorretta": "Gennaio",
+          "aiuti": [
+            "Proviamo insieme. Conta un mese alla volta.",
+            "Riproviamo con calma. La risposta non è Febbraio."
+          ],
+          "chiave": "01e01357",
+          "risposte": [
+            {
+              "rispostaData": "Gennaio",
+              "corretta": true,
+              "livelloAiuto": 0,
+              "confermata": true,
+              "dataOra": "2026-11-17T09:48:00.000Z"
+            }
+          ]
+        },
+        {
+          "area": "MEMORIA",
+          "tipo": "PAROLA_PRESENTE",
+          "livelloDifficolta": 2,
+          "quesito": "Quale di queste parole era nella lista?",
+          "memorizzazione": {
+            "elementi": [
+              "Tigre",
+              "Pompiere",
+              "Frigorifero",
+              "Vento"
+            ],
+            "secondi": 14
+          },
+          "opzioniRisposta": [
+            "Arancia",
+            "Tigre",
+            "Aereo",
+            "Banana"
+          ],
+          "rispostaCorretta": "Tigre",
+          "aiuti": [
+            "Con calma, c'è tempo. Prova a ripetere la lista dall'inizio.",
+            "Ancora un passo. Era la prima parola della lista."
+          ],
+          "chiave": "e8e0de03",
+          "risposte": [
+            {
+              "rispostaData": "Arancia",
+              "corretta": false,
+              "livelloAiuto": 0,
+              "confermata": true,
+              "dataOra": "2026-11-17T09:49:00.000Z"
+            },
+            {
+              "rispostaData": "Tigre",
+              "corretta": true,
+              "livelloAiuto": 1,
+              "confermata": true,
+              "dataOra": "2026-11-17T09:49:15.000Z"
+            }
+          ]
+        },
+        {
+          "area": "ATTENZIONE",
+          "tipo": "CALCOLO_QUOTIDIANO",
+          "livelloDifficolta": 2,
+          "quesito": "Quanto fa?",
+          "stimolo": "9 + 10",
+          "opzioniRisposta": [
+            "29",
+            "20",
+            "19",
+            "1"
+          ],
+          "rispostaCorretta": "19",
+          "aiuti": [
+            "Nessun problema! Fai un passo alla volta.",
+            "Stai andando bene. Parti da 9 e aggiungi 10."
+          ],
+          "chiave": "375751bb",
+          "risposte": [
+            {
+              "rispostaData": "19",
+              "corretta": true,
+              "livelloAiuto": 0,
+              "confermata": true,
+              "dataOra": "2026-11-17T09:50:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_id": {
+        "$oid": "665000000000000000000404"
+      },
+      "paziente": {
+        "$oid": "665000000000000000000005"
+      },
+      "piano": {
+        "$oid": "665000000000000000000101"
+      },
+      "data": {
+        "$date": "2026-11-20T15:00:00Z"
+      },
+      "stato": "COMPLETATA",
+      "punteggio": 80,
+      "livelloDifficolta": 2,
+      "esercizi": [
+        {
+          "area": "LINGUAGGIO",
+          "tipo": "CONTRARIO",
+          "livelloDifficolta": 2,
+          "quesito": "Quale parola significa il contrario?",
+          "stimolo": "RAPIDO",
+          "opzioniRisposta": [
+            "Corto",
+            "Semplice",
+            "Tardo",
+            "Lieto"
+          ],
+          "rispostaCorretta": "Tardo",
+          "aiuti": [
+            "Con calma, c'è tempo. Cerca la parola che dice l'opposto.",
+            "Proviamo insieme. Un esempio: il contrario di «cattivo» è «buono»."
+          ],
+          "chiave": "a9f65fa1",
+          "risposte": [
+            {
+              "rispostaData": "Tardo",
+              "corretta": true,
+              "livelloAiuto": 0,
+              "confermata": true,
+              "dataOra": "2026-11-20T15:01:00.000Z"
+            }
+          ]
+        },
+        {
+          "area": "MEMORIA",
+          "tipo": "PAROLA_PRESENTE",
+          "livelloDifficolta": 2,
+          "quesito": "Quale di queste parole era nella lista?",
+          "memorizzazione": {
+            "elementi": [
+              "Nuoto",
+              "Pentola",
+              "Formica",
+              "Muratore"
+            ],
+            "secondi": 14
+          },
+          "opzioniRisposta": [
+            "Sandalo",
+            "Patata",
+            "Carota",
+            "Muratore"
+          ],
+          "rispostaCorretta": "Muratore",
+          "aiuti": [
+            "Con calma, c'è tempo. Prova a ripetere la lista dall'inizio.",
+            "Proviamo insieme. Era la quarta parola della lista."
+          ],
+          "chiave": "f0400a28",
+          "risposte": [
+            {
+              "rispostaData": "Muratore",
+              "corretta": true,
+              "livelloAiuto": 0,
+              "confermata": true,
+              "dataOra": "2026-11-20T15:02:00.000Z"
+            }
+          ]
+        },
+        {
+          "area": "ATTENZIONE",
+          "tipo": "GIORNI_E_MESI",
+          "livelloDifficolta": 2,
+          "quesito": "Che mese c'era prima?",
+          "stimolo": "Questo mese è maggio.",
+          "opzioniRisposta": [
+            "Maggio",
+            "Aprile",
+            "Giugno",
+            "Marzo"
+          ],
+          "rispostaCorretta": "Aprile",
+          "aiuti": [
+            "Riproviamo con calma. Conta un mese alla volta.",
+            "Nessun problema! La risposta non è Maggio."
+          ],
+          "chiave": "10a16d59",
+          "risposte": [
+            {
+              "rispostaData": "Aprile",
+              "corretta": true,
+              "livelloAiuto": 0,
+              "confermata": true,
+              "dataOra": "2026-11-20T15:03:00.000Z"
+            }
+          ]
+        },
+        {
+          "area": "MEMORIA",
+          "tipo": "PAROLA_ASSENTE",
+          "livelloDifficolta": 2,
+          "quesito": "Quale parola non era nella lista?",
+          "memorizzazione": {
+            "elementi": [
+              "Gatto",
+              "Tavolo",
+              "Autobus",
+              "Arancia"
+            ],
+            "secondi": 14
+          },
+          "opzioniRisposta": [
+            "Gatto",
+            "Pompiere",
+            "Arancia",
+            "Autobus"
+          ],
+          "rispostaCorretta": "Pompiere",
+          "aiuti": [
+            "Ci sei quasi! Ripensa a tutte le parole della lista.",
+            "Con calma, c'è tempo. «Arancia» era la quarta parola della lista."
+          ],
+          "chiave": "47b71e12",
+          "risposte": [
+            {
+              "rispostaData": "Gatto",
+              "corretta": false,
+              "livelloAiuto": 0,
+              "confermata": true,
+              "dataOra": "2026-11-20T15:04:00.000Z"
+            },
+            {
+              "rispostaData": "Pompiere",
+              "corretta": true,
+              "livelloAiuto": 1,
+              "confermata": true,
+              "dataOra": "2026-11-20T15:04:15.000Z"
+            }
+          ]
+        },
+        {
+          "area": "ATTENZIONE",
+          "tipo": "CONFRONTO_CODICI",
+          "livelloDifficolta": 2,
+          "quesito": "Quale codice è uguale?",
+          "stimolo": "8 0 5 5",
+          "opzioniRisposta": [
+            "8 3 5 5",
+            "8 0 5 5",
+            "8 0 9 5",
+            "3 0 5 5"
+          ],
+          "rispostaCorretta": "8 0 5 5",
+          "aiuti": [
+            "Un piccolo indizio. Confronta un carattere alla volta.",
+            "Riproviamo con calma. I codici sbagliati hanno un solo carattere diverso."
+          ],
+          "chiave": "f766cdf1",
+          "risposte": [
+            {
+              "rispostaData": "8 3 5 5",
+              "corretta": false,
+              "livelloAiuto": 0,
+              "confermata": true,
+              "dataOra": "2026-11-20T15:05:00.000Z"
+            },
+            {
+              "rispostaData": "8 0 5 5",
+              "corretta": true,
+              "livelloAiuto": 1,
+              "confermata": true,
+              "dataOra": "2026-11-20T15:05:15.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_id": {
+        "$oid": "665000000000000000000405"
+      },
+      "paziente": {
+        "$oid": "665000000000000000000005"
+      },
+      "piano": {
+        "$oid": "665000000000000000000101"
+      },
+      "data": {
+        "$date": "2026-11-22T10:30:00Z"
+      },
+      "stato": "COMPLETATA",
+      "punteggio": 75,
+      "livelloDifficolta": 2,
+      "esercizi": [
+        {
+          "area": "LINGUAGGIO",
+          "tipo": "CONTRARIO",
+          "livelloDifficolta": 2,
+          "quesito": "Quale parola significa il contrario?",
+          "stimolo": "SGRADEVOLE",
+          "opzioniRisposta": [
+            "Alto",
+            "Esteso",
+            "Grazioso",
+            "Bollente"
+          ],
+          "rispostaCorretta": "Grazioso",
+          "aiuti": [
+            "Con calma, c'è tempo. Cerca la parola che dice l'opposto.",
+            "Stai andando bene. Un esempio: il contrario di «cattivo» è «buono»."
+          ],
+          "chiave": "be37926e",
+          "risposte": [
+            {
+              "rispostaData": "Alto",
+              "corretta": false,
+              "livelloAiuto": 0,
+              "confermata": true,
+              "dataOra": "2026-11-22T10:31:00.000Z"
+            },
+            {
+              "rispostaData": "Grazioso",
+              "corretta": true,
+              "livelloAiuto": 1,
+              "confermata": true,
+              "dataOra": "2026-11-22T10:31:15.000Z"
+            }
+          ]
+        },
+        {
+          "area": "MEMORIA",
+          "tipo": "ABBINAMENTO_COPPIE",
+          "livelloDifficolta": 2,
+          "quesito": "Cosa aveva Laura?",
+          "memorizzazione": {
+            "elementi": [
+              "Laura – tazza",
+              "Pietro – chiavi"
+            ],
+            "secondi": 14
+          },
+          "opzioniRisposta": [
+            "Chiavi",
+            "Dadi",
+            "Tazza",
+            "Lampada"
+          ],
+          "rispostaCorretta": "Tazza",
+          "aiuti": [
+            "Nessun problema! Ripensa a chi aveva ciascun oggetto.",
+            "Guardiamo meglio. Era una cosa che si usa per bere il caffè."
+          ],
+          "chiave": "673db05d",
+          "risposte": [
+            {
+              "rispostaData": "Tazza",
+              "corretta": true,
+              "livelloAiuto": 0,
+              "confermata": true,
+              "dataOra": "2026-11-22T10:32:00.000Z"
+            }
+          ]
+        },
+        {
+          "area": "ATTENZIONE",
+          "tipo": "GIORNI_E_MESI",
+          "livelloDifficolta": 2,
+          "quesito": "Che mese c'era prima?",
+          "stimolo": "Questo mese è settembre.",
+          "opzioniRisposta": [
+            "Agosto",
+            "Luglio",
+            "Settembre",
+            "Giugno"
+          ],
+          "rispostaCorretta": "Agosto",
+          "aiuti": [
+            "Riproviamo con calma. Conta un mese alla volta.",
+            "Va tutto bene. La risposta non è Luglio."
+          ],
+          "chiave": "2d99555a",
+          "risposte": [
+            {
+              "rispostaData": "Luglio",
+              "corretta": false,
+              "livelloAiuto": 0,
+              "confermata": true,
+              "dataOra": "2026-11-22T10:33:00.000Z"
+            },
+            {
+              "rispostaData": "Luglio",
+              "corretta": false,
+              "livelloAiuto": 1,
+              "confermata": true,
+              "dataOra": "2026-11-22T10:33:15.000Z"
+            },
+            {
+              "rispostaData": "Agosto",
+              "corretta": true,
+              "livelloAiuto": 2,
+              "confermata": true,
+              "dataOra": "2026-11-22T10:33:30.000Z"
+            }
+          ]
+        },
+        {
+          "area": "MEMORIA",
+          "tipo": "PAROLA_ASSENTE",
+          "livelloDifficolta": 2,
+          "quesito": "Quale parola non era nella lista?",
+          "memorizzazione": {
+            "elementi": [
+              "Maiale",
+              "Torta",
+              "Sedia",
+              "Ombrello"
+            ],
+            "secondi": 14
+          },
+          "opzioniRisposta": [
+            "Spiaggia",
+            "Ombrello",
+            "Maiale",
+            "Sedia"
+          ],
+          "rispostaCorretta": "Spiaggia",
+          "aiuti": [
+            "Nessun problema! Ripensa a tutte le parole della lista.",
+            "Proviamo insieme. «Ombrello» era la quarta parola della lista."
+          ],
+          "chiave": "ad606c7b",
+          "risposte": [
+            {
+              "rispostaData": "Spiaggia",
+              "corretta": true,
+              "livelloAiuto": 0,
+              "confermata": true,
+              "dataOra": "2026-11-22T10:34:00.000Z"
+            }
+          ]
+        },
+        {
+          "area": "ATTENZIONE",
+          "tipo": "CALCOLO_QUOTIDIANO",
+          "livelloDifficolta": 2,
+          "quesito": "Quanto fa?",
+          "stimolo": "18 + 1",
+          "opzioniRisposta": [
+            "29",
+            "18",
+            "17",
+            "19"
+          ],
+          "rispostaCorretta": "19",
+          "aiuti": [
+            "Va tutto bene. Fai un passo alla volta.",
+            "Ci sei quasi! Parti da 18 e aggiungi 1."
+          ],
+          "chiave": "e4eda407",
+          "risposte": [
+            {
+              "rispostaData": "19",
+              "corretta": true,
+              "livelloAiuto": 0,
+              "confermata": true,
+              "dataOra": "2026-11-22T10:35:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_id": {
+        "$oid": "665000000000000000000406"
+      },
+      "paziente": {
+        "$oid": "665000000000000000000005"
+      },
+      "piano": {
+        "$oid": "665000000000000000000101"
+      },
+      "data": {
+        "$date": "2026-11-25T09:20:00Z"
+      },
+      "stato": "COMPLETATA",
+      "punteggio": 90,
+      "livelloDifficolta": 2,
+      "esercizi": [
+        {
+          "area": "LINGUAGGIO",
+          "tipo": "CATEGORIA_PAROLA",
+          "livelloDifficolta": 2,
+          "quesito": "A quale gruppo appartiene questa parola?",
+          "stimolo": "TROMBA",
+          "opzioniRisposta": [
+            "Strumenti musicali",
+            "Mammiferi",
+            "Accessori",
+            "Paesaggi"
+          ],
+          "rispostaCorretta": "Strumenti musicali",
+          "aiuti": [
+            "Un piccolo indizio. Pensa a cose simili a «tromba».",
+            "Con calma, c'è tempo. Anche «flauto» e «tamburo» sono nello stesso gruppo."
+          ],
+          "chiave": "96899cb3",
+          "risposte": [
+            {
+              "rispostaData": "Strumenti musicali",
+              "corretta": true,
+              "livelloAiuto": 0,
+              "confermata": true,
+              "dataOra": "2026-11-25T09:21:00.000Z"
+            }
+          ]
+        },
+        {
+          "area": "MEMORIA",
+          "tipo": "PAROLA_ASSENTE",
+          "livelloDifficolta": 2,
+          "quesito": "Quale parola non era nella lista?",
+          "memorizzazione": {
+            "elementi": [
+              "Biscotto",
+              "Coltello",
+              "Zebra",
+              "Traghetto"
+            ],
+            "secondi": 14
+          },
+          "opzioniRisposta": [
+            "Biscotto",
+            "Calcio",
+            "Zebra",
+            "Coltello"
+          ],
+          "rispostaCorretta": "Calcio",
+          "aiuti": [
+            "Guardiamo meglio. Ripensa a tutte le parole della lista.",
+            "Va tutto bene. «Zebra» era la terza parola della lista."
+          ],
+          "chiave": "8a6ec335",
+          "risposte": [
+            {
+              "rispostaData": "Calcio",
+              "corretta": true,
+              "livelloAiuto": 0,
+              "confermata": true,
+              "dataOra": "2026-11-25T09:22:00.000Z"
+            }
+          ]
+        },
+        {
+          "area": "ATTENZIONE",
+          "tipo": "GIORNI_E_MESI",
+          "livelloDifficolta": 2,
+          "quesito": "Che mese c'era prima?",
+          "stimolo": "Questo mese è maggio.",
+          "opzioniRisposta": [
+            "Marzo",
+            "Febbraio",
+            "Aprile",
+            "Giugno"
+          ],
+          "rispostaCorretta": "Aprile",
+          "aiuti": [
+            "Un piccolo indizio. Conta un mese alla volta.",
+            "Ancora un passo. La risposta non è Marzo."
+          ],
+          "chiave": "daed44cf",
+          "risposte": [
+            {
+              "rispostaData": "Aprile",
+              "corretta": true,
+              "livelloAiuto": 0,
+              "confermata": true,
+              "dataOra": "2026-11-25T09:23:00.000Z"
+            }
+          ]
+        },
+        {
+          "area": "MEMORIA",
+          "tipo": "ABBINAMENTO_COPPIE",
+          "livelloDifficolta": 2,
+          "quesito": "Cosa aveva Antonio?",
+          "memorizzazione": {
+            "elementi": [
+              "Antonio – calendario",
+              "Lucia – carte da gioco"
+            ],
+            "secondi": 14
+          },
+          "opzioniRisposta": [
+            "Calendario",
+            "Shampoo",
+            "Carte da gioco",
+            "Sveglia"
+          ],
+          "rispostaCorretta": "Calendario",
+          "aiuti": [
+            "Guardiamo meglio. Ripensa a chi aveva ciascun oggetto.",
+            "Con calma, c'è tempo. Era una cosa che si usa per segnare gli appuntamenti."
+          ],
+          "chiave": "7d8546b0",
+          "risposte": [
+            {
+              "rispostaData": "Shampoo",
+              "corretta": false,
+              "livelloAiuto": 0,
+              "confermata": true,
+              "dataOra": "2026-11-25T09:24:00.000Z"
+            },
+            {
+              "rispostaData": "Calendario",
+              "corretta": true,
+              "livelloAiuto": 1,
+              "confermata": true,
+              "dataOra": "2026-11-25T09:24:15.000Z"
+            }
+          ]
+        },
+        {
+          "area": "ATTENZIONE",
+          "tipo": "SEQUENZA_NUMERICA",
+          "livelloDifficolta": 2,
+          "quesito": "Quale numero viene dopo?",
+          "stimolo": "1, 5, 9, 13, ?",
+          "opzioniRisposta": [
+            "13",
+            "17",
+            "18",
+            "21"
+          ],
+          "rispostaCorretta": "17",
+          "aiuti": [
+            "Ci sei quasi! Guarda di quanto cambia ogni numero.",
+            "Ancora un passo. Ogni numero aumenta di 4."
+          ],
+          "chiave": "3a4521c6",
+          "risposte": [
+            {
+              "rispostaData": "17",
+              "corretta": true,
+              "livelloAiuto": 0,
+              "confermata": true,
+              "dataOra": "2026-11-25T09:25:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_id": {
+        "$oid": "665000000000000000000407"
+      },
+      "paziente": {
+        "$oid": "665000000000000000000005"
+      },
+      "piano": {
+        "$oid": "665000000000000000000101"
+      },
+      "data": {
+        "$date": "2026-11-28T16:10:00Z"
+      },
+      "stato": "INTERROTTA",
+      "punteggio": null,
+      "livelloDifficolta": 2,
+      "esercizi": [
+        {
+          "area": "LINGUAGGIO",
+          "tipo": "SINONIMO",
+          "livelloDifficolta": 3,
+          "quesito": "Quale parola ha lo stesso significato?",
+          "stimolo": "BOLLENTE",
+          "opzioniRisposta": [
+            "Completo",
+            "Noto",
+            "Rovente",
+            "Vicino"
+          ],
+          "rispostaCorretta": "Rovente",
+          "aiuti": [
+            "Con calma, c'è tempo. Prova a usare «bollente» in una frase.",
+            "Un piccolo indizio. Ha un significato vicino a «caldo»."
+          ],
+          "chiave": "98482226",
+          "risposte": [
+            {
+              "rispostaData": "Rovente",
+              "corretta": true,
+              "livelloAiuto": 0,
+              "confermata": true,
+              "dataOra": "2026-11-28T16:11:00.000Z"
+            }
+          ]
+        },
+        {
+          "area": "MEMORIA",
+          "tipo": "ABBINAMENTO_COPPIE",
+          "livelloDifficolta": 2,
+          "quesito": "Cosa aveva Stefano?",
+          "memorizzazione": {
+            "elementi": [
+              "Stefano – pallone",
+              "Enrico – coperta"
+            ],
+            "secondi": 14
+          },
+          "opzioniRisposta": [
+            "Pallone",
+            "Metro",
+            "Coperta",
+            "Righello"
+          ],
+          "rispostaCorretta": "Pallone",
+          "aiuti": [
+            "Va tutto bene. Ripensa a chi aveva ciascun oggetto.",
+            "Stai andando bene. Era una cosa che si usa per giocare a calcio."
+          ],
+          "chiave": "5adb42e1",
+          "risposte": [
+            {
+              "rispostaData": "Metro",
+              "corretta": false,
+              "livelloAiuto": 0,
+              "confermata": true,
+              "dataOra": "2026-11-28T16:12:00.000Z"
+            },
+            {
+              "rispostaData": "Pallone",
+              "corretta": true,
+              "livelloAiuto": 1,
+              "confermata": true,
+              "dataOra": "2026-11-28T16:12:15.000Z"
+            }
+          ]
+        },
+        {
+          "area": "ATTENZIONE",
+          "tipo": "SEQUENZA_NUMERICA",
+          "livelloDifficolta": 2,
+          "quesito": "Quale numero viene dopo?",
+          "stimolo": "38, 35, 32, 29, ?",
+          "opzioniRisposta": [
+            "25",
+            "26",
+            "27",
+            "23"
+          ],
+          "rispostaCorretta": "26",
+          "aiuti": [
+            "Proviamo insieme. Guarda di quanto cambia ogni numero.",
+            "Ci sei quasi! Ogni numero diminuisce di 3."
+          ],
+          "chiave": "95f264f1",
+          "risposte": []
+        },
+        {
+          "area": "MEMORIA",
+          "tipo": "PAROLA_PRESENTE",
+          "livelloDifficolta": 2,
+          "quesito": "Quale di queste parole era nella lista?",
+          "memorizzazione": {
+            "elementi": [
+              "Biscotto",
+              "Televisore",
+              "Treno",
+              "Trota"
+            ],
+            "secondi": 14
+          },
+          "opzioniRisposta": [
+            "Pizzaiolo",
+            "Abete",
+            "Trota",
+            "Corsa"
+          ],
+          "rispostaCorretta": "Trota",
+          "aiuti": [
+            "Nessun problema! Prova a ripetere la lista dall'inizio.",
+            "Ancora un passo. Era la quarta parola della lista."
+          ],
+          "chiave": "2b730e29",
+          "risposte": []
+        },
+        {
+          "area": "ATTENZIONE",
+          "tipo": "CONFRONTO_CODICI",
+          "livelloDifficolta": 2,
+          "quesito": "Quale codice è uguale?",
+          "stimolo": "7 6 7 3",
+          "opzioniRisposta": [
+            "7 6 7 3",
+            "7 6 7 8",
+            "5 6 7 3",
+            "7 6 2 3"
+          ],
+          "rispostaCorretta": "7 6 7 3",
+          "aiuti": [
+            "Va tutto bene. Confronta un carattere alla volta.",
+            "Ci sei quasi! I codici sbagliati hanno un solo carattere diverso."
+          ],
+          "chiave": "3273485a",
+          "risposte": []
+        }
+      ]
+    },
+    {
+      "_id": {
+        "$oid": "665000000000000000000408"
+      },
+      "paziente": {
+        "$oid": "665000000000000000000005"
+      },
+      "piano": {
+        "$oid": "665000000000000000000101"
+      },
+      "data": {
+        "$date": "2026-12-01T10:00:00Z"
+      },
+      "stato": "COMPLETATA",
+      "punteggio": 90,
+      "livelloDifficolta": 2,
+      "esercizi": [
+        {
+          "area": "LINGUAGGIO",
+          "tipo": "SINONIMO",
+          "livelloDifficolta": 2,
+          "quesito": "Quale parola ha lo stesso significato?",
+          "stimolo": "TERMINARE",
+          "opzioniRisposta": [
+            "Perdere",
+            "Rispondere",
+            "Ricevere",
+            "Finire"
+          ],
+          "rispostaCorretta": "Finire",
+          "aiuti": [
+            "Nessun problema! Prova a usare «terminare» in una frase.",
+            "Va tutto bene. Ha un significato vicino a «concludere»."
+          ],
+          "chiave": "d04f21f8",
+          "risposte": [
+            {
+              "rispostaData": "Finire",
+              "corretta": true,
+              "livelloAiuto": 0,
+              "confermata": true,
+              "dataOra": "2026-12-01T10:01:00.000Z"
+            }
+          ]
+        },
+        {
+          "area": "MEMORIA",
+          "tipo": "ABBINAMENTO_COPPIE",
+          "livelloDifficolta": 2,
+          "quesito": "Cosa aveva Davide?",
+          "memorizzazione": {
+            "elementi": [
+              "Davide – pentola",
+              "Enrico – coperta"
+            ],
+            "secondi": 14
+          },
+          "opzioniRisposta": [
+            "Pentola",
+            "Annaffiatoio",
+            "Coperta",
+            "Orologio"
+          ],
+          "rispostaCorretta": "Pentola",
+          "aiuti": [
+            "Un piccolo indizio. Ripensa a chi aveva ciascun oggetto.",
+            "Stai andando bene. Era una cosa che si usa per cuocere la pasta."
+          ],
+          "chiave": "9a571119",
+          "risposte": [
+            {
+              "rispostaData": "Pentola",
+              "corretta": true,
+              "livelloAiuto": 0,
+              "confermata": true,
+              "dataOra": "2026-12-01T10:02:00.000Z"
+            }
+          ]
+        },
+        {
+          "area": "ATTENZIONE",
+          "tipo": "GIORNI_E_MESI",
+          "livelloDifficolta": 2,
+          "quesito": "Che mese viene dopo?",
+          "stimolo": "Questo mese è dicembre.",
+          "opzioniRisposta": [
+            "Gennaio",
+            "Febbraio",
+            "Marzo",
+            "Dicembre"
+          ],
+          "rispostaCorretta": "Gennaio",
+          "aiuti": [
+            "Nessun problema! Conta un mese alla volta.",
+            "Ci sei quasi! La risposta non è Febbraio."
+          ],
+          "chiave": "71ddca28",
+          "risposte": [
+            {
+              "rispostaData": "Gennaio",
+              "corretta": true,
+              "livelloAiuto": 0,
+              "confermata": true,
+              "dataOra": "2026-12-01T10:03:00.000Z"
+            }
+          ]
+        },
+        {
+          "area": "MEMORIA",
+          "tipo": "PAROLA_ASSENTE",
+          "livelloDifficolta": 2,
+          "quesito": "Quale parola non era nella lista?",
+          "memorizzazione": {
+            "elementi": [
+              "Forno",
+              "Aranciata",
+              "Vigile",
+              "Bosco"
+            ],
+            "secondi": 14
+          },
+          "opzioniRisposta": [
+            "Scimmia",
+            "Forno",
+            "Bosco",
+            "Aranciata"
+          ],
+          "rispostaCorretta": "Scimmia",
+          "aiuti": [
+            "Con calma, c'è tempo. Ripensa a tutte le parole della lista.",
+            "Va tutto bene. «Forno» era la prima parola della lista."
+          ],
+          "chiave": "35a5d22f",
+          "risposte": [
+            {
+              "rispostaData": "Scimmia",
+              "corretta": true,
+              "livelloAiuto": 0,
+              "confermata": true,
+              "dataOra": "2026-12-01T10:04:00.000Z"
+            }
+          ]
+        },
+        {
+          "area": "ATTENZIONE",
+          "tipo": "SEQUENZA_NUMERICA",
+          "livelloDifficolta": 2,
+          "quesito": "Quale numero viene dopo?",
+          "stimolo": "5, 8, 11, 14, ?",
+          "opzioniRisposta": [
+            "14",
+            "16",
+            "17",
+            "20"
+          ],
+          "rispostaCorretta": "17",
+          "aiuti": [
+            "Nessun problema! Guarda di quanto cambia ogni numero.",
+            "Riproviamo con calma. Ogni numero aumenta di 3."
+          ],
+          "chiave": "df8a3c3f",
+          "risposte": [
+            {
+              "rispostaData": "14",
+              "corretta": false,
+              "livelloAiuto": 0,
+              "confermata": true,
+              "dataOra": "2026-12-01T10:05:00.000Z"
+            },
+            {
+              "rispostaData": "17",
+              "corretta": true,
+              "livelloAiuto": 1,
+              "confermata": true,
+              "dataOra": "2026-12-01T10:05:15.000Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
