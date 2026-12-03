@@ -19,11 +19,7 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar";
-import {
-  voceAttiva,
-  type IconaMenu,
-  type VoceMenu,
-} from "@/lib/navigazione";
+import { voceAttiva, type IconaMenu, type VoceMenu } from "@/lib/navigazione";
 import { cn } from "@/lib/utils";
 
 const ICONE_MENU: Record<IconaMenu, ComponentType<SVGProps<SVGSVGElement>>> = {
@@ -86,7 +82,9 @@ export function NavigazionePrincipale({
                 }
               >
                 <Icona aria-hidden="true" />
-                <span className="group-data-[collapsible=icon]:hidden">{voce.titolo}</span>
+                <span className="group-data-[collapsible=icon]:hidden">
+                  {voce.titolo}
+                </span>
               </SidebarMenuButton>
             </SidebarMenuItem>
           );

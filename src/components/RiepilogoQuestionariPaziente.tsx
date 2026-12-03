@@ -5,11 +5,17 @@ import { useEffect, useId, useState } from "react";
 import { ClipboardList, Plus } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { ETICHETTE_STATO_QUESTIONARIO, STATI_QUESTIONARIO, type RiepilogoQuestionario } from "@/lib/questionario";
+import {
+  ETICHETTE_STATO_QUESTIONARIO,
+  STATI_QUESTIONARIO,
+  type RiepilogoQuestionario,
+} from "@/lib/questionario";
 
 type Conteggi = Record<(typeof STATI_QUESTIONARIO)[number], number>;
 
-function contaPerStato(questionari: readonly RiepilogoQuestionario[]): Conteggi {
+function contaPerStato(
+  questionari: readonly RiepilogoQuestionario[],
+): Conteggi {
   const conteggi: Conteggi = { CREATO: 0, DA_COMPLETARE: 0, COMPLETATO: 0 };
   for (const questionario of questionari) conteggi[questionario.stato]++;
   return conteggi;
@@ -28,19 +34,33 @@ type RiepilogoQuestionariPazienteProps = {
 // RF_MD_9) e a quello alimentare (RF_NT_3): pulsante di creazione e numero di questionari per
 // stato, aggiornato a ogni apertura della scheda. Se il paziente non è associato l'API risponde
 // 403 e il riquadro non compare.
-export function RiepilogoQuestionariPaziente({ endpointApi, percorsoQuestionari, titolo, etichettaCrea }: RiepilogoQuestionariPazienteProps) {
+export function RiepilogoQuestionariPaziente({
+  endpointApi,
+  percorsoQuestionari,
+  titolo,
+  etichettaCrea,
+}: RiepilogoQuestionariPazienteProps) {
   const idTitolo = useId();
-  const [conteggi, setConteggi] = useState<Conteggi | null | undefined>(undefined);
+  const [conteggi, setConteggi] = useState<Conteggi | null | undefined>(
+    undefined,
+  );
 
   useEffect(() => {
     const controller = new AbortController();
     fetch(endpointApi, { cache: "no-store", signal: controller.signal })
       .then(async (risposta) => {
-        const dati = (await risposta.json().catch(() => ({}))) as { questionari?: RiepilogoQuestionario[] };
-        setConteggi(risposta.ok && Array.isArray(dati.questionari) ? contaPerStato(dati.questionari) : null);
+        const dati = (await risposta.json().catch(() => ({}))) as {
+          questionari?: RiepilogoQuestionario[];
+        };
+        setConteggi(
+          risposta.ok && Array.isArray(dati.questionari)
+            ? contaPerStato(dati.questionari)
+            : null,
+        );
       })
       .catch((errore: unknown) => {
-        if (!(errore instanceof DOMException && errore.name === "AbortError")) setConteggi(null);
+        if (!(errore instanceof DOMException && errore.name === "AbortError"))
+          setConteggi(null);
       });
     return () => controller.abort();
   }, [endpointApi]);
@@ -61,7 +81,8 @@ export function RiepilogoQuestionariPaziente({ endpointApi, percorsoQuestionari,
             {titolo}
           </h2>
           <p className="text-sm text-muted-foreground">
-            Crea il questionario, invialo al tutore o al paziente e seguine lo stato.
+            Crea il questionario, invialo al tutore o al paziente e seguine lo
+            stato.
           </p>
         </div>
       </div>
@@ -71,7 +92,10 @@ export function RiepilogoQuestionariPaziente({ endpointApi, percorsoQuestionari,
       ) : (
         <ul aria-label="Stato dei questionari" className="flex flex-wrap gap-2">
           {STATI_QUESTIONARIO.map((stato) => (
-            <li key={stato} className="rounded-full bg-secondary px-3 py-1 text-sm font-medium text-secondary-foreground">
+            <li
+              key={stato}
+              className="rounded-full bg-secondary px-3 py-1 text-sm font-medium text-secondary-foreground"
+            >
               {ETICHETTE_STATO_QUESTIONARIO[stato]}: {conteggi[stato]}
             </li>
           ))}
@@ -79,13 +103,19 @@ export function RiepilogoQuestionariPaziente({ endpointApi, percorsoQuestionari,
       )}
 
       <div className="flex flex-wrap gap-3">
-        <Link href={`${percorsoQuestionari}/nuovo`} className={buttonVariants({ className: "h-11 px-4 text-base" })}>
+        <Link
+          href={`${percorsoQuestionari}/nuovo`}
+          className={buttonVariants({ className: "h-11 px-4 text-base" })}
+        >
           <Plus aria-hidden="true" />
           {etichettaCrea}
         </Link>
         <Link
           href={percorsoQuestionari}
-          className={buttonVariants({ variant: "outline", className: "h-11 px-4 text-base" })}
+          className={buttonVariants({
+            variant: "outline",
+            className: "h-11 px-4 text-base",
+          })}
         >
           Vedi e invia i questionari
         </Link>

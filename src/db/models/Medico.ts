@@ -9,4 +9,5 @@ const medicoSchema = new Schema({
 export type Medico = Utente & InferSchemaType<typeof medicoSchema>;
 
 export const Medico =
-  (models.Medico as Model<Medico>) ?? Utente.discriminator<Medico>("Medico", medicoSchema, "MEDICO");
+  (models.Medico as Model<Medico>) ??
+  Utente.discriminator<Medico>("Medico", medicoSchema, "MEDICO");

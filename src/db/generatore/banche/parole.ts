@@ -21,6 +21,9 @@ type Gruppo = {
   parole: readonly [readonly string[], readonly string[], readonly string[]];
 };
 
+// Formato compatto, una fascia di familiarità per riga: Prettier metterebbe una parola per
+// riga, rendendo la banca illeggibile e gonfiando i duplicati rilevati da SonarCloud.
+// prettier-ignore
 const GRUPPI: readonly Gruppo[] = [
   // Animali
   { categoria: "ANIMALI_DELLA_FATTORIA", parole: [
@@ -204,7 +207,10 @@ const GRUPPI: readonly Gruppo[] = [
 
 /** Unisce le parole ripetute in più gruppi: tutte le categorie, familiarità più comune. */
 function costruisciParole(gruppi: readonly Gruppo[]): Parola[] {
-  const perParola = new Map<string, { categorie: Set<IdCategoria>; familiarita: Familiarita }>();
+  const perParola = new Map<
+    string,
+    { categorie: Set<IdCategoria>; familiarita: Familiarita }
+  >();
   for (const { categoria, parole } of gruppi) {
     parole.forEach((elenco, indice) => {
       const familiarita = (indice + 1) as Familiarita;
@@ -212,9 +218,15 @@ function costruisciParole(gruppi: readonly Gruppo[]): Parola[] {
         const voce = perParola.get(parola);
         if (voce) {
           voce.categorie.add(categoria);
-          voce.familiarita = Math.min(voce.familiarita, familiarita) as Familiarita;
+          voce.familiarita = Math.min(
+            voce.familiarita,
+            familiarita,
+          ) as Familiarita;
         } else {
-          perParola.set(parola, { categorie: new Set([categoria]), familiarita });
+          perParola.set(parola, {
+            categorie: new Set([categoria]),
+            familiarita,
+          });
         }
       }
     });

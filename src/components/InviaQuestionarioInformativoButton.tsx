@@ -19,5 +19,11 @@ export function InviaQuestionarioInformativoButton({
   onInviato,
 }: InviaQuestionarioInformativoButtonProps) {
   const endpoint = `/api/doctor/patients/${encodeURIComponent(pazienteId)}/questionnaires/${encodeURIComponent(questionarioId)}/send`;
-  return <InviaQuestionarioButton endpointInvio={endpoint} destinatari={destinatari} onInviato={onInviato} />;
+  return (
+    <InviaQuestionarioButton
+      endpointInvio={endpoint}
+      destinatari={destinatari}
+      onInviato={onInviato}
+    />
+  );
 }

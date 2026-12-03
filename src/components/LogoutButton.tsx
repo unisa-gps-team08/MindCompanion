@@ -23,7 +23,9 @@ export function LogoutButton() {
       }
       router.push("/login");
     } catch {
-      setErrore("Servizio non raggiungibile, controlla la connessione e riprova.");
+      setErrore(
+        "Servizio non raggiungibile, controlla la connessione e riprova.",
+      );
     } finally {
       setInCorso(false);
     }

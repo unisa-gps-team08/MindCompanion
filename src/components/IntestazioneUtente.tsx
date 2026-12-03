@@ -1,11 +1,21 @@
 import { BadgeRuolo } from "@/components/BadgeRuolo";
 import { isRuoloModificabile } from "@/lib/validazioneModificaUtente";
 
-type IntestazioneUtenteProps = { nome: string; cognome: string; email: string; ruolo: string };
+type IntestazioneUtenteProps = {
+  nome: string;
+  cognome: string;
+  email: string;
+  ruolo: string;
+};
 
 // Scheda dell'utente in modifica (SC_AD_2: "il sistema mostra la scheda di Antonio"):
 // iniziali, nome e ruolo, così l'amministratore vede subito chi sta modificando.
-export function IntestazioneUtente({ nome, cognome, email, ruolo }: IntestazioneUtenteProps) {
+export function IntestazioneUtente({
+  nome,
+  cognome,
+  email,
+  ruolo,
+}: IntestazioneUtenteProps) {
   const iniziali = `${nome.charAt(0)}${cognome.charAt(0)}`.toUpperCase();
 
   return (
@@ -21,7 +31,9 @@ export function IntestazioneUtente({ nome, cognome, email, ruolo }: Intestazione
           {nome} {cognome}
         </p>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-base text-muted-foreground">
-          {isRuoloModificabile(ruolo) && <BadgeRuolo ruolo={ruolo} className="text-sm" />}
+          {isRuoloModificabile(ruolo) && (
+            <BadgeRuolo ruolo={ruolo} className="text-sm" />
+          )}
           <span className="truncate">{email}</span>
         </div>
       </div>

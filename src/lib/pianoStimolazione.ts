@@ -32,25 +32,33 @@ export type PianoStimolazioneDettaglio = {
 };
 
 /** Errori per campo: le chiavi sono i nomi dei parametri. */
-export type ErroriParametriPiano = Partial<Record<keyof ParametriPiano, string>>;
+export type ErroriParametriPiano = Partial<
+  Record<keyof ParametriPiano, string>
+>;
 
 export type EsitoValidazioneParametriPiano =
   | { valido: true; valori: ParametriPiano }
   | { valido: false; errori: ErroriParametriPiano };
 
 function isOggetto(valore: unknown): valore is Record<string, unknown> {
-  return typeof valore === "object" && valore !== null && !Array.isArray(valore);
+  return (
+    typeof valore === "object" && valore !== null && !Array.isArray(valore)
+  );
 }
 
-type EsitoNumero = { ok: true; valore: number } | { ok: false; errore: "vuoto" | "non_intero" };
+type EsitoNumero =
+  { ok: true; valore: number } | { ok: false; errore: "vuoto" | "non_intero" };
 
 /** Accetta un numero intero o una stringa di sole cifre (valore di un campo del form). */
 function leggiIntero(valore: unknown): EsitoNumero {
-  if (valore === undefined || valore === null) return { ok: false, errore: "vuoto" };
+  if (valore === undefined || valore === null)
+    return { ok: false, errore: "vuoto" };
   if (typeof valore === "string") {
     const pulito = valore.trim();
     if (pulito === "") return { ok: false, errore: "vuoto" };
-    return /^\d+$/.test(pulito) ? { ok: true, valore: Number(pulito) } : { ok: false, errore: "non_intero" };
+    return /^\d+$/.test(pulito)
+      ? { ok: true, valore: Number(pulito) }
+      : { ok: false, errore: "non_intero" };
   }
   return typeof valore === "number" && Number.isInteger(valore)
     ? { ok: true, valore }
@@ -64,8 +72,10 @@ function validaIntero(
   nome: { vuoto: string; nonIntero: string; fuoriIntervallo: string },
 ): { valore: number } | { errore: string } {
   const letto = leggiIntero(valore);
-  if (!letto.ok) return { errore: letto.errore === "vuoto" ? nome.vuoto : nome.nonIntero };
-  if (letto.valore < minimo || letto.valore > massimo) return { errore: nome.fuoriIntervallo };
+  if (!letto.ok)
+    return { errore: letto.errore === "vuoto" ? nome.vuoto : nome.nonIntero };
+  if (letto.valore < minimo || letto.valore > massimo)
+    return { errore: nome.fuoriIntervallo };
   return { valore: letto.valore };
 }
 
@@ -74,24 +84,43 @@ function validaIntero(
  * numero di esercizi per sessione intero da 5 a 20. Ripete i controlli del form: il server non
  * si fida del client.
  */
-export function validaParametriPiano(dati: unknown): EsitoValidazioneParametriPiano {
+export function validaParametriPiano(
+  dati: unknown,
+): EsitoValidazioneParametriPiano {
   const campi = isOggetto(dati) ? dati : {};
   const errori: ErroriParametriPiano = {};
 
-  const livello = validaIntero(campi.livelloDifficolta, LIVELLO_MIN, LIVELLO_MAX, {
-    vuoto: "Inserisci il livello di difficoltà.",
-    nonIntero: "Il livello di difficoltà deve essere un numero intero.",
-    fuoriIntervallo: `Il livello di difficoltà deve essere compreso tra ${LIVELLO_MIN} e ${LIVELLO_MAX}.`,
-  });
-  const esercizi = validaIntero(campi.numeroEsercizi, ESERCIZI_MIN, ESERCIZI_MAX, {
-    vuoto: "Inserisci il numero di esercizi.",
-    nonIntero: "Il numero di esercizi deve essere un numero intero.",
-    fuoriIntervallo: `Il numero di esercizi deve essere compreso tra ${ESERCIZI_MIN} e ${ESERCIZI_MAX}.`,
-  });
+  const livello = validaIntero(
+    campi.livelloDifficolta,
+    LIVELLO_MIN,
+    LIVELLO_MAX,
+    {
+      vuoto: "Inserisci il livello di difficoltà.",
+      nonIntero: "Il livello di difficoltà deve essere un numero intero.",
+      fuoriIntervallo: `Il livello di difficoltà deve essere compreso tra ${LIVELLO_MIN} e ${LIVELLO_MAX}.`,
+    },
+  );
+  const esercizi = validaIntero(
+    campi.numeroEsercizi,
+    ESERCIZI_MIN,
+    ESERCIZI_MAX,
+    {
+      vuoto: "Inserisci il numero di esercizi.",
+      nonIntero: "Il numero di esercizi deve essere un numero intero.",
+      fuoriIntervallo: `Il numero di esercizi deve essere compreso tra ${ESERCIZI_MIN} e ${ESERCIZI_MAX}.`,
+    },
+  );
 
   if ("errore" in livello) errori.livelloDifficolta = livello.errore;
   if ("errore" in esercizi) errori.numeroEsercizi = esercizi.errore;
-  if ("errore" in livello || "errore" in esercizi) return { valido: false, errori };
+  if ("errore" in livello || "errore" in esercizi)
+    return { valido: false, errori };
 
-  return { valido: true, valori: { livelloDifficolta: livello.valore, numeroEsercizi: esercizi.valore } };
+  return {
+    valido: true,
+    valori: {
+      livelloDifficolta: livello.valore,
+      numeroEsercizi: esercizi.valore,
+    },
+  };
 }

@@ -24,12 +24,18 @@ type DatiPaziente = {
 
 type DatiFigura = Omit<FiguraDisponibile, "id"> & { _id: Types.ObjectId };
 
-const pazienteNonTrovato = () => Response.json({ errore: "Paziente non trovato." }, { status: 404 });
+const pazienteNonTrovato = () =>
+  Response.json({ errore: "Paziente non trovato." }, { status: 404 });
 const servizioNonDisponibile = () =>
-  Response.json({ errore: "Servizio non disponibile, riprova più tardi." }, { status: 503 });
+  Response.json(
+    { errore: "Servizio non disponibile, riprova più tardi." },
+    { status: 503 },
+  );
 
 /** Legge le associazioni attuali del paziente (solo dati anagrafici), oppure null se non esiste. */
-async function leggiAssociazioni(id: string): Promise<AssociazioniPazienteAttuali | null> {
+async function leggiAssociazioni(
+  id: string,
+): Promise<AssociazioniPazienteAttuali | null> {
   const paziente = await Paziente.findById(id)
     .select("nome cognome medico nutrizionista tutori")
     .lean<DatiPaziente>();
@@ -40,7 +46,9 @@ async function leggiAssociazioni(id: string): Promise<AssociazioniPazienteAttual
     nomePaziente: paziente.nome,
     cognomePaziente: paziente.cognome,
     medicoId: paziente.medico ? String(paziente.medico) : null,
-    nutrizionistaId: paziente.nutrizionista ? String(paziente.nutrizionista) : null,
+    nutrizionistaId: paziente.nutrizionista
+      ? String(paziente.nutrizionista)
+      : null,
     tutoriIds: (paziente.tutori ?? []).map(String),
   };
 }
@@ -62,7 +70,9 @@ export async function GET(_request: Request, { params }: ContestoRoute) {
       .select("nome cognome codiceFiscale email ruolo")
       .sort({ cognome: 1, nome: 1 })
       .lean<DatiFigura[]>();
-    const utentiDisponibili: FiguraDisponibile[] = figure.map(({ _id, ...dati }) => ({ id: String(_id), ...dati }));
+    const utentiDisponibili: FiguraDisponibile[] = figure.map(
+      ({ _id, ...dati }) => ({ id: String(_id), ...dati }),
+    );
 
     return Response.json({ associazioni, utentiDisponibili });
   } catch {
@@ -80,8 +90,11 @@ export async function PUT(request: Request, { params }: ContestoRoute) {
   const { id } = await params;
   if (!isIdValido(id)) return pazienteNonTrovato();
 
-  const esito = validaRichiestaAssociazione(await request.json().catch(() => null));
-  if (!esito.valido) return Response.json({ errore: esito.errore }, { status: 400 });
+  const esito = validaRichiestaAssociazione(
+    await request.json().catch(() => null),
+  );
+  if (!esito.valido)
+    return Response.json({ errore: esito.errore }, { status: 400 });
   const { richiesta } = esito;
 
   try {
@@ -90,16 +103,34 @@ export async function PUT(request: Request, { params }: ContestoRoute) {
 
     let aggiornamento: Record<string, Types.ObjectId | Types.ObjectId[]>;
     if (richiesta.ruoloFigura === "TUTORE") {
-      const trovati = await Utente.countDocuments({ _id: { $in: richiesta.tutoriIds }, ruolo: "TUTORE" });
+      const trovati = await Utente.countDocuments({
+        _id: { $in: richiesta.tutoriIds },
+        ruolo: "TUTORE",
+      });
       if (trovati !== richiesta.tutoriIds.length) {
-        return Response.json({ errore: "Uno o più utenti selezionati non sono tutori." }, { status: 400 });
-      }
-      aggiornamento = { tutori: richiesta.tutoriIds.map((tutoreId) => new Types.ObjectId(tutoreId)) };
-    } else {
-      const campo = richiesta.ruoloFigura === "MEDICO" ? "medico" : "nutrizionista";
-      if (!(await Utente.exists({ _id: richiesta.nuovoIdFigura, ruolo: richiesta.ruoloFigura }))) {
         return Response.json(
-          { errore: `L'utente selezionato non esiste o non ha il ruolo ${richiesta.ruoloFigura}.` },
+          { errore: "Uno o più utenti selezionati non sono tutori." },
+          { status: 400 },
+        );
+      }
+      aggiornamento = {
+        tutori: richiesta.tutoriIds.map(
+          (tutoreId) => new Types.ObjectId(tutoreId),
+        ),
+      };
+    } else {
+      const campo =
+        richiesta.ruoloFigura === "MEDICO" ? "medico" : "nutrizionista";
+      if (
+        !(await Utente.exists({
+          _id: richiesta.nuovoIdFigura,
+          ruolo: richiesta.ruoloFigura,
+        }))
+      ) {
+        return Response.json(
+          {
+            errore: `L'utente selezionato non esiste o non ha il ruolo ${richiesta.ruoloFigura}.`,
+          },
           { status: 400 },
         );
       }
@@ -109,7 +140,10 @@ export async function PUT(request: Request, { params }: ContestoRoute) {
     // Un solo documento: l'aggiornamento è atomico, senza transazione (il MongoDB locale non è un replica set).
     await Paziente.updateOne({ _id: id }, { $set: aggiornamento });
 
-    return Response.json({ messaggio: "Associazione aggiornata con successo.", associazioni: await leggiAssociazioni(id) });
+    return Response.json({
+      messaggio: "Associazione aggiornata con successo.",
+      associazioni: await leggiAssociazioni(id),
+    });
   } catch {
     return servizioNonDisponibile();
   }
@@ -126,8 +160,12 @@ export async function DELETE(request: Request, { params }: ContestoRoute) {
   if (!isIdValido(id)) return pazienteNonTrovato();
 
   const parametri = new URL(request.url).searchParams;
-  const esito = validaRimozioneAssociazione(parametri.get("ruoloFigura"), parametri.get("tutoreId"));
-  if (!esito.valido) return Response.json({ errore: esito.errore }, { status: 400 });
+  const esito = validaRimozioneAssociazione(
+    parametri.get("ruoloFigura"),
+    parametri.get("tutoreId"),
+  );
+  if (!esito.valido)
+    return Response.json({ errore: esito.errore }, { status: 400 });
   const { richiesta } = esito;
 
   try {
@@ -139,9 +177,15 @@ export async function DELETE(request: Request, { params }: ContestoRoute) {
     let rimossa;
     if (richiesta.ruoloFigura === "TUTORE") {
       const tutoreId = new Types.ObjectId(richiesta.tutoreId);
-      rimossa = await Paziente.updateOne({ _id: id, tutori: tutoreId }, { $pull: { tutori: tutoreId } });
+      rimossa = await Paziente.updateOne(
+        { _id: id, tutori: tutoreId },
+        { $pull: { tutori: tutoreId } },
+      );
     } else if (richiesta.ruoloFigura === "MEDICO") {
-      rimossa = await Paziente.updateOne({ _id: id, medico: { $ne: null } }, { $set: { medico: null } });
+      rimossa = await Paziente.updateOne(
+        { _id: id, medico: { $ne: null } },
+        { $set: { medico: null } },
+      );
     } else {
       rimossa = await Paziente.updateOne(
         { _id: id, nutrizionista: { $ne: null } },

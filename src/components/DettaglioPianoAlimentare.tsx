@@ -25,14 +25,24 @@ const ID_PANNELLO = "pannello-giorno-piano";
 const FORMATO_DATA = new Intl.DateTimeFormat("it-IT", { dateStyle: "long" });
 // getDay() parte dalla domenica: questo ordine porta l'indice sui giorni del piano.
 const GIORNO_DA_INDICE: readonly GiornoSettimana[] = [
-  "DOMENICA", "LUNEDI", "MARTEDI", "MERCOLEDI", "GIOVEDI", "VENERDI", "SABATO",
+  "DOMENICA",
+  "LUNEDI",
+  "MARTEDI",
+  "MERCOLEDI",
+  "GIOVEDI",
+  "VENERDI",
+  "SABATO",
 ];
 
 /** Si apre su oggi se oggi ha pasti, altrimenti sul primo giorno con almeno un pasto. */
-function giornoIniziale(pastiPerGiorno: Record<GiornoSettimana, number>): GiornoSettimana {
+function giornoIniziale(
+  pastiPerGiorno: Record<GiornoSettimana, number>,
+): GiornoSettimana {
   const oggi = GIORNO_DA_INDICE[new Date().getDay()];
   if (pastiPerGiorno[oggi] > 0) return oggi;
-  return GIORNI_SETTIMANA.find((giorno) => pastiPerGiorno[giorno] > 0) ?? "LUNEDI";
+  return (
+    GIORNI_SETTIMANA.find((giorno) => pastiPerGiorno[giorno] > 0) ?? "LUNEDI"
+  );
 }
 
 type DettaglioPianoAlimentareProps = {
@@ -46,20 +56,33 @@ type DettaglioPianoAlimentareProps = {
 
 // Contenuto di VisualizzaPianoAlimentarePage (RF_NT_7, RF_PZ_3, RF_TT_1): vista giornaliera o
 // settimanale dello stesso piano, raccomandazioni e azioni del nutrizionista.
-export function DettaglioPianoAlimentare({ piano, mostraAzioni, pazienteId, percorsoScheda }: DettaglioPianoAlimentareProps) {
+export function DettaglioPianoAlimentare({
+  piano,
+  mostraAzioni,
+  pazienteId,
+  percorsoScheda,
+}: DettaglioPianoAlimentareProps) {
   const pastiPerChiave = useMemo(
-    () => new Map<string, PastoInserito>(piano.pasti.map((p) => [chiavePasto(p.giorno, p.tipo), p])),
+    () =>
+      new Map<string, PastoInserito>(
+        piano.pasti.map((p) => [chiavePasto(p.giorno, p.tipo), p]),
+      ),
     [piano.pasti],
   );
   const pastiPerGiorno = useMemo(
     () =>
       Object.fromEntries(
-        GIORNI_SETTIMANA.map((g) => [g, piano.pasti.filter((p) => p.giorno === g).length]),
+        GIORNI_SETTIMANA.map((g) => [
+          g,
+          piano.pasti.filter((p) => p.giorno === g).length,
+        ]),
       ) as Record<GiornoSettimana, number>,
     [piano.pasti],
   );
   const [vista, setVista] = useState<Vista>("giornaliera");
-  const [giorno, setGiorno] = useState<GiornoSettimana>(() => giornoIniziale(pastiPerGiorno));
+  const [giorno, setGiorno] = useState<GiornoSettimana>(() =>
+    giornoIniziale(pastiPerGiorno),
+  );
 
   return (
     <div className="flex flex-col gap-6">
@@ -71,16 +94,29 @@ export function DettaglioPianoAlimentare({ piano, mostraAzioni, pazienteId, perc
         </p>
         {mostraAzioni && pazienteId && percorsoScheda && (
           <div className="flex gap-2">
-            <Link href={`${percorsoScheda}/piano-alimentare/modifica`} className={buttonVariants({ variant: "outline", className: "h-11 px-4 text-base" })}>
+            <Link
+              href={`${percorsoScheda}/piano-alimentare/modifica`}
+              className={buttonVariants({
+                variant: "outline",
+                className: "h-11 px-4 text-base",
+              })}
+            >
               <Pencil aria-hidden="true" />
               Modifica
             </Link>
-            <EliminaPianoAlimentareButton pazienteId={pazienteId} percorsoScheda={percorsoScheda} />
+            <EliminaPianoAlimentareButton
+              pazienteId={pazienteId}
+              percorsoScheda={percorsoScheda}
+            />
           </div>
         )}
       </div>
 
-      <div role="group" aria-label="Vista del piano" className="flex w-fit gap-1 rounded-lg bg-muted p-1">
+      <div
+        role="group"
+        aria-label="Vista del piano"
+        className="flex w-fit gap-1 rounded-lg bg-muted p-1"
+      >
         {(["giornaliera", "settimanale"] as const).map((valore) => (
           <Button
             key={valore}
@@ -90,7 +126,9 @@ export function DettaglioPianoAlimentare({ piano, mostraAzioni, pazienteId, perc
             className="h-11 px-4 text-[1em]"
             onClick={() => setVista(valore)}
           >
-            {valore === "giornaliera" ? "Vista giornaliera" : "Vista settimanale"}
+            {valore === "giornaliera"
+              ? "Vista giornaliera"
+              : "Vista settimanale"}
           </Button>
         ))}
       </div>
@@ -103,7 +141,12 @@ export function DettaglioPianoAlimentare({ piano, mostraAzioni, pazienteId, perc
             pastiPerGiorno={pastiPerGiorno}
             onSeleziona={setGiorno}
           />
-          <div id={ID_PANNELLO} role="tabpanel" aria-labelledby={idScheda(giorno)} className="grid gap-4 md:grid-cols-2">
+          <div
+            id={ID_PANNELLO}
+            role="tabpanel"
+            aria-labelledby={idScheda(giorno)}
+            className="grid gap-4 md:grid-cols-2"
+          >
             {TIPI_PASTO.map((tipo) => (
               <PastoLettura
                 key={tipo}
@@ -117,8 +160,14 @@ export function DettaglioPianoAlimentare({ piano, mostraAzioni, pazienteId, perc
         <VistaSettimanalePiano pastiPerChiave={pastiPerChiave} />
       )}
 
-      <section aria-labelledby="titolo-raccomandazioni-piano" className="grid gap-4 md:grid-cols-2">
-        <h2 id="titolo-raccomandazioni-piano" className="text-xl font-semibold md:col-span-2">
+      <section
+        aria-labelledby="titolo-raccomandazioni-piano"
+        className="grid gap-4 md:grid-cols-2"
+      >
+        <h2
+          id="titolo-raccomandazioni-piano"
+          className="text-xl font-semibold md:col-span-2"
+        >
           Raccomandazioni
         </h2>
         {(
@@ -127,9 +176,16 @@ export function DettaglioPianoAlimentare({ piano, mostraAzioni, pazienteId, perc
             ["Raccomandazioni nutrizionali", piano.raccomandazioniNutrizionali],
           ] as const
         ).map(([titolo, testo]) => (
-          <article key={titolo} className="flex flex-col gap-2 rounded-xl border bg-card p-4">
+          <article
+            key={titolo}
+            className="flex flex-col gap-2 rounded-xl border bg-card p-4"
+          >
             <h3 className="text-lg font-semibold">{titolo}</h3>
-            <p className={testo ? "whitespace-pre-line" : "text-muted-foreground"}>
+            <p
+              className={
+                testo ? "whitespace-pre-line" : "text-muted-foreground"
+              }
+            >
               {testo ?? "Nessuna raccomandazione."}
             </p>
           </article>

@@ -20,7 +20,8 @@ async function ContenutoModifica({ params }: ParametriPagina) {
       <div className="flex flex-col gap-2">
         <h1 className="text-2xl font-semibold">Modifica piano alimentare</h1>
         <p className="text-lg text-muted-foreground">
-          Aggiorna pasti e raccomandazioni: si salvano solo i pasti con almeno un alimento.
+          Aggiorna pasti e raccomandazioni: si salvano solo i pasti con almeno
+          un alimento.
         </p>
       </div>
       <ModificaPianoAlimentarePage pazienteId={id} />
@@ -30,7 +31,9 @@ async function ContenutoModifica({ params }: ParametriPagina) {
 
 // Pagina di ModificaPianoAlimentare (RF_NT_4, SC_NT_3). Il proxy riserva l'area al
 // nutrizionista; l'API verifica l'associazione con il paziente prima di leggere e salvare.
-export default function ModificaPianoAlimentareNutrizionistaPage({ params }: ParametriPagina) {
+export default function ModificaPianoAlimentareNutrizionistaPage({
+  params,
+}: ParametriPagina) {
   return (
     <section className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6">
       <Suspense fallback={<Skeleton className="h-40 w-full rounded-xl" />}>

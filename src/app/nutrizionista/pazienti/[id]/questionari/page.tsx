@@ -16,7 +16,10 @@ export default function QuestionariAlimentariPage(props: ParametriPagina) {
       descrizione="Crea il questionario e invialo a un tutore del paziente o, se non ha tutori, al paziente."
       percorsoBaseScheda="/nutrizionista/pazienti"
       elenco={(pazienteId, appenaCreato) => (
-        <ElencoQuestionariAlimentari pazienteId={pazienteId} appenaCreato={appenaCreato} />
+        <ElencoQuestionariAlimentari
+          pazienteId={pazienteId}
+          appenaCreato={appenaCreato}
+        />
       )}
     />
   );

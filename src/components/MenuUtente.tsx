@@ -3,8 +3,14 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { ChevronsUpDownIcon, CircleX } from "lucide-react";
-import { AvatarUtente, PannelloMenuUtente } from "@/components/PannelloMenuUtente";
-import { DropdownMenu, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import {
+  AvatarUtente,
+  PannelloMenuUtente,
+} from "@/components/PannelloMenuUtente";
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import {
   SidebarMenu,
   SidebarMenuButton,

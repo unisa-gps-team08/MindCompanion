@@ -3,26 +3,26 @@
 Questa cartella definisce la struttura del database e i dati fittizi comuni a
 tutto il team. È versionata su Git: chi la modifica la condivide con tutti.
 
-| Percorso | Contenuto |
-| --- | --- |
-| `schema/<collezione>.json` | Validatore `$jsonSchema` e indici di una collezione. |
-| `seed/<collezione>.json` | Documenti fittizi della collezione, in Extended JSON (`{"$oid": …}`, `{"$date": …}`). |
-| `applica.mjs` | Script che applica schema e seed al database di `MONGODB_URI`. |
+| Percorso                   | Contenuto                                                                             |
+| -------------------------- | ------------------------------------------------------------------------------------- |
+| `schema/<collezione>.json` | Validatore `$jsonSchema` e indici di una collezione.                                  |
+| `seed/<collezione>.json`   | Documenti fittizi della collezione, in Extended JSON (`{"$oid": …}`, `{"$date": …}`). |
+| `applica.mjs`              | Script che applica schema e seed al database di `MONGODB_URI`.                        |
 
 ## Collezioni
 
 Lo schema copre tutte le entity del class diagram ristrutturato (SDD 4.2). Le
 composizioni sono incorporate nel documento del contenitore.
 
-| Collezione | Entity | Incorporati | Riferimenti |
-| --- | --- | --- | --- |
-| `utenti` | Utente, Medico, Paziente (campo `ruolo`) | — | Paziente → `medico`, `nutrizionista`, `tutori` |
-| `pianiStimolazione` | PianoStimolazione | — | `paziente` (al massimo un piano) |
-| `sessioniStimolazione` | SessioneStimolazione | Esercizio, RispostaEsercizio | `paziente`, `piano` (null se eliminato) |
-| `questionari` | Questionario (campo `tipo`) | domande | `autore`, `paziente`, `destinatari` |
-| `pianiAlimentari` | PianoAlimentare | Pasto | `paziente` (al massimo un piano) |
-| `centri` | Centro | Attivita | `amministratore` |
-| `sessioniAccesso` | SessioneAccesso (tecnica, per il login) | — | `utente` |
+| Collezione             | Entity                                   | Incorporati                  | Riferimenti                                    |
+| ---------------------- | ---------------------------------------- | ---------------------------- | ---------------------------------------------- |
+| `utenti`               | Utente, Medico, Paziente (campo `ruolo`) | —                            | Paziente → `medico`, `nutrizionista`, `tutori` |
+| `pianiStimolazione`    | PianoStimolazione                        | —                            | `paziente` (al massimo un piano)               |
+| `sessioniStimolazione` | SessioneStimolazione                     | Esercizio, RispostaEsercizio | `paziente`, `piano` (null se eliminato)        |
+| `questionari`          | Questionario (campo `tipo`)              | domande                      | `autore`, `paziente`, `destinatari`            |
+| `pianiAlimentari`      | PianoAlimentare                          | Pasto                        | `paziente` (al massimo un piano)               |
+| `centri`               | Centro                                   | Attivita                     | `amministratore`                               |
+| `sessioniAccesso`      | SessioneAccesso (tecnica, per il login)  | —                            | `utente`                                       |
 
 Le associazioni del paziente con medico, nutrizionista e tutori stanno nel
 documento del paziente, come nel class diagram: `medico` e `nutrizionista`
@@ -51,11 +51,11 @@ Docker Compose esegue `applica.mjs` nel servizio `db-setup` a ogni
 `docker compose up`, prima di avviare l'app. Dopo un `git pull` basta quindi
 riavviare i servizi.
 
-| Azione | Comando | Risultato |
-| --- | --- | --- |
-| Riapplicare schema e seed con i servizi accesi | `docker compose run --rm db-setup` | Aggiorna validatori e indici e riporta i documenti del seed alla versione dei file. Gli altri dati locali restano. |
-| Ripartire da zero | `docker compose run --rm db-setup node src/db/setup/applica.mjs --reset` | Cancella tutto il database locale, poi applica schema e seed. |
-| Fuori da Docker | `pnpm db:seed` (o `pnpm db:setup`), oppure `pnpm db:reset` | Usa il database indicato da `MONGODB_URI` nella shell. |
+| Azione                                         | Comando                                                                  | Risultato                                                                                                          |
+| ---------------------------------------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| Riapplicare schema e seed con i servizi accesi | `docker compose run --rm db-setup`                                       | Aggiorna validatori e indici e riporta i documenti del seed alla versione dei file. Gli altri dati locali restano. |
+| Ripartire da zero                              | `docker compose run --rm db-setup node src/db/setup/applica.mjs --reset` | Cancella tutto il database locale, poi applica schema e seed.                                                      |
+| Fuori da Docker                                | `pnpm db:seed` (o `pnpm db:setup`), oppure `pnpm db:reset`               | Usa il database indicato da `MONGODB_URI` nella shell.                                                             |
 
 Se l'URI è in `.env.local`, caricalo esplicitamente dalla radice del progetto
 con `node --env-file=.env.local src/db/setup/applica.mjs`.
@@ -64,14 +64,14 @@ con `node --env-file=.env.local src/db/setup/applica.mjs`.
 
 Tutti hanno la password fittizia `mindcompanion`, valida solo in locale.
 
-| E-mail | Ruolo |
-| --- | --- |
-| `admin@mindcompanion.test` | AMMINISTRATORE |
-| `medico@mindcompanion.test` | MEDICO |
-| `nutrizionista@mindcompanion.test` | NUTRIZIONISTA |
-| `tutore@mindcompanion.test` | TUTORE |
-| `paziente@mindcompanion.test` | PAZIENTE, associato a medico, nutrizionista e tutore |
-| `paziente2@mindcompanion.test` | PAZIENTE, senza associazioni |
+| E-mail                             | Ruolo                                                |
+| ---------------------------------- | ---------------------------------------------------- |
+| `admin@mindcompanion.test`         | AMMINISTRATORE                                       |
+| `medico@mindcompanion.test`        | MEDICO                                               |
+| `nutrizionista@mindcompanion.test` | NUTRIZIONISTA                                        |
+| `tutore@mindcompanion.test`        | TUTORE                                               |
+| `paziente@mindcompanion.test`      | PAZIENTE, associato a medico, nutrizionista e tutore |
+| `paziente2@mindcompanion.test`     | PAZIENTE, senza associazioni                         |
 
 Il seed contiene anche, per il primo paziente, un piano di stimolazione attivo, otto sessioni di stimolazione distribuite su tre settimane (sette completate e una interrotta) e un piano alimentare con cinque pasti, oltre al centro "Il Girasole" di Nocera Inferiore con due attività.
 

@@ -1,6 +1,12 @@
 "use client";
 
-import { Suspense, useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import {
+  Suspense,
+  useEffect,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
 import { useRouter } from "next/navigation";
 import { Avviso } from "@/components/Avviso";
 import { BreadcrumbHeader } from "@/components/BreadcrumbHeader";

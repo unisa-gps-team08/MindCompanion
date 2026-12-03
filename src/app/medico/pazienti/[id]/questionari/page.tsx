@@ -16,7 +16,10 @@ export default function QuestionariInformativiPage(props: ParametriPagina) {
       descrizione="Crea il questionario e invialo a un tutore del paziente o, se non ha tutori, al paziente."
       percorsoBaseScheda="/medico/pazienti"
       elenco={(pazienteId, appenaCreato) => (
-        <ElencoQuestionariInformativi pazienteId={pazienteId} appenaCreato={appenaCreato} />
+        <ElencoQuestionariInformativi
+          pazienteId={pazienteId}
+          appenaCreato={appenaCreato}
+        />
       )}
     />
   );

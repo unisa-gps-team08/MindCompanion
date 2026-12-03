@@ -12,7 +12,11 @@ type PaginaNuovoQuestionarioProps = {
 };
 
 // L'id del paziente è noto solo a runtime: il form si legge dentro Suspense.
-async function FormDelPaziente({ params, percorsoBaseScheda, form }: PaginaNuovoQuestionarioProps) {
+async function FormDelPaziente({
+  params,
+  percorsoBaseScheda,
+  form,
+}: PaginaNuovoQuestionarioProps) {
   const { id } = await params;
   return (
     <>

@@ -28,7 +28,9 @@ function proteggiSeparatore(parte: string): string {
  * fa scartare come duplicato un esercizio valido, che viene rigenerato.
  */
 export function impronta(...parti: readonly string[]): string {
-  const byte = new TextEncoder().encode(parti.map((parte) => proteggiSeparatore(normalizza(parte))).join("|"));
+  const byte = new TextEncoder().encode(
+    parti.map((parte) => proteggiSeparatore(normalizza(parte))).join("|"),
+  );
   let hash = FNV_OFFSET;
   for (const b of byte) {
     hash ^= b;

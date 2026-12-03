@@ -37,9 +37,14 @@ const FUNZIONALITA_TABELLA = tableFeatures({
   paginatedRowModel: createPaginatedRowModel(),
 });
 
-const helperColonne = createColumnHelper<typeof FUNZIONALITA_TABELLA, UtenteAnagrafico>();
+const helperColonne = createColumnHelper<
+  typeof FUNZIONALITA_TABELLA,
+  UtenteAnagrafico
+>();
 
-function creaColonneUtenti(onRichiediEliminazione: (utente: UtenteAnagrafico) => void) {
+function creaColonneUtenti(
+  onRichiediEliminazione: (utente: UtenteAnagrafico) => void,
+) {
   return helperColonne.columns([
     helperColonne.accessor("cognome", {
       header: "Cognome",
@@ -51,7 +56,11 @@ function creaColonneUtenti(onRichiediEliminazione: (utente: UtenteAnagrafico) =>
     }),
     helperColonne.accessor("codiceFiscale", {
       header: "Codice fiscale",
-      cell: (info) => <span className="font-mono text-xs tracking-wide">{info.getValue()}</span>,
+      cell: (info) => (
+        <span className="font-mono text-xs tracking-wide">
+          {info.getValue()}
+        </span>
+      ),
     }),
     helperColonne.accessor("email", {
       header: "E-mail",
@@ -158,7 +167,9 @@ export function TabellaUtenti({
                     key={header.id}
                     className="h-11 px-4 font-semibold text-primary-foreground"
                   >
-                    {header.isPlaceholder ? null : <tabella.FlexRender header={header} />}
+                    {header.isPlaceholder ? null : (
+                      <tabella.FlexRender header={header} />
+                    )}
                   </TableHead>
                 ))}
               </TableRow>
@@ -187,7 +198,11 @@ export function TabellaUtenti({
                         : "Nessun utente registrato nella piattaforma."}
                     </p>
                     {haFiltriAttivi && (
-                      <Button variant="outline" size="sm" onClick={onAzzeraFiltri}>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={onAzzeraFiltri}
+                      >
                         Azzera filtri
                       </Button>
                     )}
@@ -196,7 +211,10 @@ export function TabellaUtenti({
               </TableRow>
             ) : (
               righe.map((riga) => (
-                <TableRow key={riga.id} className={cn(inCaricamento && "opacity-60")}>
+                <TableRow
+                  key={riga.id}
+                  className={cn(inCaricamento && "opacity-60")}
+                >
                   {riga.getAllCells().map((cella) => (
                     <TableCell key={cella.id} className="px-4 py-3">
                       <tabella.FlexRender cell={cella} />

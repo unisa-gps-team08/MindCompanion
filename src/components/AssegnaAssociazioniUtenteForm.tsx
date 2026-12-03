@@ -43,7 +43,9 @@ export function AssegnaAssociazioniUtenteForm() {
       .then(async (risposta) => {
         const risultato = (await risposta.json()) as DatiElenco & RispostaApi;
         if (!risposta.ok) {
-          throw new Error(risultato.errore ?? "Impossibile caricare gli utenti.");
+          throw new Error(
+            risultato.errore ?? "Impossibile caricare gli utenti.",
+          );
         }
         return risultato;
       })
@@ -61,7 +63,10 @@ export function AssegnaAssociazioniUtenteForm() {
         if (annullato) return;
         setEsito({
           errore: true,
-          testo: errore instanceof Error ? errore.message : "Errore durante il caricamento.",
+          testo:
+            errore instanceof Error
+              ? errore.message
+              : "Errore durante il caricamento.",
         });
       })
       .finally(() => {
@@ -73,7 +78,9 @@ export function AssegnaAssociazioniUtenteForm() {
     };
   }, [ruolo, richiestaRicarica]);
 
-  const pazienteSelezionato = dati.pazienti.find((paziente) => paziente.id === pazienteId);
+  const pazienteSelezionato = dati.pazienti.find(
+    (paziente) => paziente.id === pazienteId,
+  );
 
   function gestisciCambioPaziente(id: string) {
     setPazienteId(id);
@@ -112,7 +119,10 @@ export function AssegnaAssociazioniUtenteForm() {
     } catch (errore: unknown) {
       setEsito({
         errore: true,
-        testo: errore instanceof Error ? errore.message : "Errore durante l'associazione.",
+        testo:
+          errore instanceof Error
+            ? errore.message
+            : "Errore durante l'associazione.",
       });
     } finally {
       setInvio(false);
@@ -142,7 +152,8 @@ export function AssegnaAssociazioniUtenteForm() {
 
       {dati.utenti.length === 0 && !caricamento && (
         <p role="status">
-          Nessun utente registrato con ruolo {ETICHETTE_RUOLO[ruolo].toLowerCase()}.
+          Nessun utente registrato con ruolo{" "}
+          {ETICHETTE_RUOLO[ruolo].toLowerCase()}.
         </p>
       )}
 
@@ -159,7 +170,13 @@ export function AssegnaAssociazioniUtenteForm() {
         <Button
           type="button"
           size="lg"
-          disabled={caricamento || invio || !pazienteId || !utenteId || dati.utenti.length === 0}
+          disabled={
+            caricamento ||
+            invio ||
+            !pazienteId ||
+            !utenteId ||
+            dati.utenti.length === 0
+          }
           onClick={associa}
         >
           {invio ? "Associazione in corso…" : "Associa"}

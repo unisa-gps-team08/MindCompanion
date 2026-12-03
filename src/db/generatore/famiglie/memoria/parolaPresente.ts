@@ -1,5 +1,10 @@
 import { normalizza } from "../../normalizza";
-import { type Casuale, type EsercizioGenerato, type Livello, LIVELLI } from "../../tipi";
+import {
+  type Casuale,
+  type EsercizioGenerato,
+  type Livello,
+  LIVELLI,
+} from "../../tipi";
 import {
   TENTATIVI_FAMIGLIA,
   esercizioAccettabile,
@@ -42,7 +47,9 @@ function costruisci(
   risposta: string,
   distrattori: readonly string[],
 ): EsercizioGenerato {
-  const posizione = elementi.findIndex((elemento) => normalizza(elemento) === normalizza(risposta));
+  const posizione = elementi.findIndex(
+    (elemento) => normalizza(elemento) === normalizza(risposta),
+  );
   return esercizioMemoria(casuale, {
     tipo: "PAROLA_PRESENTE",
     livello,
@@ -50,18 +57,42 @@ function costruisci(
     elementi,
     risposta,
     opzioni: casuale.mescola([risposta, ...distrattori]),
-    aiuti: ["Prova a ripetere la lista dall'inizio.", `Era la ${ORDINALI[posizione]} parola della lista.`],
+    aiuti: [
+      "Prova a ripetere la lista dall'inizio.",
+      `Era la ${ORDINALI[posizione]} parola della lista.`,
+    ],
   });
 }
 
-function crea(casuale: Casuale, livello: Livello): EsercizioGenerato | undefined {
+function crea(
+  casuale: Casuale,
+  livello: Livello,
+): EsercizioGenerato | undefined {
   const servono = opzioniDelLivello(livello) - 1;
-  const lista: ListaParole | undefined = listaDiParole(casuale, livello, elementiDelLivello(livello), servono);
+  const lista: ListaParole | undefined = listaDiParole(
+    casuale,
+    livello,
+    elementiDelLivello(livello),
+    servono,
+  );
   if (!lista) return undefined;
-  const elementi = lista.parole.map((parola) => maiuscolaIniziale(parola.parola));
-  const distrattori = scegliCompatibili(casuale, paroleAssenti(lista, livello), servono, (parola) => parola.parola);
+  const elementi = lista.parole.map((parola) =>
+    maiuscolaIniziale(parola.parola),
+  );
+  const distrattori = scegliCompatibili(
+    casuale,
+    paroleAssenti(lista, livello),
+    servono,
+    (parola) => parola.parola,
+  );
   if (!distrattori) return undefined;
-  return costruisci(casuale, livello, elementi, casuale.scegli(elementi), distrattori.map((p) => maiuscolaIniziale(p.parola)));
+  return costruisci(
+    casuale,
+    livello,
+    elementi,
+    casuale.scegli(elementi),
+    distrattori.map((p) => maiuscolaIniziale(p.parola)),
+  );
 }
 
 function genera(casuale: Casuale, livello: Livello): EsercizioGenerato {
@@ -76,13 +107,17 @@ function genera(casuale: Casuale, livello: Livello): EsercizioGenerato {
 /** Le opzioni che compaiono tra gli elementi memorizzati. */
 function risolvi(esercizio: EsercizioGenerato): string[] {
   const elementi = elementiDi(esercizio);
-  return esercizio.opzioniRisposta.filter((opzione) => elementi.includes(normalizza(opzione)));
+  return esercizio.opzioniRisposta.filter((opzione) =>
+    elementi.includes(normalizza(opzione)),
+  );
 }
 
 /** Vero se lista e distrattori condividono una sottocategoria. */
 function distrattoriStessaCategoria(esercizio: EsercizioGenerato): boolean {
   const elementi = elementiDi(esercizio);
-  const distrattori = esercizio.opzioniRisposta.filter((opzione) => !elementi.includes(normalizza(opzione)));
+  const distrattori = esercizio.opzioniRisposta.filter(
+    (opzione) => !elementi.includes(normalizza(opzione)),
+  );
   return categoriaComune([...elementi, ...distrattori]) !== undefined;
 }
 
@@ -98,25 +133,56 @@ function stimaDifficolta(esercizio: EsercizioGenerato): number {
 }
 
 /** Sostituisce una parola della lista che non è la risposta, oppure un distrattore. */
-function muta(esercizio: EsercizioGenerato, casuale: Casuale): EsercizioGenerato {
+function muta(
+  esercizio: EsercizioGenerato,
+  casuale: Casuale,
+): EsercizioGenerato {
   const livello = esercizio.livelloDifficolta;
   const elementi = esercizio.memorizzazione?.elementi ?? [];
   const risposta = esercizio.rispostaCorretta;
-  const distrattori = esercizio.opzioniRisposta.filter((opzione) => normalizza(opzione) !== normalizza(risposta));
-  const altriElementi = elementi.filter((elemento) => normalizza(elemento) !== normalizza(risposta));
+  const distrattori = esercizio.opzioniRisposta.filter(
+    (opzione) => normalizza(opzione) !== normalizza(risposta),
+  );
+  const altriElementi = elementi.filter(
+    (elemento) => normalizza(elemento) !== normalizza(risposta),
+  );
   const banca = bancaDellaLista(elementi, livello);
-  for (let tentativo = 0; tentativo < TENTATIVI_FAMIGLIA && altriElementi.length > 0; tentativo++) {
+  for (
+    let tentativo = 0;
+    tentativo < TENTATIVI_FAMIGLIA && altriElementi.length > 0;
+    tentativo++
+  ) {
     const sostituta = maiuscolaIniziale(casuale.scegli(banca).parola);
     const sullaLista = casuale.numero() < 0.5;
     const vecchia = casuale.scegli(sullaLista ? altriElementi : distrattori);
-    const nuoviElementi = sullaLista ? elementi.map((e) => (e === vecchia ? sostituta : e)) : [...elementi];
-    const nuoviDistrattori = sullaLista ? distrattori : distrattori.map((d) => (d === vecchia ? sostituta : d));
-    if (!regoleListaRispettate(nuoviElementi, nuoviDistrattori, livello)) continue;
-    const mutato = costruisci(casuale, livello, nuoviElementi, risposta, nuoviDistrattori);
-    if (mutato.chiave !== esercizio.chiave && esercizioAccettabile(mutato, risolvi)) return mutato;
+    const nuoviElementi = sullaLista
+      ? elementi.map((e) => (e === vecchia ? sostituta : e))
+      : [...elementi];
+    const nuoviDistrattori = sullaLista
+      ? distrattori
+      : distrattori.map((d) => (d === vecchia ? sostituta : d));
+    if (!regoleListaRispettate(nuoviElementi, nuoviDistrattori, livello))
+      continue;
+    const mutato = costruisci(
+      casuale,
+      livello,
+      nuoviElementi,
+      risposta,
+      nuoviDistrattori,
+    );
+    if (
+      mutato.chiave !== esercizio.chiave &&
+      esercizioAccettabile(mutato, risolvi)
+    )
+      return mutato;
   }
   // Nessuna variante valida a portata: un esercizio nuovo dello stesso tipo e livello.
   return genera(casuale, livello);
 }
 
-export const PAROLA_PRESENTE = famigliaMemoria("PAROLA_PRESENTE", LIVELLI, { genera, risolvi, stimaDifficolta, muta });
+export const PAROLA_PRESENTE = famigliaMemoria("PAROLA_PRESENTE", LIVELLI, {
+  genera,
+  risolvi,
+  stimaDifficolta,
+  muta,
+});

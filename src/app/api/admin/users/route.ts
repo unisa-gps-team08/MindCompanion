@@ -4,22 +4,33 @@ import { Paziente } from "@/db/models/Paziente";
 import { cercaUtenti, Utente } from "@/db/models/Utente";
 import { calcolaHashPassword, generaPasswordTemporanea } from "@/db/password";
 import { richiediRuolo } from "@/lib/autorizzazione";
-import { validaNuovoUtente, type ErroriCampi, type NuovoUtente } from "@/lib/validazioneNuovoUtente";
+import {
+  validaNuovoUtente,
+  type ErroriCampi,
+  type NuovoUtente,
+} from "@/lib/validazioneNuovoUtente";
 import { validaRicercaUtenti } from "@/lib/validazioneRicercaUtenti";
 
-const MESSAGGIO_DUPLICATO = "Esiste già un utente con questa e-mail o con questo codice fiscale.";
+const MESSAGGIO_DUPLICATO =
+  "Esiste già un utente con questa e-mail o con questo codice fiscale.";
 const INTESTAZIONI_NO_CACHE = { "Cache-Control": "no-store" };
 
 /** Indica quali campi univoci sono già usati da un altro utente. */
-async function trovaDuplicati(email: string, codiceFiscale: string): Promise<ErroriCampi | null> {
-  const esistente = await Utente.findOne({ $or: [{ email }, { codiceFiscale }] })
+async function trovaDuplicati(
+  email: string,
+  codiceFiscale: string,
+): Promise<ErroriCampi | null> {
+  const esistente = await Utente.findOne({
+    $or: [{ email }, { codiceFiscale }],
+  })
     .select("email codiceFiscale")
     .lean();
   if (!esistente) return null;
 
   const errori: ErroriCampi = {};
   if (esistente.email === email) errori.email = "E-mail già registrata.";
-  if (esistente.codiceFiscale === codiceFiscale) errori.codiceFiscale = "Codice fiscale già registrato.";
+  if (esistente.codiceFiscale === codiceFiscale)
+    errori.codiceFiscale = "Codice fiscale già registrato.";
   return errori;
 }
 
@@ -32,7 +43,8 @@ async function salvaUtente(valori: NuovoUtente, password: string) {
     passwordTemporanea: true,
   };
 
-  if (valori.ruolo === "MEDICO") return Medico.create({ ...documento, codiceMedico, specializzazione });
+  if (valori.ruolo === "MEDICO")
+    return Medico.create({ ...documento, codiceMedico, specializzazione });
   if (valori.ruolo === "PAZIENTE") return Paziente.create(documento);
   // Tutore, Nutrizionista e Amministratore non hanno un discriminator: Utente.create() con
   // ruolo "TUTORE" cerca il discriminator e fallisce. new Utente() salva nel model base.
@@ -41,7 +53,12 @@ async function salvaUtente(valori: NuovoUtente, password: string) {
 
 // Due inserimenti quasi contemporanei possono superare trovaDuplicati: l'indice univoco li blocca.
 function isChiaveDuplicata(errore: unknown): boolean {
-  return typeof errore === "object" && errore !== null && "code" in errore && errore.code === 11000;
+  return (
+    typeof errore === "object" &&
+    errore !== null &&
+    "code" in errore &&
+    errore.code === 11000
+  );
 }
 
 // VisualizzaElencoUtentiControl (RF_AD_7): solo l'amministratore consulta l'elenco utenti
@@ -54,7 +71,10 @@ export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const esito = validaRicercaUtenti(searchParams);
   if (!esito.valido) {
-    return Response.json({ errore: esito.errore }, { status: 400, headers: INTESTAZIONI_NO_CACHE });
+    return Response.json(
+      { errore: esito.errore },
+      { status: 400, headers: INTESTAZIONI_NO_CACHE },
+    );
   }
 
   try {
@@ -78,14 +98,23 @@ export async function POST(request: Request) {
 
   const esito = validaNuovoUtente(await request.json().catch(() => null));
   if (!esito.valido) {
-    return Response.json({ errore: "Controlla i campi evidenziati.", campi: esito.errori }, { status: 400 });
+    return Response.json(
+      { errore: "Controlla i campi evidenziati.", campi: esito.errori },
+      { status: 400 },
+    );
   }
 
   try {
     await connectDB();
-    const duplicati = await trovaDuplicati(esito.valori.email, esito.valori.codiceFiscale);
+    const duplicati = await trovaDuplicati(
+      esito.valori.email,
+      esito.valori.codiceFiscale,
+    );
     if (duplicati) {
-      return Response.json({ errore: MESSAGGIO_DUPLICATO, campi: duplicati }, { status: 409 });
+      return Response.json(
+        { errore: MESSAGGIO_DUPLICATO, campi: duplicati },
+        { status: 409 },
+      );
     }
 
     const passwordTemporanea = generaPasswordTemporanea();
@@ -99,6 +128,9 @@ export async function POST(request: Request) {
     if (isChiaveDuplicata(errore)) {
       return Response.json({ errore: MESSAGGIO_DUPLICATO }, { status: 409 });
     }
-    return Response.json({ errore: "Servizio non disponibile, riprova più tardi." }, { status: 503 });
+    return Response.json(
+      { errore: "Servizio non disponibile, riprova più tardi." },
+      { status: 503 },
+    );
   }
 }

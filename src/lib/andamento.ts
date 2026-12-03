@@ -1,7 +1,12 @@
 // Tipi e calcolo dell'andamento del paziente condivisi tra Model, Controller e View.
 // Questo modulo non importa nulla da @/db/ per rispettare l'architettura stratificata chiusa.
 
-export const STATI_SESSIONE = ["IN_SVOLGIMENTO", "SOSPESA", "COMPLETATA", "INTERROTTA"] as const;
+export const STATI_SESSIONE = [
+  "IN_SVOLGIMENTO",
+  "SOSPESA",
+  "COMPLETATA",
+  "INTERROTTA",
+] as const;
 export type StatoSessione = (typeof STATI_SESSIONE)[number];
 
 /** Proiezione minima di una sessione necessaria a calcolare l'andamento (RF_PZ_2, RF_MD_2, RF_TT_2). */
@@ -44,11 +49,14 @@ type SessioneNormalizzata = {
 };
 
 function toDataValida(valore: Date | string): Date | null {
-  const data = valore instanceof Date ? new Date(valore.getTime()) : new Date(valore);
+  const data =
+    valore instanceof Date ? new Date(valore.getTime()) : new Date(valore);
   return Number.isNaN(data.getTime()) ? null : data;
 }
 
-function normalizzaSessioni(sessioni: readonly SessionePerAndamento[]): SessioneNormalizzata[] {
+function normalizzaSessioni(
+  sessioni: readonly SessionePerAndamento[],
+): SessioneNormalizzata[] {
   const risultato: SessioneNormalizzata[] = [];
   for (const sessione of sessioni) {
     const data = toDataValida(sessione.data);
@@ -82,18 +90,29 @@ export function calcolaAndamento(
   riferimento: Date = new Date(),
 ): AndamentoPaziente {
   const normalizzate = normalizzaSessioni(sessioni);
-  const completate = normalizzate.filter((sessione) => sessione.stato === "COMPLETATA");
+  const completate = normalizzate.filter(
+    (sessione) => sessione.stato === "COMPLETATA",
+  );
   const numeroSessioniCompletate = completate.length;
 
-  const fineFinestra = Number.isNaN(riferimento.getTime()) ? Date.now() : riferimento.getTime();
-  const inizioFinestra = fineFinestra - GIORNI_FINESTRA_FREQUENZA * MS_PER_GIORNO;
+  const fineFinestra = Number.isNaN(riferimento.getTime())
+    ? Date.now()
+    : riferimento.getTime();
+  const inizioFinestra =
+    fineFinestra - GIORNI_FINESTRA_FREQUENZA * MS_PER_GIORNO;
   const sessioniUltimeQuattroSettimane = completate.filter(
-    (sessione) => sessione.timestamp >= inizioFinestra && sessione.timestamp <= fineFinestra,
+    (sessione) =>
+      sessione.timestamp >= inizioFinestra &&
+      sessione.timestamp <= fineFinestra,
   ).length;
   const frequenzaSettimanale =
-    Math.round((sessioniUltimeQuattroSettimane / SETTIMANE_FINESTRA_FREQUENZA) * 10) / 10;
+    Math.round(
+      (sessioniUltimeQuattroSettimane / SETTIMANE_FINESTRA_FREQUENZA) * 10,
+    ) / 10;
 
-  const completateConPunteggio = completate.filter((sessione) => isPunteggioValido(sessione.punteggio));
+  const completateConPunteggio = completate.filter((sessione) =>
+    isPunteggioValido(sessione.punteggio),
+  );
   const punteggioMedio =
     completateConPunteggio.length === 0
       ? null
@@ -104,10 +123,12 @@ export function calcolaAndamento(
           ) / completateConPunteggio.length,
         );
 
-  const riferimentoLivello = [...(completate.length > 0 ? completate : normalizzate)].sort(
-    (a, b) => b.timestamp - a.timestamp,
-  )[0];
-  const livelloAttuale = riferimentoLivello ? riferimentoLivello.livelloDifficolta : null;
+  const riferimentoLivello = [
+    ...(completate.length > 0 ? completate : normalizzate),
+  ].sort((a, b) => b.timestamp - a.timestamp)[0];
+  const livelloAttuale = riferimentoLivello
+    ? riferimentoLivello.livelloDifficolta
+    : null;
 
   const serieStorica: PuntoSerieAndamento[] = [...completateConPunteggio]
     .sort((a, b) => a.timestamp - b.timestamp)

@@ -5,7 +5,13 @@ import { InviaQuestionarioButton } from "@/components/InviaQuestionarioButton";
 
 // Elenco dei questionari alimentari del paziente per il nutrizionista (RF_NT_3). È un componente
 // client perché passa all'elenco comune la funzione che disegna il pulsante di invio.
-export function ElencoQuestionariAlimentari({ pazienteId, appenaCreato }: { pazienteId: string; appenaCreato: boolean }) {
+export function ElencoQuestionariAlimentari({
+  pazienteId,
+  appenaCreato,
+}: {
+  pazienteId: string;
+  appenaCreato: boolean;
+}) {
   const endpointApi = `/api/nutritionist/patients/${encodeURIComponent(pazienteId)}/questionnaires`;
   return (
     <ElencoQuestionariPaziente

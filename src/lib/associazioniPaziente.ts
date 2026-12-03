@@ -51,11 +51,16 @@ function isRuoloFigura(ruolo: unknown): ruolo is RuoloFigura {
 
 /** Valida lato server il corpo della richiesta, anche se il form lo ha già controllato. */
 export function validaRichiestaAssociazione(dati: unknown): EsitoRichiesta {
-  const campi = (typeof dati === "object" && dati !== null ? dati : {}) as Record<string, unknown>;
+  const campi = (
+    typeof dati === "object" && dati !== null ? dati : {}
+  ) as Record<string, unknown>;
   const ruolo = campi.ruoloFigura;
 
   if (!isRuoloFigura(ruolo)) {
-    return { valido: false, errore: `Ruolo non valido (ammessi: ${RUOLI_FIGURA.join(", ")}).` };
+    return {
+      valido: false,
+      errore: `Ruolo non valido (ammessi: ${RUOLI_FIGURA.join(", ")}).`,
+    };
   }
 
   if (ruolo === "TUTORE") {
@@ -64,13 +69,22 @@ export function validaRichiestaAssociazione(dati: unknown): EsitoRichiesta {
       return { valido: false, errore: "Elenco dei tutori non valido." };
     }
     // Un tutore non può comparire due volte (RF_AD_8).
-    return { valido: true, richiesta: { ruoloFigura: ruolo, tutoriIds: [...new Set(elenco)] } };
+    return {
+      valido: true,
+      richiesta: { ruoloFigura: ruolo, tutoriIds: [...new Set(elenco)] },
+    };
   }
 
   if (!isIdValido(campi.nuovoIdFigura)) {
-    return { valido: false, errore: `Seleziona un ${ruolo.toLowerCase()} valido.` };
+    return {
+      valido: false,
+      errore: `Seleziona un ${ruolo.toLowerCase()} valido.`,
+    };
   }
-  return { valido: true, richiesta: { ruoloFigura: ruolo, nuovoIdFigura: campi.nuovoIdFigura } };
+  return {
+    valido: true,
+    richiesta: { ruoloFigura: ruolo, nuovoIdFigura: campi.nuovoIdFigura },
+  };
 }
 
 /** Rimozione di un'associazione: per i tutori serve anche quale tutore togliere. */
@@ -83,14 +97,24 @@ export type EsitoRimozione =
   | { valido: false; errore: string };
 
 /** Valida lato server i parametri di RimuoviAssociazioneUtente (RF_AD_11, nel RAD precedente RF_AD_13). */
-export function validaRimozioneAssociazione(ruoloFigura: unknown, tutoreId: unknown): EsitoRimozione {
+export function validaRimozioneAssociazione(
+  ruoloFigura: unknown,
+  tutoreId: unknown,
+): EsitoRimozione {
   if (!isRuoloFigura(ruoloFigura)) {
-    return { valido: false, errore: `Specifica un ruolo valido da rimuovere (${RUOLI_FIGURA.join(", ")}).` };
+    return {
+      valido: false,
+      errore: `Specifica un ruolo valido da rimuovere (${RUOLI_FIGURA.join(", ")}).`,
+    };
   }
-  if (ruoloFigura !== "TUTORE") return { valido: true, richiesta: { ruoloFigura } };
+  if (ruoloFigura !== "TUTORE")
+    return { valido: true, richiesta: { ruoloFigura } };
 
   if (!isIdValido(tutoreId)) {
-    return { valido: false, errore: "Specifica l'identificativo del tutore da rimuovere." };
+    return {
+      valido: false,
+      errore: "Specifica l'identificativo del tutore da rimuovere.",
+    };
   }
   return { valido: true, richiesta: { ruoloFigura, tutoreId } };
 }

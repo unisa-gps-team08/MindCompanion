@@ -2,11 +2,18 @@
 // da @/db). Il questionario informativo (RF_MD_7) e quello alimentare (RF_NT_3) differiscono
 // solo per il campo tipo (SDD 4.2).
 
-export const TIPI_QUESTIONARIO = ["QUESTIONARIO_INFORMATIVO", "QUESTIONARIO_ALIMENTARE"] as const;
+export const TIPI_QUESTIONARIO = [
+  "QUESTIONARIO_INFORMATIVO",
+  "QUESTIONARIO_ALIMENTARE",
+] as const;
 export type TipoQuestionario = (typeof TIPI_QUESTIONARIO)[number];
 
 /** Stati dello statechart "Ciclo di vita del questionario informativo" (RAD 3.4.6.1.2). */
-export const STATI_QUESTIONARIO = ["CREATO", "DA_COMPLETARE", "COMPLETATO"] as const;
+export const STATI_QUESTIONARIO = [
+  "CREATO",
+  "DA_COMPLETARE",
+  "COMPLETATO",
+] as const;
 export type StatoQuestionario = (typeof STATI_QUESTIONARIO)[number];
 
 export const ETICHETTE_STATO_QUESTIONARIO: Record<StatoQuestionario, string> = {

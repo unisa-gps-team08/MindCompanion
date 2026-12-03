@@ -36,7 +36,9 @@ function isVoceVuota(voce: VoceAlimento): boolean {
 }
 
 /** Numero di righe compilate, anche solo in parte, in un pasto. */
-export function contaVociCompilate(voci: readonly VoceAlimento[] | undefined): number {
+export function contaVociCompilate(
+  voci: readonly VoceAlimento[] | undefined,
+): number {
   return voci?.filter((voce) => !isVoceVuota(voce)).length ?? 0;
 }
 
@@ -44,11 +46,15 @@ export function contaVociCompilate(voci: readonly VoceAlimento[] | undefined): n
  * Converte la bozza nel corpo della richiesta. Le righe del tutto vuote e i pasti senza
  * righe compilate non si inviano: il piano contiene solo i pasti scritti dal nutrizionista.
  */
-export function bozzaInPiano(bozza: BozzaPianoAlimentare): NuovoPianoAlimentare {
+export function bozzaInPiano(
+  bozza: BozzaPianoAlimentare,
+): NuovoPianoAlimentare {
   const pasti: PastoInserito[] = [];
   for (const giorno of GIORNI_SETTIMANA) {
     for (const tipo of TIPI_PASTO) {
-      const voci = (bozza.pasti[chiavePasto(giorno, tipo)] ?? []).filter((voce) => !isVoceVuota(voce));
+      const voci = (bozza.pasti[chiavePasto(giorno, tipo)] ?? []).filter(
+        (voce) => !isVoceVuota(voce),
+      );
       if (voci.length === 0) continue;
       pasti.push({
         giorno,
@@ -69,7 +75,9 @@ export function bozzaInPiano(bozza: BozzaPianoAlimentare): NuovoPianoAlimentare 
  * Bozza precompilata con un piano esistente, per ModificaPianoAlimentare (RF_NT_4). I pasti
  * senza alimenti restano con una riga vuota da compilare, come nella bozza nuova.
  */
-export function pianoInBozza(piano: PianoAlimentareDettaglio): BozzaPianoAlimentare {
+export function pianoInBozza(
+  piano: PianoAlimentareDettaglio,
+): BozzaPianoAlimentare {
   const bozza = creaBozzaVuota();
   for (const pasto of piano.pasti) {
     const chiave = chiavePasto(pasto.giorno, pasto.tipo);

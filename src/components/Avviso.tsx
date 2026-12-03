@@ -12,7 +12,10 @@ type AvvisoProps = {
   className?: string;
 };
 
-const STILI: Record<TipoAvviso, { ruolo: string; classi: string; icona: typeof InfoIcon }> = {
+const STILI: Record<
+  TipoAvviso,
+  { ruolo: string; classi: string; icona: typeof InfoIcon }
+> = {
   errore: {
     ruolo: "alert",
     classi: "border-destructive/30 bg-destructive/5 text-destructive",
@@ -45,7 +48,13 @@ export function Avviso({ tipo, children, azione, className }: AvvisoProps) {
         className,
       )}
     >
-      <Icona aria-hidden="true" className={cn("size-5 shrink-0", tipo === "informazione" && "text-primary")} />
+      <Icona
+        aria-hidden="true"
+        className={cn(
+          "size-5 shrink-0",
+          tipo === "informazione" && "text-primary",
+        )}
+      />
       <div className="min-w-0 flex-1 font-medium">{children}</div>
       {azione}
     </div>

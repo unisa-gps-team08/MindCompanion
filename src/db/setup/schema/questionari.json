@@ -4,9 +4,18 @@
   "validatore": {
     "$jsonSchema": {
       "bsonType": "object",
-      "required": ["tipo", "stato", "domande", "dataCreazione", "autore", "paziente"],
+      "required": [
+        "tipo",
+        "stato",
+        "domande",
+        "dataCreazione",
+        "autore",
+        "paziente"
+      ],
       "properties": {
-        "tipo": { "enum": ["QUESTIONARIO_INFORMATIVO", "QUESTIONARIO_ALIMENTARE"] },
+        "tipo": {
+          "enum": ["QUESTIONARIO_INFORMATIVO", "QUESTIONARIO_ALIMENTARE"]
+        },
         "stato": { "enum": ["CREATO", "DA_COMPLETARE", "COMPLETATO"] },
         "domande": {
           "bsonType": "array",
@@ -17,18 +26,33 @@
             "properties": {
               "testo": { "bsonType": "string", "minLength": 1 },
               "obbligatoria": { "bsonType": "bool" },
-              "opzioni": { "bsonType": "array", "items": { "bsonType": "string" } }
+              "opzioni": {
+                "bsonType": "array",
+                "items": { "bsonType": "string" }
+              }
             }
           }
         },
-        "risposte": { "description": "Dato sanitario: cifrato con AES-256 dal Servizio Crittografia." },
-        "bozzaRisposte": { "description": "Dato sanitario: cifrato con AES-256 dal Servizio Crittografia." },
-        "nota": { "description": "Dato sanitario: cifrato con AES-256 dal Servizio Crittografia." },
+        "risposte": {
+          "description": "Dato sanitario: cifrato con AES-256 dal Servizio Crittografia."
+        },
+        "bozzaRisposte": {
+          "description": "Dato sanitario: cifrato con AES-256 dal Servizio Crittografia."
+        },
+        "nota": {
+          "description": "Dato sanitario: cifrato con AES-256 dal Servizio Crittografia."
+        },
         "dataCreazione": { "bsonType": "date" },
         "dataInvio": { "bsonType": ["date", "null"] },
         "dataCompletamento": { "bsonType": ["date", "null"] },
-        "autore": { "bsonType": "objectId", "description": "Medico (informativo) o Nutrizionista (alimentare) che lo crea." },
-        "paziente": { "bsonType": "objectId", "description": "Paziente a cui si riferisce (riguarda)." },
+        "autore": {
+          "bsonType": "objectId",
+          "description": "Medico (informativo) o Nutrizionista (alimentare) che lo crea."
+        },
+        "paziente": {
+          "bsonType": "objectId",
+          "description": "Paziente a cui si riferisce (riguarda)."
+        },
         "destinatari": {
           "bsonType": "array",
           "items": { "bsonType": "objectId" },
