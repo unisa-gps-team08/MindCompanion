@@ -103,6 +103,7 @@ export const VOCI_MENU_PER_RUOLO: Record<RuoloUtente, readonly VoceMenu[]> = {
 
 const SOTTOPAGINE_NOTE: Record<string, string> = {
   "/amministratore/utenti/nuovo": "Aggiungi nuovo utente",
+  "/paziente/esercizi": "Sessione di stimolazione",
 };
 
 const PATTERN_MODIFICA_UTENTE = /^\/amministratore\/utenti\/[^/]+\/modifica$/;
