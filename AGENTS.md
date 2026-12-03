@@ -46,11 +46,24 @@ Conventional Commits (`feat:`, `fix:`, `docs:`, `build:`), scritti in italiano.
 
 ## Test
 
-- Deriva gli esiti attesi dei test dalle specifiche e dai test frame, non
-  dall'implementazione. Almeno un test per frame, con l'identificativo del frame
-  nel nome o in un commento.
-- Usa dati fittizi. Non indebolire, saltare o rimuovere test esistenti per far
-  passare una PR.
+- Il perimetro dei test è dato dalle issue aperte con prefisso `[Test]`, che
+  riportano i frame del Test Plan (C08_TP). Scrivi solo i test dei frame e del
+  livello (unità, integrazione, sistema) indicati nell'issue su cui lavori. Un
+  frame senza issue `[Test]` richiede una decisione del team.
+- Usa la struttura dell'infrastruttura comune (#130): helper in `tests/helpers/`,
+  dati in `tests/fixtures/`, test di unità in `tests/unit/`, test di
+  integrazione in `tests/integration/`.
+- Un test per frame, con l'identificativo del frame all'inizio del nome (es.
+  `TC_MD_1.4 – livello < 1 rifiutato`).
+- Gli esiti attesi vengono dall'oracolo del Test Plan e dal RAD, mai
+  dall'implementazione. Se il sistema si comporta diversamente, il test resta
+  rosso e si apre una issue `bug` collegata all'issue `[Test]`.
+- Solo dati fittizi. Ogni file usa un database isolato e lo elimina alla fine.
+  I documenti con dati sanitari si inseriscono tramite i model, quindi cifrati.
+- Un test che dipende da una funzionalità non ancora su `main` si salta con un
+  motivo esplicito, non si simula. Non indebolire, saltare o rimuovere test
+  esistenti per far passare una PR.
+- Aggiorna la tabella di tracciabilità frame → test in `tests/README.md`.
 
 ## Cosa richiede una PR separata del team
 
