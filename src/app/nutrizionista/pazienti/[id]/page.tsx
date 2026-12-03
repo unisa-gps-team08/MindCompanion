@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { RiepilogoQuestionariPaziente } from "@/components/RiepilogoQuestionariPaziente";
 import { SchedaPazienteNutrizionista } from "@/components/SchedaPazienteNutrizionista";
 import { Skeleton } from "@/components/ui/skeleton";
 
@@ -22,11 +23,24 @@ async function ContenutoSchedaNutrizionista({
 }) {
   const { id } = await params;
 
-  return <SchedaPazienteNutrizionista pazienteId={id} />;
+  const pazienteId = encodeURIComponent(id);
+
+  return (
+    <div className="flex flex-1 flex-col gap-6">
+      <SchedaPazienteNutrizionista pazienteId={id} />
+      <RiepilogoQuestionariPaziente
+        endpointApi={`/api/nutritionist/patients/${pazienteId}/questionnaires`}
+        percorsoQuestionari={`/nutrizionista/pazienti/${pazienteId}/questionari`}
+        titolo="Questionari alimentari"
+        etichettaCrea="Crea questionario alimentare"
+      />
+    </div>
+  );
 }
 
 // Scheda anagrafica del paziente associato al nutrizionista (RF_NT_6), con l'azione sul piano
-// alimentare che dipende dalla presenza del piano (RF_NT_1, RF_NT_5).
+// alimentare che dipende dalla presenza del piano (RF_NT_1, RF_NT_5) e il riquadro dei
+// questionari alimentari (RF_NT_3).
 export default function SchedaPazienteNutrizionistaPage({
   params,
 }: {
