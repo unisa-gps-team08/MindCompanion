@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useId, useState } from "react";
 import { Plus, Puzzle } from "lucide-react";
 import { EliminaPianoStimolazioneButton } from "@/components/EliminaPianoStimolazioneButton";
+import { SospendiPianoStimolazioneButton } from "@/components/SospendiPianoStimolazioneButton";
 import { ToastEsito, type DatiToast } from "@/components/ToastEsito";
 import { buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -27,9 +28,9 @@ type RispostaPiano = {
 };
 
 /**
- * Riquadro del piano di stimolazione nella scheda del paziente del medico (RF_MD_1, RF_MD_10):
+ * Riquadro del piano di stimolazione nella scheda del paziente del medico (RF_MD_1, RF_MD_5, RF_MD_10):
  * mostra "Aggiungi piano di stimolazione" solo se il paziente non ha un piano (Paziente 0..1
- * PianoStimolazione), altrimenti mostra i parametri del piano assegnato e l'azione di eliminazione.
+ * PianoStimolazione), altrimenti mostra i parametri del piano e le azioni consentite dallo stato.
  */
 export function RiepilogoPianoStimolazione({
   pazienteId,
@@ -41,6 +42,19 @@ export function RiepilogoPianoStimolazione({
   const [toast, setToast] = useState<DatiToast | null>(null);
   const idCodificato = encodeURIComponent(pazienteId);
   const chiudiToast = useCallback(() => setToast(null), []);
+
+  const gestisciSospensione = useCallback(
+    (pianoAggiornato: PianoStimolazioneDettaglio) => {
+      setStato({ fase: "presente", piano: pianoAggiornato });
+      setToast({
+        id: Date.now(),
+        tipo: "successo",
+        messaggio:
+          "Piano di stimolazione sospeso. Il paziente non potrà avviare nuove sessioni finché il piano non verrà riattivato.",
+      });
+    },
+    [],
+  );
 
   const gestisciEliminazione = useCallback(() => {
     setStato({ fase: "assente" });
@@ -59,9 +73,7 @@ export function RiepilogoPianoStimolazione({
       signal: controller.signal,
     })
       .then(async (risposta) => {
-        const dati = (await risposta
-          .json()
-          .catch(() => ({}))) as RispostaPiano;
+        const dati = (await risposta.json().catch(() => ({}))) as RispostaPiano;
         if (risposta.status === 404 && dati.pianoAssente === true) {
           setStato({ fase: "assente" });
           return;
@@ -177,6 +189,12 @@ export function RiepilogoPianoStimolazione({
               </div>
             </dl>
             <div className="flex flex-wrap items-center justify-end gap-3">
+              {stato.piano.stato === "ATTIVO" && (
+                <SospendiPianoStimolazioneButton
+                  pazienteId={pazienteId}
+                  onSospeso={gestisciSospensione}
+                />
+              )}
               <EliminaPianoStimolazioneButton
                 pazienteId={pazienteId}
                 onEliminato={gestisciEliminazione}
