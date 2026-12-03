@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFile, spawn } from "node:child_process";
-import { randomBytes } from "node:crypto";
+import { randomBytes, scryptSync } from "node:crypto";
 import { once } from "node:events";
 import { setTimeout } from "node:timers/promises";
 import { test } from "node:test";
@@ -25,6 +25,11 @@ const EMAIL_MEDICO_SEED = "medico@mindcompanion.test";
 const EMAIL_TUTORE_SEED = "tutore@mindcompanion.test";
 const EMAIL_PAZIENTE_SEED = "paziente@mindcompanion.test";
 const PASSWORD_SEED = "mindcompanion";
+const CHIAVE_CIFRATURA_TEST = scryptSync(
+  "mindcompanion-solo-sviluppo",
+  "mindcompanion",
+  32,
+).toString("base64");
 
 const DATE_COMPLETATE_SEED = [
   "2026-11-11T09:30:00Z",
@@ -126,7 +131,11 @@ test(
     );
 
     const uriTest = creaUriDatabaseIsolato(process.env.MONGODB_URI);
-    const envTest = { ...process.env, MONGODB_URI: uriTest };
+    const envTest = {
+      ...process.env,
+      MONGODB_URI: uriTest,
+      CHIAVE_CIFRATURA: CHIAVE_CIFRATURA_TEST,
+    };
 
     await execFileAsync(
       process.execPath,
