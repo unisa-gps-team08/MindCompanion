@@ -13,15 +13,15 @@ type ElencoQuestionariTutoreProps = {
   pazienteId: string;
   /** Scheda del paziente, a cui riporta il collegamento in caso di accesso negato. */
   percorsoScheda: string;
-  /** Pagina di compilazione di un questionario: riceve l'id del questionario. */
-  percorsoQuestionario: (questionarioId: string) => string;
+  /** Base delle pagine di compilazione: il collegamento di un questionario è `<base>/<id>`. */
+  percorsoBaseQuestionari: string;
 };
 
 type Stato = { chiave: string; questionari: RiepilogoQuestionario[]; errore: string | null; accessoNegato: boolean };
 
 // Questionari informativi che il medico ha inviato al tutore per il paziente (RF_TT_8, UI_TT_1):
 // quelli da compilare sono in evidenza, con il pulsante "Compila Questionario Medico".
-export function ElencoQuestionariTutore({ pazienteId, percorsoScheda, percorsoQuestionario }: ElencoQuestionariTutoreProps) {
+export function ElencoQuestionariTutore({ pazienteId, percorsoScheda, percorsoBaseQuestionari }: ElencoQuestionariTutoreProps) {
   const router = useRouter();
   const [tentativo, setTentativo] = useState(0);
   const [stato, setStato] = useState<Stato>({ chiave: "", questionari: [], errore: null, accessoNegato: false });
@@ -100,7 +100,7 @@ export function ElencoQuestionariTutore({ pazienteId, percorsoScheda, percorsoQu
         descrizione="Il medico ti ha inviato questi questionari: compilali e invia le risposte."
         questionari={daCompilare}
         pulsanteInvio={(questionario) => (
-          <Link href={percorsoQuestionario(questionario.id)} className={buttonVariants({ className: "h-11 px-4 text-base" })}>
+          <Link href={`${percorsoBaseQuestionari}/${encodeURIComponent(questionario.id)}`} className={buttonVariants({ className: "h-11 px-4 text-base" })}>
             Compila Questionario Medico
           </Link>
         )}
@@ -110,7 +110,7 @@ export function ElencoQuestionariTutore({ pazienteId, percorsoScheda, percorsoQu
         descrizione="Questionari già inviati: non si possono più modificare."
         questionari={completati}
         pulsanteInvio={(questionario) => (
-          <Link href={percorsoQuestionario(questionario.id)} className={buttonVariants({ variant: "outline", className: "h-11 px-4 text-base" })}>
+          <Link href={`${percorsoBaseQuestionari}/${encodeURIComponent(questionario.id)}`} className={buttonVariants({ variant: "outline", className: "h-11 px-4 text-base" })}>
             Visualizza
           </Link>
         )}

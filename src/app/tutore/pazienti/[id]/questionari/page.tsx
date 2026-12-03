@@ -5,7 +5,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 type ParametriPagina = { params: Promise<{ id: string }> };
 
-// L'id del paziente è noto solo a runtime: l'elenco si legge dentro Suspense.
+// L'id del paziente è noto solo a runtime: l'elenco si legge dentro Suspense. Al componente client
+// si passano solo stringhe: una funzione non può attraversare il confine server/client.
 async function ElencoDelPaziente({ params }: ParametriPagina) {
   const { id } = await params;
   const percorsoScheda = `/tutore/pazienti/${encodeURIComponent(id)}`;
@@ -17,7 +18,7 @@ async function ElencoDelPaziente({ params }: ParametriPagina) {
       <ElencoQuestionariTutore
         pazienteId={id}
         percorsoScheda={percorsoScheda}
-        percorsoQuestionario={(questionarioId) => `${percorsoScheda}/questionari/${encodeURIComponent(questionarioId)}`}
+        percorsoBaseQuestionari={`${percorsoScheda}/questionari`}
       />
     </>
   );
