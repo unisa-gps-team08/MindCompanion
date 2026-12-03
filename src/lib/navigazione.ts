@@ -116,6 +116,8 @@ const PATTERN_SCHEDA_PAZIENTE =
   /^\/(nutrizionista|medico|tutore)\/pazienti\/[^/]+$/;
 const PATTERN_ANDAMENTO_PAZIENTE =
   /^\/(medico|tutore)\/pazienti\/[^/]+\/andamento$/;
+const PATTERN_NUOVO_PIANO_STIMOLAZIONE =
+  /^\/medico\/pazienti\/[^/]+\/piano\/nuovo$/;
 
 function ricavaSottoPagina(pathname: string): string | undefined {
   if (SOTTOPAGINE_NOTE[pathname]) {
@@ -135,6 +137,9 @@ function ricavaSottoPagina(pathname: string): string | undefined {
   }
   if (PATTERN_ANDAMENTO_PAZIENTE.test(pathname)) {
     return "Andamento paziente";
+  }
+  if (PATTERN_NUOVO_PIANO_STIMOLAZIONE.test(pathname)) {
+    return "Crea piano di stimolazione";
   }
   if (PATTERN_SCHEDA_PAZIENTE.test(pathname)) {
     return "Scheda paziente";
