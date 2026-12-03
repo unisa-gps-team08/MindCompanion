@@ -5,6 +5,7 @@ import {
   creaPiano,
   elimina,
   getPiano,
+  revisiona,
 } from "@/db/models/PianoStimolazione";
 import { richiediRuolo, type EsitoAutorizzazione } from "@/lib/autorizzazione";
 import { validaParametriPiano } from "@/lib/pianoStimolazione";
@@ -16,6 +17,8 @@ const MESSAGGIO_PIANO_ESISTENTE =
   "Il paziente ha già un piano di stimolazione.";
 const MESSAGGIO_PIANO_ASSENTE =
   "Il paziente non ha ancora un piano di stimolazione.";
+const MESSAGGIO_PIANO_SOSPESO =
+  "Il piano di stimolazione è sospeso: riattivalo prima di modificarne i parametri.";
 const MESSAGGIO_CAMPI_NON_VALIDI =
   "Compila correttamente tutti i parametri obbligatori prima di confermare.";
 const INTESTAZIONI_NO_CACHE = { "Cache-Control": "no-store" };
@@ -119,6 +122,54 @@ export async function POST(request: Request, { params }: Contesto) {
       return rispostaJson({ errore: MESSAGGIO_PIANO_ESISTENTE }, 409);
     }
     return risposta503();
+  }
+}
+
+/**
+ * RevisionePianoStimolazioneControl (RF_MD_4, UC_MD_1, SD_UC_MD_1):
+ * il medico associato aggiorna livello di difficoltà, numero di esercizi e data di ultima
+ * revisione di un piano ATTIVO; risponde 409 se il piano è SOSPESO e 404 se assente.
+ */
+export async function PUT(request: Request, { params }: Contesto) {
+  try {
+    const accesso = await verificaAccessoPaziente(params);
+    if (accesso.risposta) return accesso.risposta;
+
+    const esito = validaParametriPiano(await request.json().catch(() => null));
+    if (!esito.valido) {
+      return rispostaJson(
+        { errore: MESSAGGIO_CAMPI_NON_VALIDI, campi: esito.errori },
+        400,
+      );
+    }
+
+    const piano = await revisiona(
+      accesso.pazienteId,
+      esito.valori.livelloDifficolta,
+      esito.valori.numeroEsercizi,
+    );
+    if (!piano) {
+      const pianoEsistente = await getPiano(accesso.pazienteId);
+      if (!pianoEsistente) {
+        return rispostaJson(
+          { errore: MESSAGGIO_PIANO_ASSENTE, pianoAssente: true },
+          404,
+        );
+      }
+      return rispostaJson(
+        { errore: MESSAGGIO_PIANO_SOSPESO, pianoSospeso: true },
+        409,
+      );
+    }
+
+    return rispostaJson({ piano }, 200);
+  } catch {
+    return rispostaJson(
+      {
+        errore: "Errore di connessione: salvataggio fallito, piano invariato.",
+      },
+      503,
+    );
   }
 }
 

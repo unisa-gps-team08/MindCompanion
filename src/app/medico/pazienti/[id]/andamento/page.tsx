@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { AndamentoPazienteView } from "@/components/AndamentoPazienteView";
+import { AndamentoPazienteMedico } from "@/components/AndamentoPazienteMedico";
 import { AndamentoSkeleton } from "@/components/StatiAndamentoPaziente";
 
 type ParametriPagina = {
@@ -8,18 +8,10 @@ type ParametriPagina = {
 
 async function ContenutoAndamentoMedico({ params }: ParametriPagina) {
   const { id } = await params;
-  const pazienteId = encodeURIComponent(id);
-
-  return (
-    <AndamentoPazienteView
-      endpointApi={`/api/doctor/patients/${pazienteId}/progress`}
-      percorsoScheda={`/medico/pazienti/${pazienteId}`}
-      percorsoElenco="/medico"
-    />
-  );
+  return <AndamentoPazienteMedico pazienteId={id} />;
 }
 
-// AndamentoPazientePage lato medico (RF_MD_2, UI_MD_1, UC_MD_1 passi 5–6):
+// AndamentoPazientePage lato medico (RF_MD_2, RF_MD_4, UI_MD_1, UC_MD_1 passi 5–7):
 // il proxy riserva /medico al ruolo MEDICO; l'API verifica l'associazione con il paziente.
 export default function AndamentoPazienteMedicoPage({
   params,
