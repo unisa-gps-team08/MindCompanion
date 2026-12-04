@@ -95,6 +95,26 @@ export async function getSessioniSvolte(
 }
 
 /**
+ * Legge una sessione solo se appartiene al paziente indicato (RF_PZ_2): `null` per id non valido,
+ * sessione inesistente o di un altro paziente, così il chiamante non distingue i due casi.
+ */
+export async function getSessionePaziente(
+  pazienteId: string,
+  sessioneId: string,
+): Promise<SessioneStimolazioneDettaglio | null> {
+  if (!isObjectIdValido(pazienteId) || !isObjectIdValido(sessioneId)) {
+    return null;
+  }
+
+  const documento = await SessioneStimolazione.findOne({
+    _id: new Types.ObjectId(sessioneId),
+    paziente: new Types.ObjectId(pazienteId),
+  });
+
+  return documento ? mappaSessioneDettaglio(documento) : null;
+}
+
+/**
  * Restituisce le chiavi deduplicate degli esercizi presenti nelle ultime `numeroSessioni` sessioni
  * del paziente (indipendentemente dallo stato), per alimentare `OpzioniGenerazione.escludi` (#87).
  */
