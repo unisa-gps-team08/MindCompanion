@@ -4,7 +4,6 @@ import type { ComponentType, SVGProps } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  Building2Icon,
   PuzzleIcon,
   TrendingUpIcon,
   UserRoundIcon,
@@ -24,7 +23,6 @@ import { cn } from "@/lib/utils";
 
 const ICONE_MENU: Record<IconaMenu, ComponentType<SVGProps<SVGSVGElement>>> = {
   utenti: UsersIcon,
-  centri: Building2Icon,
   pazienti: UserRoundIcon,
   esercizi: PuzzleIcon,
   andamento: TrendingUpIcon,
