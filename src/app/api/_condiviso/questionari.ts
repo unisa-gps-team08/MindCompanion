@@ -7,6 +7,7 @@ import {
   creaQuestionario,
   elencoQuestionari,
   esisteQuestionario,
+  getRisposte,
   invia,
 } from "@/db/models/Questionario";
 import type { Ruolo } from "@/db/models/Utente";
@@ -109,6 +110,37 @@ export function creaElencoQuestionariGET(config: ConfigurazioneQuestionari) {
   };
 }
 
+/**
+ * GET delle risposte (VisualizzaRisposteQuestionarioControl, RF_MD_8; riusabile per RF_NT_2):
+ * solo per un questionario COMPLETATO. Per uno ancora da completare risponde 409 senza alcun
+ * dato, così la bozza resta visibile solo a chi compila.
+ */
+export function creaRisposteQuestionarioGET(config: ConfigurazioneQuestionari) {
+  return async function GET(
+    _request: Request,
+    { params }: ContestoQuestionario,
+  ) {
+    try {
+      const { id, qid } = await params;
+      const accesso = await accediAlPaziente(config, id);
+      if (accesso.risposta) return accesso.risposta;
+      if (!REGEX_ID.test(qid))
+        return risposta({ errore: "Questionario non trovato." }, 404);
+
+      const risposte = await getRisposte(qid, id, config.tipo);
+      if (risposte) return risposta(risposte, 200);
+      return (await esisteQuestionario(qid, id, config.tipo))
+        ? risposta(
+            { errore: "Il questionario non è ancora stato completato." },
+            409,
+          )
+        : risposta({ errore: "Questionario non trovato." }, 404);
+    } catch {
+      return risposta503();
+    }
+  };
+}
+
 /** POST: crea il questionario in stato CREATO dopo aver validato le domande lato server. */
 export function creaQuestionarioPOST(config: ConfigurazioneQuestionari) {
   return async function POST(request: Request, { params }: ContestoPaziente) {
@@ -136,19 +168,14 @@ export function creaQuestionarioPOST(config: ConfigurazioneQuestionari) {
   };
 }
 
-function leggiDestinatario(dati: unknown): string | null {
-  if (typeof dati !== "object" || dati === null || !("destinatario" in dati))
-    return null;
-  return typeof dati.destinatario === "string" ? dati.destinatario : null;
-}
-
 /**
- * POST di invio: il destinatario deve essere tra quelli possibili, calcolati al momento
- * dell'invio. Un questionario già inviato non si invia di nuovo (statechart).
+ * POST di invio: il questionario va a tutti i tutori associati al paziente o, se non ce ne
+ * sono, al paziente stesso, calcolati al momento dell'invio; vale la prima compilazione
+ * inviata. Un questionario già inviato non si invia di nuovo (statechart).
  */
 export function creaInvioQuestionarioPOST(config: ConfigurazioneQuestionari) {
   return async function POST(
-    request: Request,
+    _request: Request,
     { params }: ContestoQuestionario,
   ) {
     try {
@@ -158,21 +185,10 @@ export function creaInvioQuestionarioPOST(config: ConfigurazioneQuestionari) {
       if (!REGEX_ID.test(qid))
         return risposta({ errore: "Questionario non trovato." }, 404);
 
-      const destinatario = leggiDestinatario(
-        await request.json().catch(() => null),
+      const destinatari = destinatariPossibili(accesso.paziente).map(
+        (destinatario) => destinatario.id,
       );
-      const scelto = destinatariPossibili(accesso.paziente).find(
-        (possibile) => possibile.id === destinatario,
-      );
-      if (!scelto) {
-        const errore =
-          accesso.paziente.tutori.length > 0
-            ? "Scegli un tutore associato al paziente."
-            : "Il paziente non ha tutori: il questionario va inviato al paziente.";
-        return risposta({ errore, campi: { destinatario: errore } }, 400);
-      }
-
-      if (await invia(qid, id, config.tipo, [scelto.id])) {
+      if (await invia(qid, id, config.tipo, destinatari)) {
         return risposta({ id: qid, stato: "DA_COMPLETARE" }, 200);
       }
       return (await esisteQuestionario(qid, id, config.tipo))

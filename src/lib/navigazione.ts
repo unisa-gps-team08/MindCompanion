@@ -11,7 +11,7 @@ export type ProfiloUtente = {
 };
 
 export type IconaMenu =
-  "utenti" | "centri" | "pazienti" | "esercizi" | "andamento" | "alimentazione";
+  "utenti" | "pazienti" | "esercizi" | "andamento" | "alimentazione";
 
 export type VoceMenu = {
   titolo: string;
@@ -73,11 +73,6 @@ export const VOCI_MENU_PER_RUOLO: Record<RuoloUtente, readonly VoceMenu[]> = {
       icona: "pazienti",
       corrispondenzaEsatta: true,
       sottoPercorsi: ["/tutore/pazienti"],
-    },
-    {
-      titolo: "Centri e Attività",
-      percorso: "/tutore/centri",
-      icona: "centri",
     },
   ],
   PAZIENTE: [

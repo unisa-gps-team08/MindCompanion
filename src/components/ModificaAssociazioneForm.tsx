@@ -20,9 +20,9 @@ type ModificaAssociazioneFormProps = {
 type Toast = { tipo: "success" | "error"; messaggio: string } | null;
 
 const OPZIONI_RUOLO: { ruolo: RuoloFigura; etichetta: string }[] = [
-  { ruolo: "MEDICO", etichetta: "Medico (0..1)" },
-  { ruolo: "NUTRIZIONISTA", etichetta: "Nutrizionista (0..1)" },
-  { ruolo: "TUTORE", etichetta: "Tutori (0..*)" },
+  { ruolo: "MEDICO", etichetta: "Medico" },
+  { ruolo: "NUTRIZIONISTA", etichetta: "Nutrizionista" },
+  { ruolo: "TUTORE", etichetta: "Tutori" },
 ];
 
 // ModificaAssociazioneForm (RF_AD_10, nel RAD precedente RF_AD_12): l'amministratore sostituisce
@@ -182,15 +182,10 @@ export function ModificaAssociazioneForm({
         </div>
       )}
 
-      <div>
-        <h2 className="text-lg font-semibold">
-          Modifica associazioni — {associazioniAttuali.cognomePaziente}{" "}
-          {associazioniAttuali.nomePaziente}
-        </h2>
-        <p className="text-sm text-gray-600">
-          Massimo 1 medico e 1 nutrizionista per paziente; 0 o più tutori.
-        </p>
-      </div>
+      <h2 className="text-lg font-semibold">
+        Modifica associazioni — {associazioniAttuali.cognomePaziente}{" "}
+        {associazioniAttuali.nomePaziente}
+      </h2>
 
       <ul className="space-y-2 text-sm">
         <li className="flex flex-wrap items-center gap-2">
