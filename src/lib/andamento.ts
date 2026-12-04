@@ -64,6 +64,46 @@ export type RispostaAndamentoPaziente = {
   sessioni: SessioneAndamento[];
 };
 
+/** Esito di un esercizio nel dettaglio di una sessione (RF_PZ_2): giusto, sbagliato o mai risposto. */
+export type EsitoEsercizioSessione = "CORRETTA" | "ERRATA" | "NON_SVOLTO";
+
+/** Esercizio nel dettaglio di sessione: mai soluzione, chiave o aiuti, solo ciò che il paziente ha dato. */
+export type EsercizioDettaglioSessione = {
+  id: string;
+  quesito: string;
+  stimolo?: string;
+  esito: EsitoEsercizioSessione;
+  /** Ultima risposta confermata dal paziente, oppure `null` se non ne ha date. */
+  rispostaData: string | null;
+  /** Numero di risposte confermate (1 = corretta al primo tentativo). */
+  tentativi: number;
+};
+
+/** Payload di `GET /api/patient/sessions/[id]` (RF_PZ_2). */
+export type RispostaDettaglioSessione = {
+  sessione: SessioneAndamento;
+  esercizi: EsercizioDettaglioSessione[];
+};
+
+/** Payload di `GET /api/patient/progress` (RF_PZ_2): il paziente vede solo i propri dati. */
+export type RispostaAndamentoPersonale = Pick<
+  RispostaAndamentoPaziente,
+  "andamento" | "sessioni"
+>;
+
+const ETICHETTE_ESITO_ESERCIZIO: Readonly<
+  Record<EsitoEsercizioSessione, string>
+> = {
+  CORRETTA: "Risposta giusta",
+  ERRATA: "Risposta sbagliata",
+  NON_SVOLTO: "Non svolto",
+};
+
+/** Etichetta leggibile dell'esito di un esercizio. */
+export function formattaEsitoEsercizio(esito: EsitoEsercizioSessione): string {
+  return ETICHETTE_ESITO_ESERCIZIO[esito];
+}
+
 // Allineati a PARAMETRI_LIVELLO del Generatore Esercizi, replicati qui per non importare @/db nella View.
 const NOMI_LIVELLO: Readonly<Record<number, string>> = {
   1: "Iniziale",

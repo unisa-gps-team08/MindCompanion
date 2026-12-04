@@ -41,7 +41,7 @@ const risposta503 = () =>
   risposta({ errore: "Servizio non disponibile, riprova più tardi." }, 503);
 
 // Proietta la sessione nello storico senza esporre soluzioni, aiuti o risposte degli esercizi.
-function mappaSessioneAndamento(
+export function mappaSessioneAndamento(
   sessione: SessioneStimolazioneDettaglio,
 ): SessioneAndamento {
   const eserciziSvolti = sessione.esercizi.filter((esercizio) =>
