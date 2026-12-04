@@ -2,65 +2,920 @@
   "collezione": "utenti",
   "documenti": [
     {
-      "_id": { "$oid": "665000000000000000000001" },
+      "_id": {
+        "$oid": "665000000000000000000001"
+      },
       "nome": "Giovanni",
       "cognome": "Rossi",
       "codiceFiscale": "RSSGNN70A01H703X",
       "email": "admin@mindcompanion.test",
-      "dataNascita": { "$date": "1970-01-01T00:00:00Z" },
+      "dataNascita": {
+        "$date": "1970-01-01T00:00:00Z"
+      },
       "ruolo": "AMMINISTRATORE"
     },
     {
-      "_id": { "$oid": "665000000000000000000002" },
+      "_id": {
+        "$oid": "665000000000000000000002"
+      },
       "nome": "Laura",
       "cognome": "Bianchi",
       "codiceFiscale": "BNCLRA75C45H703K",
       "email": "medico@mindcompanion.test",
-      "dataNascita": { "$date": "1975-03-05T00:00:00Z" },
+      "dataNascita": {
+        "$date": "1975-03-05T00:00:00Z"
+      },
       "ruolo": "MEDICO",
       "codiceMedico": "MED-0001",
       "specializzazione": "Neurologia"
     },
     {
-      "_id": { "$oid": "665000000000000000000003" },
+      "_id": {
+        "$oid": "665000000000000000000003"
+      },
       "nome": "Marco",
       "cognome": "Verdi",
       "codiceFiscale": "VRDMRC80D10H703P",
       "email": "nutrizionista@mindcompanion.test",
-      "dataNascita": { "$date": "1980-04-10T00:00:00Z" },
+      "dataNascita": {
+        "$date": "1980-04-10T00:00:00Z"
+      },
       "ruolo": "NUTRIZIONISTA"
     },
     {
-      "_id": { "$oid": "665000000000000000000004" },
+      "_id": {
+        "$oid": "665000000000000000000004"
+      },
       "nome": "Antonio",
       "cognome": "Esposito",
       "codiceFiscale": "SPSNTN65E20H703Z",
       "email": "tutore@mindcompanion.test",
-      "dataNascita": { "$date": "1965-05-20T00:00:00Z" },
+      "dataNascita": {
+        "$date": "1965-05-20T00:00:00Z"
+      },
       "ruolo": "TUTORE"
     },
     {
-      "_id": { "$oid": "665000000000000000000005" },
+      "_id": {
+        "$oid": "665000000000000000000005"
+      },
       "nome": "Giuseppe",
       "cognome": "Russo",
       "codiceFiscale": "RSSGPP45H15H703M",
       "email": "paziente@mindcompanion.test",
-      "dataNascita": { "$date": "1945-06-15T00:00:00Z" },
+      "dataNascita": {
+        "$date": "1945-06-15T00:00:00Z"
+      },
       "ruolo": "PAZIENTE",
       "livelloTesto": "GRANDE",
-      "medico": { "$oid": "665000000000000000000002" },
-      "nutrizionista": { "$oid": "665000000000000000000003" },
-      "tutori": [{ "$oid": "665000000000000000000004" }]
+      "medico": {
+        "$oid": "665000000000000000000002"
+      },
+      "nutrizionista": {
+        "$oid": "665000000000000000000003"
+      },
+      "tutori": [
+        {
+          "$oid": "665000000000000000000004"
+        }
+      ]
     },
     {
-      "_id": { "$oid": "665000000000000000000006" },
+      "_id": {
+        "$oid": "665000000000000000000006"
+      },
       "nome": "Maria",
       "cognome": "Ferrari",
       "codiceFiscale": "FRRMRA48L50H703Q",
       "email": "paziente2@mindcompanion.test",
-      "dataNascita": { "$date": "1948-07-10T00:00:00Z" },
+      "dataNascita": {
+        "$date": "1948-07-10T00:00:00Z"
+      },
       "ruolo": "PAZIENTE",
       "livelloTesto": "NORMALE",
+      "medico": null,
+      "nutrizionista": null,
+      "tutori": []
+    },
+    {
+      "_id": {
+        "$oid": "665000000000000000000010"
+      },
+      "nome": "Chiara",
+      "cognome": "Lombardi",
+      "codiceFiscale": "LMBCHR82B54H703O",
+      "email": "admin10@mindcompanion.test",
+      "dataNascita": {
+        "$date": "1982-02-14T00:00:00Z"
+      },
+      "ruolo": "AMMINISTRATORE"
+    },
+    {
+      "_id": {
+        "$oid": "665000000000000000000011"
+      },
+      "nome": "Davide",
+      "cognome": "Moretti",
+      "codiceFiscale": "MRTDVD76P23F912C",
+      "email": "admin11@mindcompanion.test",
+      "dataNascita": {
+        "$date": "1976-09-23T00:00:00Z"
+      },
+      "ruolo": "AMMINISTRATORE"
+    },
+    {
+      "_id": {
+        "$oid": "665000000000000000000012"
+      },
+      "nome": "Francesco",
+      "cognome": "Romano",
+      "codiceFiscale": "RMNFNC72E11H703X",
+      "email": "medico10@mindcompanion.test",
+      "dataNascita": {
+        "$date": "1972-05-11T00:00:00Z"
+      },
+      "ruolo": "MEDICO",
+      "codiceMedico": "MED-0010",
+      "specializzazione": "Geriatria"
+    },
+    {
+      "_id": {
+        "$oid": "665000000000000000000013"
+      },
+      "nome": "Silvia",
+      "cognome": "Conti",
+      "codiceFiscale": "CNTSLV79S43F839Q",
+      "email": "medico11@mindcompanion.test",
+      "dataNascita": {
+        "$date": "1979-11-03T00:00:00Z"
+      },
+      "ruolo": "MEDICO",
+      "codiceMedico": "MED-0011",
+      "specializzazione": "Neurologia"
+    },
+    {
+      "_id": {
+        "$oid": "665000000000000000000014"
+      },
+      "nome": "Andrea",
+      "cognome": "Gallo",
+      "codiceFiscale": "GLLNDR68L19F912S",
+      "email": "medico12@mindcompanion.test",
+      "dataNascita": {
+        "$date": "1968-07-19T00:00:00Z"
+      },
+      "ruolo": "MEDICO",
+      "codiceMedico": "MED-0012",
+      "specializzazione": "Psichiatria"
+    },
+    {
+      "_id": {
+        "$oid": "665000000000000000000015"
+      },
+      "nome": "Federica",
+      "cognome": "Mancini",
+      "codiceFiscale": "MNCFRC83A68H703A",
+      "email": "medico13@mindcompanion.test",
+      "dataNascita": {
+        "$date": "1983-01-28T00:00:00Z"
+      },
+      "ruolo": "MEDICO",
+      "codiceMedico": "MED-0013",
+      "specializzazione": "Medicina Interna"
+    },
+    {
+      "_id": {
+        "$oid": "665000000000000000000016"
+      },
+      "nome": "Stefano",
+      "cognome": "Ricci",
+      "codiceFiscale": "RCCSFN74M06F839F",
+      "email": "medico14@mindcompanion.test",
+      "dataNascita": {
+        "$date": "1974-08-06T00:00:00Z"
+      },
+      "ruolo": "MEDICO",
+      "codiceMedico": "MED-0014",
+      "specializzazione": "Neuropsicologia"
+    },
+    {
+      "_id": {
+        "$oid": "665000000000000000000017"
+      },
+      "nome": "Valentina",
+      "cognome": "Costa",
+      "codiceFiscale": "CSTVNT85C57H703X",
+      "email": "nutrizionista10@mindcompanion.test",
+      "dataNascita": {
+        "$date": "1985-03-17T00:00:00Z"
+      },
+      "ruolo": "NUTRIZIONISTA"
+    },
+    {
+      "_id": {
+        "$oid": "665000000000000000000018"
+      },
+      "nome": "Matteo",
+      "cognome": "Giordano",
+      "codiceFiscale": "GRDMTT81R25F912D",
+      "email": "nutrizionista11@mindcompanion.test",
+      "dataNascita": {
+        "$date": "1981-10-25T00:00:00Z"
+      },
+      "ruolo": "NUTRIZIONISTA"
+    },
+    {
+      "_id": {
+        "$oid": "665000000000000000000019"
+      },
+      "nome": "Sara",
+      "cognome": "Rizzo",
+      "codiceFiscale": "RZZSRA87H49F839Q",
+      "email": "nutrizionista12@mindcompanion.test",
+      "dataNascita": {
+        "$date": "1987-06-09T00:00:00Z"
+      },
+      "ruolo": "NUTRIZIONISTA"
+    },
+    {
+      "_id": {
+        "$oid": "66500000000000000000001a"
+      },
+      "nome": "Luca",
+      "cognome": "Barbieri",
+      "codiceFiscale": "BRBLCU78T02H703Y",
+      "email": "nutrizionista13@mindcompanion.test",
+      "dataNascita": {
+        "$date": "1978-12-02T00:00:00Z"
+      },
+      "ruolo": "NUTRIZIONISTA"
+    },
+    {
+      "_id": {
+        "$oid": "66500000000000000000001b"
+      },
+      "nome": "Giulia",
+      "cognome": "Fontana",
+      "codiceFiscale": "FNTGLI89D61F912B",
+      "email": "nutrizionista14@mindcompanion.test",
+      "dataNascita": {
+        "$date": "1989-04-21T00:00:00Z"
+      },
+      "ruolo": "NUTRIZIONISTA"
+    },
+    {
+      "_id": {
+        "$oid": "66500000000000000000001c"
+      },
+      "nome": "Paola",
+      "cognome": "Santoro",
+      "codiceFiscale": "SNTPLA69A52H703U",
+      "email": "tutore10@mindcompanion.test",
+      "dataNascita": {
+        "$date": "1969-01-12T00:00:00Z"
+      },
+      "ruolo": "TUTORE"
+    },
+    {
+      "_id": {
+        "$oid": "66500000000000000000001d"
+      },
+      "nome": "Roberto",
+      "cognome": "Marino",
+      "codiceFiscale": "MRNRRT64M30F912Q",
+      "email": "tutore11@mindcompanion.test",
+      "dataNascita": {
+        "$date": "1964-08-30T00:00:00Z"
+      },
+      "ruolo": "TUTORE"
+    },
+    {
+      "_id": {
+        "$oid": "66500000000000000000001e"
+      },
+      "nome": "Alessandra",
+      "cognome": "Greco",
+      "codiceFiscale": "GRCLSN73E44F839H",
+      "email": "tutore12@mindcompanion.test",
+      "dataNascita": {
+        "$date": "1973-05-04T00:00:00Z"
+      },
+      "ruolo": "TUTORE"
+    },
+    {
+      "_id": {
+        "$oid": "66500000000000000000001f"
+      },
+      "nome": "Massimo",
+      "cognome": "Bruno",
+      "codiceFiscale": "BRNMSM67S18H703C",
+      "email": "tutore13@mindcompanion.test",
+      "dataNascita": {
+        "$date": "1967-11-18T00:00:00Z"
+      },
+      "ruolo": "TUTORE"
+    },
+    {
+      "_id": {
+        "$oid": "665000000000000000000020"
+      },
+      "nome": "Simona",
+      "cognome": "Galli",
+      "codiceFiscale": "GLLSMN71C67F912B",
+      "email": "tutore14@mindcompanion.test",
+      "dataNascita": {
+        "$date": "1971-03-27T00:00:00Z"
+      },
+      "ruolo": "TUTORE"
+    },
+    {
+      "_id": {
+        "$oid": "665000000000000000000021"
+      },
+      "nome": "Claudio",
+      "cognome": "Ferrara",
+      "codiceFiscale": "FRRCLD66P09F839K",
+      "email": "tutore15@mindcompanion.test",
+      "dataNascita": {
+        "$date": "1966-09-09T00:00:00Z"
+      },
+      "ruolo": "TUTORE"
+    },
+    {
+      "_id": {
+        "$oid": "665000000000000000000022"
+      },
+      "nome": "Monica",
+      "cognome": "De Santis",
+      "codiceFiscale": "DSNMNC75L55H703Y",
+      "email": "tutore16@mindcompanion.test",
+      "dataNascita": {
+        "$date": "1975-07-15T00:00:00Z"
+      },
+      "ruolo": "TUTORE"
+    },
+    {
+      "_id": {
+        "$oid": "665000000000000000000023"
+      },
+      "nome": "Giorgio",
+      "cognome": "Leone",
+      "codiceFiscale": "LNEGRG62T22F912M",
+      "email": "tutore17@mindcompanion.test",
+      "dataNascita": {
+        "$date": "1962-12-22T00:00:00Z"
+      },
+      "ruolo": "TUTORE"
+    },
+    {
+      "_id": {
+        "$oid": "665000000000000000000024"
+      },
+      "nome": "Cristina",
+      "cognome": "Longo",
+      "codiceFiscale": "LNGCST77D48F839L",
+      "email": "tutore18@mindcompanion.test",
+      "dataNascita": {
+        "$date": "1977-04-08T00:00:00Z"
+      },
+      "ruolo": "TUTORE"
+    },
+    {
+      "_id": {
+        "$oid": "665000000000000000000025"
+      },
+      "nome": "Anna",
+      "cognome": "Colombo",
+      "codiceFiscale": "CLMNNA46B59H703J",
+      "email": "paziente10@mindcompanion.test",
+      "dataNascita": {
+        "$date": "1946-02-19T00:00:00Z"
+      },
+      "ruolo": "PAZIENTE",
+      "livelloTesto": "GRANDE",
+      "medico": {
+        "$oid": "665000000000000000000002"
+      },
+      "nutrizionista": {
+        "$oid": "665000000000000000000003"
+      },
+      "tutori": [
+        {
+          "$oid": "665000000000000000000004"
+        },
+        {
+          "$oid": "66500000000000000000001c"
+        }
+      ]
+    },
+    {
+      "_id": {
+        "$oid": "665000000000000000000026"
+      },
+      "nome": "Luigi",
+      "cognome": "Ferraro",
+      "codiceFiscale": "FRRLGU42R07F912W",
+      "email": "paziente11@mindcompanion.test",
+      "dataNascita": {
+        "$date": "1942-10-07T00:00:00Z"
+      },
+      "ruolo": "PAZIENTE",
+      "livelloTesto": "MOLTO_GRANDE",
+      "medico": {
+        "$oid": "665000000000000000000002"
+      },
+      "nutrizionista": {
+        "$oid": "665000000000000000000017"
+      },
+      "tutori": [
+        {
+          "$oid": "66500000000000000000001c"
+        }
+      ]
+    },
+    {
+      "_id": {
+        "$oid": "665000000000000000000027"
+      },
+      "nome": "Rosa",
+      "cognome": "Serra",
+      "codiceFiscale": "SRRRSO50E64F839J",
+      "email": "paziente12@mindcompanion.test",
+      "dataNascita": {
+        "$date": "1950-05-24T00:00:00Z"
+      },
+      "ruolo": "PAZIENTE",
+      "livelloTesto": "NORMALE",
+      "medico": {
+        "$oid": "665000000000000000000002"
+      },
+      "nutrizionista": {
+        "$oid": "665000000000000000000003"
+      },
+      "tutori": []
+    },
+    {
+      "_id": {
+        "$oid": "665000000000000000000028"
+      },
+      "nome": "Pietro",
+      "cognome": "Caruso",
+      "codiceFiscale": "CRSPTR44M13H703U",
+      "email": "paziente13@mindcompanion.test",
+      "dataNascita": {
+        "$date": "1944-08-13T00:00:00Z"
+      },
+      "ruolo": "PAZIENTE",
+      "livelloTesto": "GRANDE",
+      "medico": {
+        "$oid": "665000000000000000000012"
+      },
+      "nutrizionista": {
+        "$oid": "665000000000000000000017"
+      },
+      "tutori": [
+        {
+          "$oid": "66500000000000000000001d"
+        }
+      ]
+    },
+    {
+      "_id": {
+        "$oid": "665000000000000000000029"
+      },
+      "nome": "Teresa",
+      "cognome": "Martino",
+      "codiceFiscale": "MRTTRS49A69F912Q",
+      "email": "paziente14@mindcompanion.test",
+      "dataNascita": {
+        "$date": "1949-01-29T00:00:00Z"
+      },
+      "ruolo": "PAZIENTE",
+      "livelloTesto": "NORMALE",
+      "medico": {
+        "$oid": "665000000000000000000012"
+      },
+      "nutrizionista": {
+        "$oid": "665000000000000000000018"
+      },
+      "tutori": [
+        {
+          "$oid": "66500000000000000000001d"
+        },
+        {
+          "$oid": "66500000000000000000001e"
+        }
+      ]
+    },
+    {
+      "_id": {
+        "$oid": "66500000000000000000002a"
+      },
+      "nome": "Giovanni",
+      "cognome": "Marchetti",
+      "codiceFiscale": "MRCGNN41S04F839C",
+      "email": "paziente15@mindcompanion.test",
+      "dataNascita": {
+        "$date": "1941-11-04T00:00:00Z"
+      },
+      "ruolo": "PAZIENTE",
+      "livelloTesto": "MOLTO_GRANDE",
+      "medico": {
+        "$oid": "665000000000000000000012"
+      },
+      "nutrizionista": null,
+      "tutori": [
+        {
+          "$oid": "66500000000000000000001e"
+        }
+      ]
+    },
+    {
+      "_id": {
+        "$oid": "66500000000000000000002b"
+      },
+      "nome": "Carmela",
+      "cognome": "Vitale",
+      "codiceFiscale": "VTLCML53D56H703I",
+      "email": "paziente16@mindcompanion.test",
+      "dataNascita": {
+        "$date": "1953-04-16T00:00:00Z"
+      },
+      "ruolo": "PAZIENTE",
+      "livelloTesto": "GRANDE",
+      "medico": {
+        "$oid": "665000000000000000000012"
+      },
+      "nutrizionista": {
+        "$oid": "665000000000000000000017"
+      },
+      "tutori": []
+    },
+    {
+      "_id": {
+        "$oid": "66500000000000000000002c"
+      },
+      "nome": "Salvatore",
+      "cognome": "Amato",
+      "codiceFiscale": "MTASVT47P22F912N",
+      "email": "paziente17@mindcompanion.test",
+      "dataNascita": {
+        "$date": "1947-09-22T00:00:00Z"
+      },
+      "ruolo": "PAZIENTE",
+      "livelloTesto": "NORMALE",
+      "medico": {
+        "$oid": "665000000000000000000013"
+      },
+      "nutrizionista": {
+        "$oid": "665000000000000000000018"
+      },
+      "tutori": [
+        {
+          "$oid": "66500000000000000000001f"
+        }
+      ]
+    },
+    {
+      "_id": {
+        "$oid": "66500000000000000000002d"
+      },
+      "nome": "Lucia",
+      "cognome": "Testa",
+      "codiceFiscale": "TSTLCU43H45F839U",
+      "email": "paziente18@mindcompanion.test",
+      "dataNascita": {
+        "$date": "1943-06-05T00:00:00Z"
+      },
+      "ruolo": "PAZIENTE",
+      "livelloTesto": "GRANDE",
+      "medico": {
+        "$oid": "665000000000000000000013"
+      },
+      "nutrizionista": {
+        "$oid": "665000000000000000000019"
+      },
+      "tutori": [
+        {
+          "$oid": "66500000000000000000001f"
+        },
+        {
+          "$oid": "665000000000000000000020"
+        }
+      ]
+    },
+    {
+      "_id": {
+        "$oid": "66500000000000000000002e"
+      },
+      "nome": "Vincenzo",
+      "cognome": "Pellegrini",
+      "codiceFiscale": "PLLVCN51T11H703N",
+      "email": "paziente19@mindcompanion.test",
+      "dataNascita": {
+        "$date": "1951-12-11T00:00:00Z"
+      },
+      "ruolo": "PAZIENTE",
+      "livelloTesto": "NORMALE",
+      "medico": {
+        "$oid": "665000000000000000000013"
+      },
+      "nutrizionista": {
+        "$oid": "665000000000000000000019"
+      },
+      "tutori": [
+        {
+          "$oid": "665000000000000000000020"
+        }
+      ]
+    },
+    {
+      "_id": {
+        "$oid": "66500000000000000000002f"
+      },
+      "nome": "Franca",
+      "cognome": "Rinaldi",
+      "codiceFiscale": "RNLFNC40C48F912R",
+      "email": "paziente20@mindcompanion.test",
+      "dataNascita": {
+        "$date": "1940-03-08T00:00:00Z"
+      },
+      "ruolo": "PAZIENTE",
+      "livelloTesto": "MOLTO_GRANDE",
+      "medico": {
+        "$oid": "665000000000000000000013"
+      },
+      "nutrizionista": null,
+      "tutori": []
+    },
+    {
+      "_id": {
+        "$oid": "665000000000000000000030"
+      },
+      "nome": "Domenico",
+      "cognome": "De Luca",
+      "codiceFiscale": "DLCDNC48L17F839F",
+      "email": "paziente21@mindcompanion.test",
+      "dataNascita": {
+        "$date": "1948-07-17T00:00:00Z"
+      },
+      "ruolo": "PAZIENTE",
+      "livelloTesto": "GRANDE",
+      "medico": {
+        "$oid": "665000000000000000000014"
+      },
+      "nutrizionista": {
+        "$oid": "66500000000000000000001a"
+      },
+      "tutori": [
+        {
+          "$oid": "665000000000000000000021"
+        }
+      ]
+    },
+    {
+      "_id": {
+        "$oid": "665000000000000000000031"
+      },
+      "nome": "Elena",
+      "cognome": "Fabbri",
+      "codiceFiscale": "FBBLNE54B66H703O",
+      "email": "paziente22@mindcompanion.test",
+      "dataNascita": {
+        "$date": "1954-02-26T00:00:00Z"
+      },
+      "ruolo": "PAZIENTE",
+      "livelloTesto": "NORMALE",
+      "medico": {
+        "$oid": "665000000000000000000014"
+      },
+      "nutrizionista": {
+        "$oid": "66500000000000000000001a"
+      },
+      "tutori": [
+        {
+          "$oid": "665000000000000000000021"
+        },
+        {
+          "$oid": "665000000000000000000022"
+        }
+      ]
+    },
+    {
+      "_id": {
+        "$oid": "665000000000000000000032"
+      },
+      "nome": "Bruno",
+      "cognome": "Morelli",
+      "codiceFiscale": "MRLBRN39R14F912X",
+      "email": "paziente23@mindcompanion.test",
+      "dataNascita": {
+        "$date": "1939-10-14T00:00:00Z"
+      },
+      "ruolo": "PAZIENTE",
+      "livelloTesto": "MOLTO_GRANDE",
+      "medico": {
+        "$oid": "665000000000000000000014"
+      },
+      "nutrizionista": {
+        "$oid": "66500000000000000000001b"
+      },
+      "tutori": [
+        {
+          "$oid": "665000000000000000000022"
+        }
+      ]
+    },
+    {
+      "_id": {
+        "$oid": "665000000000000000000033"
+      },
+      "nome": "Rita",
+      "cognome": "Orlando",
+      "codiceFiscale": "RLNRTI45E43F839E",
+      "email": "paziente24@mindcompanion.test",
+      "dataNascita": {
+        "$date": "1945-05-03T00:00:00Z"
+      },
+      "ruolo": "PAZIENTE",
+      "livelloTesto": "GRANDE",
+      "medico": {
+        "$oid": "665000000000000000000015"
+      },
+      "nutrizionista": {
+        "$oid": "66500000000000000000001b"
+      },
+      "tutori": [
+        {
+          "$oid": "665000000000000000000023"
+        }
+      ]
+    },
+    {
+      "_id": {
+        "$oid": "665000000000000000000034"
+      },
+      "nome": "Angelo",
+      "cognome": "Gentile",
+      "codiceFiscale": "GNTNGL52M28H703K",
+      "email": "paziente25@mindcompanion.test",
+      "dataNascita": {
+        "$date": "1952-08-28T00:00:00Z"
+      },
+      "ruolo": "PAZIENTE",
+      "livelloTesto": "NORMALE",
+      "medico": {
+        "$oid": "665000000000000000000015"
+      },
+      "nutrizionista": {
+        "$oid": "665000000000000000000018"
+      },
+      "tutori": [
+        {
+          "$oid": "665000000000000000000023"
+        }
+      ]
+    },
+    {
+      "_id": {
+        "$oid": "665000000000000000000035"
+      },
+      "nome": "Caterina",
+      "cognome": "Palmieri",
+      "codiceFiscale": "PLMCRN46S59F912K",
+      "email": "paziente26@mindcompanion.test",
+      "dataNascita": {
+        "$date": "1946-11-19T00:00:00Z"
+      },
+      "ruolo": "PAZIENTE",
+      "livelloTesto": "GRANDE",
+      "medico": {
+        "$oid": "665000000000000000000015"
+      },
+      "nutrizionista": {
+        "$oid": "665000000000000000000019"
+      },
+      "tutori": []
+    },
+    {
+      "_id": {
+        "$oid": "665000000000000000000036"
+      },
+      "nome": "Pasquale",
+      "cognome": "Coppola",
+      "codiceFiscale": "CPPPQL41D09F839L",
+      "email": "paziente27@mindcompanion.test",
+      "dataNascita": {
+        "$date": "1941-04-09T00:00:00Z"
+      },
+      "ruolo": "PAZIENTE",
+      "livelloTesto": "MOLTO_GRANDE",
+      "medico": {
+        "$oid": "665000000000000000000016"
+      },
+      "nutrizionista": {
+        "$oid": "66500000000000000000001a"
+      },
+      "tutori": [
+        {
+          "$oid": "665000000000000000000024"
+        }
+      ]
+    },
+    {
+      "_id": {
+        "$oid": "665000000000000000000037"
+      },
+      "nome": "Giuseppina",
+      "cognome": "D'Angelo",
+      "codiceFiscale": "DNGGPP49P41H703L",
+      "email": "paziente28@mindcompanion.test",
+      "dataNascita": {
+        "$date": "1949-09-01T00:00:00Z"
+      },
+      "ruolo": "PAZIENTE",
+      "livelloTesto": "GRANDE",
+      "medico": {
+        "$oid": "665000000000000000000016"
+      },
+      "nutrizionista": {
+        "$oid": "66500000000000000000001b"
+      },
+      "tutori": [
+        {
+          "$oid": "665000000000000000000024"
+        },
+        {
+          "$oid": "665000000000000000000004"
+        }
+      ]
+    },
+    {
+      "_id": {
+        "$oid": "665000000000000000000038"
+      },
+      "nome": "Franco",
+      "cognome": "Sorrentino",
+      "codiceFiscale": "SRRFNC55A15F912Z",
+      "email": "paziente29@mindcompanion.test",
+      "dataNascita": {
+        "$date": "1955-01-15T00:00:00Z"
+      },
+      "ruolo": "PAZIENTE",
+      "livelloTesto": "NORMALE",
+      "medico": {
+        "$oid": "665000000000000000000016"
+      },
+      "nutrizionista": null,
+      "tutori": []
+    },
+    {
+      "_id": {
+        "$oid": "665000000000000000000039"
+      },
+      "nome": "Margherita",
+      "cognome": "Grasso",
+      "codiceFiscale": "GRSMGH44L63F839A",
+      "email": "paziente30@mindcompanion.test",
+      "dataNascita": {
+        "$date": "1944-07-23T00:00:00Z"
+      },
+      "ruolo": "PAZIENTE",
+      "livelloTesto": "GRANDE",
+      "medico": null,
+      "nutrizionista": null,
+      "tutori": []
+    },
+    {
+      "_id": {
+        "$oid": "66500000000000000000003a"
+      },
+      "nome": "Nicola",
+      "cognome": "Ruggiero",
+      "codiceFiscale": "RGGNCL56C30H703N",
+      "email": "paziente31@mindcompanion.test",
+      "dataNascita": {
+        "$date": "1956-03-30T00:00:00Z"
+      },
+      "ruolo": "PAZIENTE",
+      "livelloTesto": "NORMALE",
+      "medico": null,
+      "nutrizionista": null,
+      "tutori": []
+    },
+    {
+      "_id": {
+        "$oid": "66500000000000000000003b"
+      },
+      "nome": "Concetta",
+      "cognome": "Farina",
+      "codiceFiscale": "FRNCCT38T46F912A",
+      "email": "paziente32@mindcompanion.test",
+      "dataNascita": {
+        "$date": "1938-12-06T00:00:00Z"
+      },
+      "ruolo": "PAZIENTE",
+      "livelloTesto": "MOLTO_GRANDE",
       "medico": null,
       "nutrizionista": null,
       "tutori": []
