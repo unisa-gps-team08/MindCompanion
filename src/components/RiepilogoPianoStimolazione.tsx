@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useCallback, useEffect, useId, useState } from "react";
 import { Plus, Puzzle } from "lucide-react";
+import { Avviso } from "@/components/Avviso";
 import { EliminaPianoStimolazioneButton } from "@/components/EliminaPianoStimolazioneButton";
+import { RiattivaPianoStimolazioneButton } from "@/components/RiattivaPianoStimolazioneButton";
 import { SospendiPianoStimolazioneButton } from "@/components/SospendiPianoStimolazioneButton";
 import { ToastEsito, type DatiToast } from "@/components/ToastEsito";
 import { buttonVariants } from "@/components/ui/button";
@@ -28,7 +30,7 @@ type RispostaPiano = {
 };
 
 /**
- * Riquadro del piano di stimolazione nella scheda del paziente del medico (RF_MD_1, RF_MD_5, RF_MD_10):
+ * Riquadro del piano di stimolazione nella scheda del paziente del medico (RF_MD_1, RF_MD_5, RF_MD_6, RF_MD_10):
  * mostra "Aggiungi piano di stimolazione" solo se il paziente non ha un piano (Paziente 0..1
  * PianoStimolazione), altrimenti mostra i parametri del piano e le azioni consentite dallo stato.
  */
@@ -51,6 +53,19 @@ export function RiepilogoPianoStimolazione({
         tipo: "successo",
         messaggio:
           "Piano di stimolazione sospeso. Il paziente non potrà avviare nuove sessioni finché il piano non verrà riattivato.",
+      });
+    },
+    [],
+  );
+
+  const gestisciRiattivazione = useCallback(
+    (pianoAggiornato: PianoStimolazioneDettaglio) => {
+      setStato({ fase: "presente", piano: pianoAggiornato });
+      setToast({
+        id: Date.now(),
+        tipo: "successo",
+        messaggio:
+          "Piano di stimolazione riattivato. Il paziente può nuovamente avviare le sessioni di esercizi.",
       });
     },
     [],
@@ -152,6 +167,13 @@ export function RiepilogoPianoStimolazione({
 
         {stato.fase === "presente" && (
           <div className="flex flex-col gap-4">
+            {stato.piano.stato === "SOSPESO" && (
+              <Avviso tipo="informazione">
+                Piano sospeso: il paziente non può avviare nuove sessioni e la
+                modifica dei parametri non è consentita finché il piano non
+                viene riattivato.
+              </Avviso>
+            )}
             <dl className="grid gap-4 rounded-lg border border-border bg-background/60 p-4 sm:grid-cols-2 lg:grid-cols-4">
               <div>
                 <dt className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
@@ -189,10 +211,15 @@ export function RiepilogoPianoStimolazione({
               </div>
             </dl>
             <div className="flex flex-wrap items-center justify-end gap-3">
-              {stato.piano.stato === "ATTIVO" && (
+              {stato.piano.stato === "ATTIVO" ? (
                 <SospendiPianoStimolazioneButton
                   pazienteId={pazienteId}
                   onSospeso={gestisciSospensione}
+                />
+              ) : (
+                <RiattivaPianoStimolazioneButton
+                  pazienteId={pazienteId}
+                  onRiattivato={gestisciRiattivazione}
                 />
               )}
               <EliminaPianoStimolazioneButton
