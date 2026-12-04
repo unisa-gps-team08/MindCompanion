@@ -31,12 +31,14 @@ async function QuestionariDelPaziente({ params }: ParametriPagina) {
       percorsoQuestionari={`/medico/pazienti/${pazienteId}/questionari`}
       titolo="Questionari informativi"
       etichettaCrea="Crea questionario informativo"
+      consultaRisposte
     />
   );
 }
 
 // Scheda anagrafica del paziente associato al medico (RF_MD_3), con il collegamento all'andamento
-// (RF_MD_2) e i riquadri del piano di stimolazione (RF_MD_1) e dei questionari informativi (RF_MD_7, RF_MD_9).
+// (RF_MD_2) e i riquadri del piano di stimolazione (RF_MD_1) e dei questionari informativi (RF_MD_7,
+// RF_MD_9), da cui si consulta l'ultimo questionario compilato (RF_MD_8, UC_MD_2 passo 4).
 export default function SchedaPazienteMedicoPage({ params }: ParametriPagina) {
   return (
     <div className="flex flex-1 flex-col gap-6">
