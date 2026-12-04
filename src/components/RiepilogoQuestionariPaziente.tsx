@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useState } from "react";
-import { ClipboardList, Plus } from "lucide-react";
+import { ClipboardList, Eye, Plus } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
@@ -12,6 +12,7 @@ import {
 } from "@/lib/questionario";
 
 type Conteggi = Record<(typeof STATI_QUESTIONARIO)[number], number>;
+type Riepilogo = { conteggi: Conteggi; ultimoCompletato: string | null };
 
 function contaPerStato(
   questionari: readonly RiepilogoQuestionario[],
@@ -21,6 +22,23 @@ function contaPerStato(
   return conteggi;
 }
 
+// Il questionario completato più di recente: quello che il medico consulta dalla scheda.
+function ultimoCompletato(
+  questionari: readonly RiepilogoQuestionario[],
+): string | null {
+  let ultimo: RiepilogoQuestionario | null = null;
+  for (const questionario of questionari) {
+    if (questionario.stato !== "COMPLETATO" || !questionario.dataCompletamento)
+      continue;
+    if (
+      !ultimo?.dataCompletamento ||
+      questionario.dataCompletamento > ultimo.dataCompletamento
+    )
+      ultimo = questionario;
+  }
+  return ultimo?.id ?? null;
+}
+
 type RiepilogoQuestionariPazienteProps = {
   /** Endpoint dei questionari del paziente, es. /api/doctor/patients/{id}/questionnaires. */
   endpointApi: string;
@@ -28,6 +46,8 @@ type RiepilogoQuestionariPazienteProps = {
   percorsoQuestionari: string;
   titolo: string;
   etichettaCrea: string;
+  /** Se c'è un questionario completato, propone le sue risposte in {percorsoQuestionari}/{id} (RF_MD_8). */
+  consultaRisposte?: boolean;
 };
 
 // Riquadro dei questionari nella scheda del paziente, comune al questionario informativo (RF_MD_7,
@@ -39,9 +59,10 @@ export function RiepilogoQuestionariPaziente({
   percorsoQuestionari,
   titolo,
   etichettaCrea,
+  consultaRisposte = false,
 }: RiepilogoQuestionariPazienteProps) {
   const idTitolo = useId();
-  const [conteggi, setConteggi] = useState<Conteggi | null | undefined>(
+  const [riepilogo, setRiepilogo] = useState<Riepilogo | null | undefined>(
     undefined,
   );
 
@@ -52,20 +73,23 @@ export function RiepilogoQuestionariPaziente({
         const dati = (await risposta.json().catch(() => ({}))) as {
           questionari?: RiepilogoQuestionario[];
         };
-        setConteggi(
+        setRiepilogo(
           risposta.ok && Array.isArray(dati.questionari)
-            ? contaPerStato(dati.questionari)
+            ? {
+                conteggi: contaPerStato(dati.questionari),
+                ultimoCompletato: ultimoCompletato(dati.questionari),
+              }
             : null,
         );
       })
       .catch((errore: unknown) => {
         if (!(errore instanceof DOMException && errore.name === "AbortError"))
-          setConteggi(null);
+          setRiepilogo(null);
       });
     return () => controller.abort();
   }, [endpointApi]);
 
-  if (conteggi === null) return null;
+  if (riepilogo === null) return null;
 
   return (
     <section
@@ -87,7 +111,7 @@ export function RiepilogoQuestionariPaziente({
         </div>
       </div>
 
-      {conteggi === undefined ? (
+      {riepilogo === undefined ? (
         <Skeleton className="h-8 w-full rounded-lg" />
       ) : (
         <ul aria-label="Stato dei questionari" className="flex flex-wrap gap-2">
@@ -96,7 +120,7 @@ export function RiepilogoQuestionariPaziente({
               key={stato}
               className="rounded-full bg-secondary px-3 py-1 text-sm font-medium text-secondary-foreground"
             >
-              {ETICHETTE_STATO_QUESTIONARIO[stato]}: {conteggi[stato]}
+              {ETICHETTE_STATO_QUESTIONARIO[stato]}: {riepilogo.conteggi[stato]}
             </li>
           ))}
         </ul>
@@ -119,6 +143,18 @@ export function RiepilogoQuestionariPaziente({
         >
           Vedi e invia i questionari
         </Link>
+        {consultaRisposte && riepilogo?.ultimoCompletato && (
+          <Link
+            href={`${percorsoQuestionari}/${encodeURIComponent(riepilogo.ultimoCompletato)}`}
+            className={buttonVariants({
+              variant: "outline",
+              className: "h-11 px-4 text-base",
+            })}
+          >
+            <Eye aria-hidden="true" />
+            Consulta l&apos;ultimo questionario compilato
+          </Link>
+        )}
       </div>
     </section>
   );

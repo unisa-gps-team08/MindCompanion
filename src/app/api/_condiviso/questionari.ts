@@ -7,6 +7,7 @@ import {
   creaQuestionario,
   elencoQuestionari,
   esisteQuestionario,
+  getRisposte,
   invia,
 } from "@/db/models/Questionario";
 import type { Ruolo } from "@/db/models/Utente";
@@ -103,6 +104,37 @@ export function creaElencoQuestionariGET(config: ConfigurazioneQuestionari) {
         { questionari, destinatari: destinatariPossibili(accesso.paziente) },
         200,
       );
+    } catch {
+      return risposta503();
+    }
+  };
+}
+
+/**
+ * GET delle risposte (VisualizzaRisposteQuestionarioControl, RF_MD_8; riusabile per RF_NT_2):
+ * solo per un questionario COMPLETATO. Per uno ancora da completare risponde 409 senza alcun
+ * dato, così la bozza resta visibile solo a chi compila.
+ */
+export function creaRisposteQuestionarioGET(config: ConfigurazioneQuestionari) {
+  return async function GET(
+    _request: Request,
+    { params }: ContestoQuestionario,
+  ) {
+    try {
+      const { id, qid } = await params;
+      const accesso = await accediAlPaziente(config, id);
+      if (accesso.risposta) return accesso.risposta;
+      if (!REGEX_ID.test(qid))
+        return risposta({ errore: "Questionario non trovato." }, 404);
+
+      const risposte = await getRisposte(qid, id, config.tipo);
+      if (risposte) return risposta(risposte, 200);
+      return (await esisteQuestionario(qid, id, config.tipo))
+        ? risposta(
+            { errore: "Il questionario non è ancora stato completato." },
+            409,
+          )
+        : risposta({ errore: "Questionario non trovato." }, 404);
     } catch {
       return risposta503();
     }
