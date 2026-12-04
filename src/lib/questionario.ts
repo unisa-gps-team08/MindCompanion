@@ -46,3 +46,14 @@ export type DestinatarioQuestionario = {
   cognome: string;
   ruolo: "TUTORE" | "PAZIENTE";
 };
+
+/** Risposte definitive di un questionario completato (RF_MD_8, RF_NT_2), mai la bozza. */
+export type RisposteQuestionario = {
+  id: string;
+  domande: DomandaQuestionario[];
+  /** Una per domanda, nello stesso ordine; "" se la domanda facoltativa non ha risposta. */
+  risposte: string[];
+  dataInvio: string | null;
+  dataCompletamento: string | null;
+  destinatari: DestinatarioQuestionario[];
+};

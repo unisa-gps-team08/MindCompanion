@@ -7,12 +7,15 @@ import {
   type Model,
 } from "mongoose";
 import { cifra, decifra } from "@/db/crittografia";
+import { Utente } from "@/db/models/Utente";
 import { risposteVuote, type QuestionarioDaCompilare } from "@/lib/compilazioneQuestionario";
 import {
   STATI_QUESTIONARIO,
   TIPI_QUESTIONARIO,
+  type DestinatarioQuestionario,
   type DomandaQuestionario,
   type RiepilogoQuestionario,
+  type RisposteQuestionario,
   type StatoQuestionario,
   type TipoQuestionario,
 } from "@/lib/questionario";
@@ -205,6 +208,67 @@ function filtroCompilabile(questionarioId: string, destinatarioId: string) {
 
 const sonoIdValidi = (...id: string[]) => id.every((valore) => PATTERN_OBJECT_ID.test(valore));
 
+type DomandaSalvata = { testo: string; obbligatoria: boolean; opzioni?: string[] | null };
+
+// Domande come le vede la View: le opzioni compaiono solo nelle domande a scelta multipla.
+function mappaDomande(domande: Iterable<DomandaSalvata>): DomandaQuestionario[] {
+  return Array.from(domande, (domanda) => ({
+    testo: domanda.testo,
+    obbligatoria: domanda.obbligatoria,
+    ...(domanda.opzioni && domanda.opzioni.length > 0 ? { opzioni: Array.from(domanda.opzioni) } : {}),
+  }));
+}
+
+// Nome, cognome e ruolo dei destinatari, nell'ordine dell'invio. Sono dati anagrafici, in chiaro.
+async function leggiDestinatari(idDestinatari: readonly Types.ObjectId[]): Promise<DestinatarioQuestionario[]> {
+  const utenti = await Utente.find({ _id: { $in: idDestinatari } })
+    .select("nome cognome ruolo")
+    .lean<{ _id: Types.ObjectId; nome: string; cognome: string; ruolo: string }[]>();
+  const perId = new Map(utenti.map((utente) => [utente._id.toString(), utente]));
+  return idDestinatari.flatMap((id) => {
+    const utente = perId.get(id.toString());
+    if (!utente) return [];
+    // Un utente eliminato dopo l'invio non compare tra i destinatari.
+    const ruolo = utente.ruolo === "TUTORE" || utente.ruolo === "PAZIENTE" ? utente.ruolo : null;
+    return ruolo ? [{ id: utente._id.toString(), nome: utente.nome, cognome: utente.cognome, ruolo }] : [];
+  });
+}
+
+/**
+ * getRisposte (RF_MD_8, RF_NT_2; class diagram: Questionario.getRisposte(pazienteId)): domande,
+ * risposte definitive decifrate, date e destinatari di un questionario COMPLETATO del paziente.
+ * Restituisce null se l'id non è valido o il questionario non esiste, non è del paziente, non è
+ * del tipo indicato o non è ancora completato. Non legge mai la bozza: resta visibile solo a chi
+ * compila.
+ */
+export async function getRisposte(
+  questionarioId: string,
+  pazienteId: string,
+  tipo: TipoQuestionario,
+): Promise<RisposteQuestionario | null> {
+  if (!sonoIdValidi(questionarioId, pazienteId)) return null;
+
+  const documento = await Questionario.findOne({
+    _id: new Types.ObjectId(questionarioId),
+    paziente: new Types.ObjectId(pazienteId),
+    tipo,
+    stato: "COMPLETATO",
+  }).select("domande risposte dataInvio dataCompletamento destinatari");
+  if (!documento) return null;
+
+  const domande = mappaDomande(documento.domande);
+  // I getter decifrano le risposte in lettura (RNF_FUN_4).
+  const risposte = documento.risposte ? Array.from(documento.risposte) : [];
+  return {
+    id: documento._id.toString(),
+    domande,
+    risposte: domande.map((_, indice) => risposte[indice] ?? ""),
+    dataInvio: documento.dataInvio ? documento.dataInvio.toISOString() : null,
+    dataCompletamento: documento.dataCompletamento ? documento.dataCompletamento.toISOString() : null,
+    destinatari: await leggiDestinatari(documento.destinatari),
+  };
+}
+
 /**
  * leggiQuestionarioDestinatario (RF_TT_8): domande e ultima bozza decifrata, oppure le risposte
  * inviate se il questionario è già COMPLETATO. Restituisce null se l'id non è valido, il
@@ -225,11 +289,7 @@ export async function leggiQuestionarioDestinatario(
   });
   if (!documento) return null;
 
-  const domande = Array.from(documento.domande, (domanda) => ({
-    testo: domanda.testo,
-    obbligatoria: domanda.obbligatoria,
-    ...(domanda.opzioni && domanda.opzioni.length > 0 ? { opzioni: Array.from(domanda.opzioni) } : {}),
-  }));
+  const domande = mappaDomande(documento.domande);
   // I getter decifrano le risposte in lettura (RNF_FUN_4).
   const salvate = documento.stato === "COMPLETATO" ? documento.risposte : documento.bozzaRisposte;
   const risposte = salvate ? Array.from(salvate) : [];

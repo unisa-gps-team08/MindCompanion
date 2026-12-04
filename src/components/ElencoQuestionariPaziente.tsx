@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
-import { ClipboardList, Plus } from "lucide-react";
+import { ClipboardList, Eye, Plus } from "lucide-react";
 import { Avviso } from "@/components/Avviso";
 import { SezioneQuestionari } from "@/components/SezioneQuestionari";
 import { ToastEsito, type DatiToast } from "@/components/ToastEsito";
@@ -27,6 +27,8 @@ type ElencoQuestionariPazienteProps = {
     destinatari: readonly DestinatarioQuestionario[],
     onInviato: () => void,
   ) => ReactNode;
+  /** Pagina delle risposte di un questionario completato (RF_MD_8); assente se non prevista. */
+  percorsoRisposte?: (questionarioId: string) => string;
 };
 
 type Stato =
@@ -57,6 +59,7 @@ export function ElencoQuestionariPaziente({
   etichettaCrea,
   appenaCreato,
   pulsanteInvio,
+  percorsoRisposte,
 }: ElencoQuestionariPazienteProps) {
   const router = useRouter();
   const percorso = usePathname();
@@ -185,6 +188,21 @@ export function ElencoQuestionariPaziente({
             titolo="Completati"
             descrizione="Compilati e inviati da uno dei destinatari."
             questionari={nelloStato(stato.questionari, "COMPLETATO")}
+            pulsanteInvio={
+              percorsoRisposte &&
+              ((questionario) => (
+                <Link
+                  href={percorsoRisposte(questionario.id)}
+                  className={buttonVariants({
+                    variant: "outline",
+                    className: "h-11 px-4 text-base",
+                  })}
+                >
+                  <Eye aria-hidden="true" />
+                  Visualizza risposte
+                </Link>
+              ))
+            }
           />
         </>
       )}
