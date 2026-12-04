@@ -83,7 +83,8 @@ const questionarioSchema = new Schema(
     // Medico (informativo) o nutrizionista (alimentare) che lo crea.
     autore: { type: Schema.Types.ObjectId, ref: "Utente", required: true },
     paziente: { type: Schema.Types.ObjectId, ref: "Paziente", required: true },
-    // Tutore scelto o, se il paziente non ha tutori, il paziente stesso (RF_MD_9, RF_NT_3).
+    // Tutori associati al paziente o, se non ce ne sono, il paziente stesso (RF_MD_9,
+    // RF_NT_3): vale la prima compilazione inviata.
     destinatari: {
       type: [{ type: Schema.Types.ObjectId, ref: "Utente" }],
       default: [],
@@ -270,8 +271,8 @@ export async function elencoQuestionariDestinatario(
 
 /**
  * salvaBozzaRisposte (RF_TT_8, passi 5.a1-5.a2): salva le risposte cifrate come bozza; lo stato
- * resta DA_COMPLETARE. Restituisce false se il questionario non è più compilabile, per esempio
- * perché è stato completato nel frattempo. Le risposte si cifrano qui in modo esplicito: cifra()
+ * resta DA_COMPLETARE. La bozza è unica e condivisa tra i destinatari. Restituisce false se il
+ * questionario non è più compilabile, per esempio perché è stato completato nel frattempo. Le risposte si cifrano qui in modo esplicito: cifra()
  * non cifra due volte, quindi il setter dello schema, se interviene, non cambia il risultato.
  */
 export async function salvaBozzaRisposte(

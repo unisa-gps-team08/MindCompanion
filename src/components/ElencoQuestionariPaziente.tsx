@@ -170,7 +170,7 @@ export function ElencoQuestionariPaziente({
         <>
           <SezioneQuestionari
             titolo="Da inviare"
-            descrizione="Creati ma non ancora inviati: puoi ancora sceglierne il destinatario."
+            descrizione="Creati ma non ancora inviati."
             questionari={nelloStato(stato.questionari, "CREATO")}
             pulsanteInvio={(questionario) =>
               pulsanteInvio(questionario, destinatari, questionarioInviato)
@@ -178,12 +178,12 @@ export function ElencoQuestionariPaziente({
           />
           <SezioneQuestionari
             titolo="Da completare"
-            descrizione="Inviati: il destinatario non li ha ancora compilati e inviati."
+            descrizione="Inviati: nessun destinatario li ha ancora compilati e inviati."
             questionari={nelloStato(stato.questionari, "DA_COMPLETARE")}
           />
           <SezioneQuestionari
             titolo="Completati"
-            descrizione="Compilati e inviati dal destinatario."
+            descrizione="Compilati e inviati da uno dei destinatari."
             questionari={nelloStato(stato.questionari, "COMPLETATO")}
           />
         </>
