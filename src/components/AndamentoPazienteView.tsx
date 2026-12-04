@@ -15,6 +15,7 @@ import {
 import { TabellaStoricoSessioni } from "@/components/TabellaStoricoSessioni";
 import { Button, buttonVariants } from "@/components/ui/button";
 import type { RispostaAndamentoPaziente } from "@/lib/andamento";
+import type { PianoStimolazioneDettaglio } from "@/lib/pianoStimolazione";
 
 type AndamentoPazienteViewProps = {
   /** Endpoint API di andamento, es. /api/doctor/patients/{id}/progress o /api/guardian/patients/{id}/progress. */
@@ -23,8 +24,11 @@ type AndamentoPazienteViewProps = {
   percorsoScheda: string;
   /** Percorso dell'elenco pazienti del ruolo (usato nel pannello 403), es. /medico. */
   percorsoElenco: string;
-  /** Azione facoltativa in fondo a destra (es. "Modifica piano di stimolazione" di RF_MD_4). */
-  azioneSecondaria?: (dati: RispostaAndamentoPaziente) => ReactNode;
+  /** Azione facoltativa in fondo a destra (es. "Modifica piano di stimolazione" di RF_MD_4 o "Riattiva piano" di RF_MD_6). */
+  azioneSecondaria?: (
+    dati: RispostaAndamentoPaziente,
+    aggiornaPiano: (piano: PianoStimolazioneDettaglio) => void,
+  ) => ReactNode;
 };
 
 type StatoCaricamento =
@@ -215,7 +219,18 @@ export function AndamentoPazienteView({
           <ArrowLeft aria-hidden="true" className="size-4" />
           <span>Torna alla scheda paziente</span>
         </Link>
-        {azioneSecondaria ? azioneSecondaria(stato.dati) : null}
+        {azioneSecondaria
+          ? azioneSecondaria(stato.dati, (pianoAggiornato) =>
+              setStato((corrente) =>
+                corrente.fase === "pronto"
+                  ? {
+                      ...corrente,
+                      dati: { ...corrente.dati, piano: pianoAggiornato },
+                    }
+                  : corrente,
+              ),
+            )
+          : null}
       </footer>
     </section>
   );
