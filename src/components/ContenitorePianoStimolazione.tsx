@@ -33,6 +33,7 @@ export type ContestoPianoCaricato = {
   piano: PianoStimolazioneDettaglio | null;
   segnalaAccessoNegato: (messaggio: string) => void;
   segnalaPianoSospeso: () => void;
+  aggiornaPiano: (piano: PianoStimolazioneDettaglio) => void;
 };
 
 type ContenitorePianoStimolazioneProps = {
@@ -256,6 +257,13 @@ export function ContenitorePianoStimolazione({
             fase: "caricato",
             paziente,
             piano: piano ? { ...piano, stato: "SOSPESO" } : null,
+          }),
+        aggiornaPiano: (pianoAggiornato) =>
+          setStato({
+            chiave: chiaveRichiesta,
+            fase: "caricato",
+            paziente,
+            piano: pianoAggiornato,
           }),
       })}
     </section>
