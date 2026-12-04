@@ -25,8 +25,9 @@ type InviaQuestionarioButtonProps = {
 };
 
 // InviaQuestionarioInformativoButton (RF_MD_9, tabella oggetti del RAD), comune anche al
-// questionario alimentare (RF_NT_3): scelta del tutore destinatario, o il paziente se non ha
-// tutori, e conferma. Dopo l'invio il questionario non si modifica più (statechart).
+// questionario alimentare (RF_NT_3): mostra a chi andrà il questionario (tutti i tutori
+// associati o, se non ce ne sono, il paziente) e chiede conferma. Dopo l'invio il
+// questionario non si modifica più (statechart).
 export function InviaQuestionarioButton({
   endpointInvio,
   destinatari,
@@ -34,9 +35,6 @@ export function InviaQuestionarioButton({
 }: InviaQuestionarioButtonProps) {
   const router = useRouter();
   const [aperto, setAperto] = useState(false);
-  const [scelto, setScelto] = useState<string | null>(
-    destinatari.length === 1 ? destinatari[0].id : null,
-  );
   const [inCorso, setInCorso] = useState(false);
   const [errore, setErrore] = useState<string | null>(null);
   const alPaziente =
@@ -49,18 +47,10 @@ export function InviaQuestionarioButton({
   }
 
   async function conferma() {
-    if (!scelto) {
-      setErrore("Scegli il tutore a cui inviare il questionario.");
-      return;
-    }
     setInCorso(true);
     setErrore(null);
     try {
-      const risposta = await fetch(endpointInvio, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ destinatario: scelto }),
-      });
+      const risposta = await fetch(endpointInvio, { method: "POST" });
       if (risposta.status === 401) {
         router.replace("/login");
         return;
@@ -100,32 +90,21 @@ export function InviaQuestionarioButton({
           <AlertDialogDescription>
             {alPaziente
               ? `Il paziente non ha tutori associati: il questionario sarà inviato a ${destinatari[0].nome} ${destinatari[0].cognome}.`
-              : "Scegli il tutore che lo compilerà."}{" "}
+              : "Il questionario sarà inviato a tutti i tutori associati al paziente: vale la prima compilazione inviata."}{" "}
             Dopo l&apos;invio non potrai più modificarlo.
           </AlertDialogDescription>
         </AlertDialogHeader>
         {!alPaziente && (
-          <div
-            role="radiogroup"
-            aria-label="Tutore destinatario"
-            className="flex flex-col gap-1"
+          <ul
+            aria-label="Destinatari"
+            className="flex flex-col gap-1 text-base"
           >
             {destinatari.map((destinatario) => (
-              <label
-                key={destinatario.id}
-                className="flex min-h-11 items-center gap-3 text-base"
-              >
-                <input
-                  type="radio"
-                  name="destinatario-questionario"
-                  className="size-5"
-                  checked={scelto === destinatario.id}
-                  onChange={() => setScelto(destinatario.id)}
-                />
+              <li key={destinatario.id}>
                 {destinatario.cognome} {destinatario.nome}
-              </label>
+              </li>
             ))}
-          </div>
+          </ul>
         )}
         {errore && (
           <p
