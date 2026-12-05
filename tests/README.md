@@ -96,3 +96,4 @@ Ogni issue `[Test]` aggiunge qui le righe dei propri frame.
 | ------------------ | -------------------------------------------- | ----- |
 | RF_AD_3 (regressione #22) | `tests/integration/elimina-utente.test.mjs` | #130 |
 | Esempio di unità (generatore) | `tests/unit/generatore-casuale.test.mjs` | #130 |
+| TC_AD_8.1–TC_AD_8.7 | `tests/integration/assegna-associazione.test.mjs` | #131 |
