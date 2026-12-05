@@ -13,29 +13,35 @@ esegue solo `tests/integration/`.
 ## Eseguire i test in locale
 
 I test di integrazione avviano `next start`, quindi serve prima una build, e
-creano un database a parte per ogni file a partire da `MONGODB_URI`.
+creano un database a parte per ogni file a partire da `MONGODB_URI`. Ogni
+file elimina il proprio database alla fine, anche se un test fallisce. I test
+di unità non hanno bisogno né di MongoDB né della build.
 
-1. Avvia un MongoDB raggiungibile dal PC. Il servizio `mongodb` di
-   `compose.yaml` sta su una rete interna e non espone la porta, quindi per i
-   test si usa la stessa immagine con la porta pubblicata solo in locale:
+**Con Docker Compose**, il modo più semplice: build e test girano nel
+container `web`, che raggiunge il MongoDB di `compose.yaml` sulla rete
+interna.
 
-   ```sh
-   docker run -d --rm --name mindcompanion-test-mongo -p 127.0.0.1:27018:27017 mongo:8.0
-   ```
+```sh
+docker compose run --build --rm -T web sh -c 'pnpm build && pnpm test'
+```
 
-2. Fai la build e lancia i test:
+**Fuori da Docker**, con Node.js 24 sul computer: il MongoDB di Compose non
+espone la porta, quindi serve un MongoDB raggiungibile, ad esempio la stessa
+immagine con la porta pubblicata solo in locale.
 
-   ```sh
-   pnpm build
-   MONGODB_URI=mongodb://127.0.0.1:27018/mindcompanion_test pnpm test
-   ```
+```sh
+docker run -d --rm --name mindcompanion-test-mongo -p 127.0.0.1:27018:27017 mongo:8.0
+pnpm build
+MONGODB_URI=mongodb://127.0.0.1:27018/mindcompanion_test pnpm test
+docker stop mindcompanion-test-mongo
+```
 
-   In PowerShell: `$env:MONGODB_URI = "mongodb://127.0.0.1:27018/mindcompanion_test"; pnpm test`.
+In PowerShell la terza riga diventa
+`$env:MONGODB_URI = "mongodb://127.0.0.1:27018/mindcompanion_test"; pnpm test`.
 
-3. A fine lavoro: `docker stop mindcompanion-test-mongo`.
-
-Ogni file elimina il proprio database alla fine, anche se un test fallisce. I
-test di unità non hanno bisogno né di MongoDB né della build.
+Se `CHIAVE_CIFRATURA` non è impostata, gli helper usano la chiave di sviluppo,
+la stessa del seed: `next start` gira in produzione, dove la chiave è
+obbligatoria.
 
 ## Helper (`tests/helpers/`)
 
