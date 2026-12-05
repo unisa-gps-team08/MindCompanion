@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Avviso } from "@/components/Avviso";
+import { ConfermaUscitaQuestionario } from "@/components/ConfermaUscitaQuestionario";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
@@ -19,6 +20,12 @@ type QuestionarioInformativoFormProps = {
   questionarioId: string;
   /** Elenco dei questionari del paziente, dove si torna dopo l'invio. */
   percorsoElenco: string;
+  /** Endpoint del destinatario; di default quello del tutore (RF_TT_8). */
+  baseApi?: string;
+  /** Testo del collegamento a percorsoElenco. */
+  etichettaElenco?: string;
+  /** Mostra "Chiudi" con la conferma di uscita, che salva la bozza prima di uscire (RF_PZ_4, 4.a1-4.a4). */
+  confermaUscita?: boolean;
 };
 
 type Problema = { messaggio: string; accessoNegato: boolean };
@@ -35,11 +42,18 @@ function messaggioErrori(errori: ErroriRisposte) {
   return `Il questionario non è stato inviato: ${numero} ${numero === 1 ? "risposta" : "risposte"} da correggere.`;
 }
 
-// Compilazione del questionario informativo (RF_TT_8, UI_TT_1): bozza salvata a mano o in
+// Compilazione di un questionario da parte del destinatario: informativo del tutore (RF_TT_8,
+// UI_TT_1) e, con baseApi del paziente, alimentare (RF_PZ_4). Bozza salvata a mano o in
 // automatico (RNF_AFF_2), invio con controllo dei campi obbligatori, sola lettura dopo l'invio.
-export function QuestionarioInformativoForm({ questionarioId, percorsoElenco }: QuestionarioInformativoFormProps) {
+export function QuestionarioInformativoForm({
+  questionarioId,
+  percorsoElenco,
+  baseApi = "/api/guardian/questionnaires",
+  etichettaElenco = "Torna ai questionari",
+  confermaUscita = false,
+}: QuestionarioInformativoFormProps) {
   const router = useRouter();
-  const endpointApi = `/api/guardian/questionnaires/${encodeURIComponent(questionarioId)}`;
+  const endpointApi = `${baseApi}/${encodeURIComponent(questionarioId)}`;
   const [tentativo, setTentativo] = useState(0);
   const [chiaveCaricata, setChiaveCaricata] = useState("");
   const [questionario, setQuestionario] = useState<QuestionarioDaCompilare | null>(null);
@@ -53,7 +67,7 @@ export function QuestionarioInformativoForm({ questionarioId, percorsoElenco }: 
   const [offline, setOffline] = useState(false);
   const [tentativiFalliti, setTentativiFalliti] = useState(0);
   const modulo = useRef<HTMLFormElement>(null);
-  const salvaBozzaRef = useRef<(manuale: boolean) => Promise<void>>(async () => {});
+  const salvaBozzaRef = useRef<(manuale: boolean) => Promise<boolean>>(async () => false);
 
   const chiaveRichiesta = `${endpointApi}|${tentativo}`;
   const inCaricamento = chiaveCaricata !== chiaveRichiesta;
@@ -123,10 +137,11 @@ export function QuestionarioInformativoForm({ questionarioId, percorsoElenco }: 
 
   // Salva la bozza. In automatico salta se nulla è cambiato dall'ultimo salvataggio; se la
   // richiesta fallisce (E1.1) le risposte restano nel form e il salvataggio riprova da solo.
-  async function salvaBozza(manuale: boolean) {
-    if (!questionario || !modificabile || inCorso) return;
+  // Restituisce true se la bozza risulta salvata.
+  async function salvaBozza(manuale: boolean): Promise<boolean> {
+    if (!questionario || !modificabile || inCorso) return false;
     const istantanea = JSON.stringify(risposte);
-    if (!manuale && istantanea === ultimaSalvata) return;
+    if (!manuale && istantanea === ultimaSalvata) return true;
 
     setInCorso("bozza");
     try {
@@ -137,24 +152,26 @@ export function QuestionarioInformativoForm({ questionarioId, percorsoElenco }: 
       });
       if (risposta.status === 401) {
         router.replace("/login");
-        return;
+        return false;
       }
       if (risposta.status === 409) {
         setMessaggio(MESSAGGIO_GIA_COMPLETATO);
         setTentativo((n) => n + 1);
-        return;
+        return false;
       }
       if (!risposta.ok) {
         const dati = (await risposta.json().catch(() => ({}))) as RispostaApi;
         setErrori(dati.campi ?? {});
         setStatoBozza({ salvata: false, testo: dati.errore ?? "Bozza non salvata, riprova." });
-        return;
+        return false;
       }
       setUltimaSalvata(istantanea);
       setMessaggio(null);
       setStatoBozza({ salvata: true, testo: `Bozza salvata alle ${FORMATO_ORA.format(new Date())}.` });
+      return true;
     } catch {
       setStatoBozza({ salvata: false, testo: "Bozza non salvata: la connessione non è disponibile." });
+      return false;
     } finally {
       setInCorso(null);
     }
@@ -250,7 +267,7 @@ export function QuestionarioInformativoForm({ questionarioId, percorsoElenco }: 
         azione={
           problema?.accessoNegato ? (
             <Link href={percorsoElenco} className={buttonVariants({ variant: "outline", className: "h-11 px-4 text-base" })}>
-              Torna ai questionari
+              {etichettaElenco}
             </Link>
           ) : (
             <Button variant="outline" className="h-11 px-4 text-base" onClick={() => setTentativo((n) => n + 1)}>
@@ -341,6 +358,13 @@ export function QuestionarioInformativoForm({ questionarioId, percorsoElenco }: 
               {statoBozza?.testo}
             </p>
             <div className="flex flex-col-reverse gap-3 sm:flex-row">
+              {confermaUscita && (
+                <ConfermaUscitaQuestionario
+                  disabilitato={inCorso !== null}
+                  salvaBozza={() => salvaBozza(true)}
+                  onUscita={() => router.push(percorsoElenco)}
+                />
+              )}
               <Button type="button" variant="outline" className="h-11 px-4 text-base" disabled={inCorso !== null} onClick={() => void salvaBozza(true)}>
                 {inCorso === "bozza" ? "Salvataggio in corso…" : "Salva in Bozza"}
               </Button>
@@ -357,7 +381,7 @@ export function QuestionarioInformativoForm({ questionarioId, percorsoElenco }: 
         <div className="flex flex-col gap-3 border-t pt-6 sm:flex-row sm:justify-end">
           {messaggio && <p role="status" className="text-base text-muted-foreground sm:mr-auto">{messaggio}</p>}
           <Link href={percorsoElenco} className={buttonVariants({ className: "h-11 px-4 text-base" })}>
-            Torna ai questionari
+            {etichettaElenco}
           </Link>
         </div>
       )}
