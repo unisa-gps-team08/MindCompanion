@@ -13,11 +13,14 @@ import {
   validaRisposte,
   type QuestionarioDaCompilare,
 } from "@/lib/compilazioneQuestionario";
+import type { TipoQuestionario } from "@/lib/questionario";
 
-// Controller della compilazione del questionario informativo da parte del tutore (RF_TT_8).
-// Ogni richiesta verifica ruolo, destinatario e associazione con il paziente; un questionario
-// inesistente, non inviato, di un altro destinatario o di un paziente non associato dà lo
-// stesso 403, così la risposta non rivela se esiste (RNF_FUN_3). Dati sanitari: niente cache.
+// Controller della compilazione dei questionari da parte del destinatario: questionario
+// informativo del tutore (RF_TT_8) e questionario alimentare del paziente (RF_PZ_4, il
+// CompilaQuestionarioPianoAlimentareControl del RAD). Bozza, validazione e invio sono gli stessi;
+// cambiano ruolo, tipo e verifica di accesso (ProfiloCompilazione). Un questionario inesistente,
+// non inviato, di un altro destinatario o di un paziente non associato dà lo stesso 403, così la
+// risposta non rivela se esiste (RNF_FUN_3). Dati sanitari: niente cache.
 type ContestoQuestionario = { params: Promise<{ qid: string }> };
 type ContestoPaziente = { params: Promise<{ id: string }> };
 
@@ -37,69 +40,119 @@ const risposta503 = () => risposta({ errore: "Servizio non disponibile, riprova 
 const tutoreAssociato = (pazienteId: string, tutoreId: string) =>
   Paziente.exists({ _id: pazienteId, tutori: tutoreId });
 
+type ProfiloCompilazione = {
+  ruolo: "TUTORE" | "PAZIENTE";
+  tipo: TipoQuestionario;
+  /** Verifica di accesso oltre all'essere destinatario. */
+  puoAccedere: (questionario: QuestionarioDaCompilare, utenteId: string) => Promise<boolean>;
+};
+
+// Il tutore deve essere ancora associato al paziente del questionario.
+const PROFILO_TUTORE: ProfiloCompilazione = {
+  ruolo: "TUTORE",
+  tipo: "QUESTIONARIO_INFORMATIVO",
+  puoAccedere: async (questionario, tutoreId) => Boolean(await tutoreAssociato(questionario.pazienteId, tutoreId)),
+};
+
+// Il paziente compila solo il questionario alimentare che riguarda lui stesso.
+const PROFILO_PAZIENTE: ProfiloCompilazione = {
+  ruolo: "PAZIENTE",
+  tipo: "QUESTIONARIO_ALIMENTARE",
+  puoAccedere: async (questionario, pazienteId) => questionario.pazienteId === pazienteId,
+};
+
 type AccessoQuestionario =
   | { risposta: Response }
-  | { risposta?: undefined; questionario: QuestionarioDaCompilare; tutoreId: string };
+  | { risposta?: undefined; questionario: QuestionarioDaCompilare; utenteId: string };
 
-async function accediAlQuestionario(qid: string): Promise<AccessoQuestionario> {
-  const { utente, risposta: rifiuto } = await richiediRuolo("TUTORE");
-  if (rifiuto) return { risposta: rifiuto };
+function creaControllerCompilazione(profilo: ProfiloCompilazione) {
+  async function accediAlQuestionario(qid: string): Promise<AccessoQuestionario> {
+    const { utente, risposta: rifiuto } = await richiediRuolo(profilo.ruolo);
+    if (rifiuto) return { risposta: rifiuto };
 
-  const tutoreId = utente._id.toString();
-  if (!REGEX_ID.test(qid)) return { risposta: risposta403() };
+    const utenteId = utente._id.toString();
+    if (!REGEX_ID.test(qid)) return { risposta: risposta403() };
 
-  await connectDB();
-  const questionario = await leggiQuestionarioDestinatario(qid, tutoreId);
-  if (!questionario || !(await tutoreAssociato(questionario.pazienteId, tutoreId))) {
-    return { risposta: risposta403() };
+    await connectDB();
+    const questionario = await leggiQuestionarioDestinatario(qid, utenteId, profilo.tipo);
+    if (!questionario || !(await profilo.puoAccedere(questionario, utenteId))) {
+      return { risposta: risposta403() };
+    }
+    return { questionario, utenteId };
   }
-  return { questionario, tutoreId };
+
+  /** GET: domande e ultima bozza decifrata (o risposte inviate, se già completato). */
+  async function GETQuestionario(_request: Request, { params }: ContestoQuestionario) {
+    try {
+      const accesso = await accediAlQuestionario((await params).qid);
+      if (accesso.risposta) return accesso.risposta;
+      return risposta({ questionario: accesso.questionario }, 200);
+    } catch {
+      return risposta503();
+    }
+  }
+
+  /** PUT bozza: formato delle risposte controllato, campi obbligatori ancora ammessi vuoti. */
+  async function PUTBozza(request: Request, { params }: ContestoQuestionario) {
+    try {
+      const accesso = await accediAlQuestionario((await params).qid);
+      if (accesso.risposta) return accesso.risposta;
+      const { questionario, utenteId } = accesso;
+      if (questionario.stato === "COMPLETATO") return risposta409();
+
+      const esito = validaBozzaRisposte(questionario.domande, await request.json().catch(() => null));
+      if (!esito.valido) return risposta({ errore: "Controlla i campi evidenziati.", campi: esito.errori }, 400);
+
+      return (await salvaBozzaRisposte(questionario.id, utenteId, esito.risposte, profilo.tipo))
+        ? risposta({ id: questionario.id, stato: "DA_COMPLETARE" }, 200)
+        : risposta409();
+    } catch {
+      return risposta503();
+    }
+  }
+
+  /** POST invio: campi obbligatori e formato; un secondo invio è rifiutato con 409 (flusso 6.a1). */
+  async function POSTInvio(request: Request, { params }: ContestoQuestionario) {
+    try {
+      const accesso = await accediAlQuestionario((await params).qid);
+      if (accesso.risposta) return accesso.risposta;
+      const { questionario, utenteId } = accesso;
+      if (questionario.stato === "COMPLETATO") return risposta409();
+
+      const esito = validaRisposte(questionario.domande, await request.json().catch(() => null));
+      if (!esito.valido) return risposta({ errore: "Controlla i campi evidenziati.", campi: esito.errori }, 400);
+
+      return (await completaQuestionario(questionario.id, utenteId, esito.risposte, profilo.tipo))
+        ? risposta({ id: questionario.id, stato: "COMPLETATO" }, 200)
+        : risposta409();
+    } catch {
+      return risposta503();
+    }
+  }
+
+  return { GETQuestionario, PUTBozza, POSTInvio };
 }
 
-/** GET: domande e ultima bozza decifrata (o risposte inviate, se già completato). */
-export async function GETQuestionario(_request: Request, { params }: ContestoQuestionario) {
+/** Questionario informativo compilato dal tutore (RF_TT_8). */
+export const { GETQuestionario, PUTBozza, POSTInvio } = creaControllerCompilazione(PROFILO_TUTORE);
+
+/** Questionario alimentare compilato dal paziente (RF_PZ_4). */
+export const {
+  GETQuestionario: GETQuestionarioPaziente,
+  PUTBozza: PUTBozzaPaziente,
+  POSTInvio: POSTInvioPaziente,
+} = creaControllerCompilazione(PROFILO_PAZIENTE);
+
+/** GET elenco del paziente: questionari alimentari ancora da compilare a lui destinati (RF_PZ_4, passo 2). */
+export async function GETQuestionariDaCompilarePaziente() {
   try {
-    const accesso = await accediAlQuestionario((await params).qid);
-    if (accesso.risposta) return accesso.risposta;
-    return risposta({ questionario: accesso.questionario }, 200);
-  } catch {
-    return risposta503();
-  }
-}
+    const { utente, risposta: rifiuto } = await richiediRuolo("PAZIENTE");
+    if (rifiuto) return rifiuto;
 
-/** PUT bozza: formato delle risposte controllato, campi obbligatori ancora ammessi vuoti. */
-export async function PUTBozza(request: Request, { params }: ContestoQuestionario) {
-  try {
-    const accesso = await accediAlQuestionario((await params).qid);
-    if (accesso.risposta) return accesso.risposta;
-    const { questionario, tutoreId } = accesso;
-    if (questionario.stato === "COMPLETATO") return risposta409();
-
-    const esito = validaBozzaRisposte(questionario.domande, await request.json().catch(() => null));
-    if (!esito.valido) return risposta({ errore: "Controlla i campi evidenziati.", campi: esito.errori }, 400);
-
-    return (await salvaBozzaRisposte(questionario.id, tutoreId, esito.risposte))
-      ? risposta({ id: questionario.id, stato: "DA_COMPLETARE" }, 200)
-      : risposta409();
-  } catch {
-    return risposta503();
-  }
-}
-
-/** POST invio: campi obbligatori e formato; un secondo invio è rifiutato con 409 (flusso 6.a1). */
-export async function POSTInvio(request: Request, { params }: ContestoQuestionario) {
-  try {
-    const accesso = await accediAlQuestionario((await params).qid);
-    if (accesso.risposta) return accesso.risposta;
-    const { questionario, tutoreId } = accesso;
-    if (questionario.stato === "COMPLETATO") return risposta409();
-
-    const esito = validaRisposte(questionario.domande, await request.json().catch(() => null));
-    if (!esito.valido) return risposta({ errore: "Controlla i campi evidenziati.", campi: esito.errori }, 400);
-
-    return (await completaQuestionario(questionario.id, tutoreId, esito.risposte))
-      ? risposta({ id: questionario.id, stato: "COMPLETATO" }, 200)
-      : risposta409();
+    await connectDB();
+    const pazienteId = utente._id.toString();
+    const questionari = await elencoQuestionariDestinatario(pazienteId, pazienteId, PROFILO_PAZIENTE.tipo);
+    return risposta({ questionari: questionari.filter((voce) => voce.stato === "DA_COMPLETARE") }, 200);
   } catch {
     return risposta503();
   }
