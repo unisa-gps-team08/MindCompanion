@@ -44,9 +44,9 @@ export function ConfermaUscitaQuestionario({ disabilitato, salvaBozza, onUscita 
       </Button>
       <AlertDialogContent className="sm:max-w-md">
         <AlertDialogHeader>
-          <AlertDialogTitle className="text-xl text-primary">Vuoi uscire dal questionario?</AlertDialogTitle>
+          <AlertDialogTitle className="text-xl text-primary">Conferma uscita</AlertDialogTitle>
           <AlertDialogDescription className="text-lg">
-            Salviamo le tue risposte come bozza: potrai continuare quando vuoi.
+            Vuoi uscire dal questionario? Salviamo le tue risposte come bozza: potrai continuare quando vuoi.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>

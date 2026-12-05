@@ -15,10 +15,11 @@ import {
 } from "@/lib/compilazioneQuestionario";
 import type { TipoQuestionario } from "@/lib/questionario";
 
-// Controller della compilazione dei questionari da parte del destinatario: questionario
-// informativo del tutore (RF_TT_8) e questionario alimentare del paziente (RF_PZ_4, il
-// CompilaQuestionarioPianoAlimentareControl del RAD). Bozza, validazione e invio sono gli stessi;
-// cambiano ruolo, tipo e verifica di accesso (ProfiloCompilazione). Un questionario inesistente,
+// CompilaQuestionarioPianoAlimentareControl (tabella oggetti del RAD, RF_PZ_4): servizio comune
+// di compilazione dei questionari da parte del destinatario, come chiede la #129. Bozza,
+// validazione e invio sono gli stessi per il questionario alimentare del paziente (RF_PZ_4), per
+// quello informativo del tutore (RF_TT_8) e per RF_TT_5; cambiano ruolo, tipo e verifica di
+// accesso (ProfiloCompilazione). Le route di src/app/api si limitano a riesportare questi handler. Un questionario inesistente,
 // non inviato, di un altro destinatario o di un paziente non associato dà lo stesso 403, così la
 // risposta non rivela se esiste (RNF_FUN_3). Dati sanitari: niente cache.
 type ContestoQuestionario = { params: Promise<{ qid: string }> };
