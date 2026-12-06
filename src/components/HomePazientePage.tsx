@@ -12,6 +12,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AvviaSessioneButton } from "@/components/AvviaSessioneButton";
 import { Avviso } from "@/components/Avviso";
+import { QuestionarioAlimentareLink } from "@/components/QuestionarioAlimentareLink";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
@@ -20,6 +21,9 @@ import {
   type RispostaStatoSessioneCorrente,
 } from "@/lib/sessioneStimolazione";
 import { cn } from "@/lib/utils";
+
+const CLASSE_COLLEGAMENTO =
+  "h-auto min-h-14 justify-start gap-3 rounded-xl border-2 border-input bg-card px-5 py-4 text-lg font-semibold text-foreground hover:border-primary hover:bg-secondary";
 
 type EsitoCaricamento =
   | { tipo: "pronto"; dati: RispostaStatoSessioneCorrente }
@@ -248,7 +252,7 @@ export function HomePazientePage() {
             href="/paziente/andamento"
             className={cn(
               buttonVariants({ variant: "outline" }),
-              "h-auto min-h-14 justify-start gap-3 rounded-xl border-2 border-input bg-card px-5 py-4 text-lg font-semibold text-foreground hover:border-primary hover:bg-secondary",
+              CLASSE_COLLEGAMENTO,
             )}
           >
             <TrendingUpIcon aria-hidden="true" className="size-6 text-primary" />
@@ -258,12 +262,13 @@ export function HomePazientePage() {
             href="/paziente/piano-alimentare"
             className={cn(
               buttonVariants({ variant: "outline" }),
-              "h-auto min-h-14 justify-start gap-3 rounded-xl border-2 border-input bg-card px-5 py-4 text-lg font-semibold text-foreground hover:border-primary hover:bg-secondary",
+              CLASSE_COLLEGAMENTO,
             )}
           >
             <UtensilsIcon aria-hidden="true" className="size-6 text-primary" />
             Piano Alimentare
           </Link>
+          <QuestionarioAlimentareLink className={CLASSE_COLLEGAMENTO} />
         </div>
       </section>
     </div>
