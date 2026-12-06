@@ -31,7 +31,7 @@ type RispostaPiano = {
 
 /**
  * Riquadro del piano di stimolazione nella scheda del paziente del medico (RF_MD_1, RF_MD_5, RF_MD_6, RF_MD_10):
- * mostra "Aggiungi piano di stimolazione" solo se il paziente non ha un piano (Paziente 0..1
+ * mostra "Aggiungi piano stimolazione" solo se il paziente non ha un piano (Paziente 0..1
  * PianoStimolazione), altrimenti mostra i parametri del piano e le azioni consentite dallo stato.
  */
 export function RiepilogoPianoStimolazione({
@@ -160,7 +160,7 @@ export function RiepilogoPianoStimolazione({
               className={buttonVariants({ className: "h-11 px-4 text-base" })}
             >
               <Plus aria-hidden="true" className="size-4" />
-              <span>Aggiungi piano di stimolazione</span>
+              <span>Aggiungi piano stimolazione</span>
             </Link>
           </div>
         )}
