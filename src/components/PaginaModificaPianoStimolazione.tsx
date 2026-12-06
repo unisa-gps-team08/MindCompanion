@@ -62,7 +62,7 @@ export function PaginaModificaPianoStimolazione({
                       className: "h-11 px-5 text-base",
                     })}
                   >
-                    Aggiungi piano di stimolazione
+                    Aggiungi piano stimolazione
                   </Link>
                 </div>
               </div>
