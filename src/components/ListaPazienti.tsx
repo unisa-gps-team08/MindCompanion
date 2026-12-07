@@ -110,7 +110,7 @@ export function ListaPazienti({
                   />
                   <p className="text-sm">
                     {haRicercaAttiva
-                      ? "Nessun paziente associato corrisponde ai criteri di ricerca."
+                      ? "Nessun paziente trovato"
                       : messaggioVuoto}
                   </p>
                   {haRicercaAttiva && (

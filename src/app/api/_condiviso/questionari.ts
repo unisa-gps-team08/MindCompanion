@@ -111,7 +111,7 @@ export function creaElencoQuestionariGET(config: ConfigurazioneQuestionari) {
 }
 
 /**
- * GET delle risposte (VisualizzaRisposteQuestionarioControl, RF_MD_8; riusabile per RF_NT_2):
+ * GET delle risposte (VisualizzaRisposteQuestionarioControl, RF_MD_8 e RF_NT_2):
  * solo per un questionario COMPLETATO. Per uno ancora da completare risponde 409 senza alcun
  * dato, così la bozza resta visibile solo a chi compila.
  */
