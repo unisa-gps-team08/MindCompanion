@@ -8,6 +8,7 @@ import { importaDaSrc } from "../helpers/risoluzione-ts.mjs";
 const {
   INTERVALLO_BOZZA_AUTOMATICA_MS,
   MAX_LUNGHEZZA_RISPOSTA,
+  MESSAGGIO_DATA_NON_VALIDA,
   MESSAGGIO_GIA_COMPLETATO,
   risposteVuote,
   validaBozzaRisposte,
@@ -102,4 +103,49 @@ test("TC_PZ_4.4 (src/lib) – validaRisposte accetta obbligatori validi, facolta
     risposte: ["a".repeat(MAX_LUNGHEZZA_RISPOSTA), "No", "b".repeat(MAX_LUNGHEZZA_RISPOSTA)],
   });
   assert.equal(alLimite.valido, true);
+});
+
+test("TC_TT_8.8 (src/lib) – validaRisposte e validaBozzaRisposte rifiutano date non valide e accettano date di calendario valide", () => {
+  const domandeInformativo = [
+    { testo: "Data della diagnosi", obbligatoria: true },
+    { testo: "Diagnosi principale", obbligatoria: true },
+    { testo: "Allergie note", obbligatoria: true, opzioni: ["Nessuna", "Farmaci"] },
+  ];
+
+  for (const dataErrata of ["32/13/2026", "29/02/2025", "31/04/2026", "00/01/2026", "2026-13-32"]) {
+    assert.deepEqual(
+      validaRisposte(domandeInformativo, {
+        risposte: [dataErrata, "Malattia di Alzheimer, fase lieve", "Nessuna"],
+      }),
+      {
+        valido: false,
+        errori: { "risposte.0": MESSAGGIO_DATA_NON_VALIDA },
+      },
+      `validaRisposte deve rifiutare ${dataErrata}`,
+    );
+
+    assert.deepEqual(
+      validaBozzaRisposte(domandeInformativo, {
+        risposte: [dataErrata, "", ""],
+      }),
+      {
+        valido: false,
+        errori: { "risposte.0": MESSAGGIO_DATA_NON_VALIDA },
+      },
+      `validaBozzaRisposte deve rifiutare ${dataErrata}`,
+    );
+  }
+
+  for (const dataValida of ["12/03/2022", "29/02/2024", "05-06-2021", "2022-03-12"]) {
+    assert.deepEqual(
+      validaRisposte(domandeInformativo, {
+        risposte: [dataValida, "Malattia di Alzheimer, fase lieve", "Nessuna"],
+      }),
+      {
+        valido: true,
+        risposte: [dataValida, "Malattia di Alzheimer, fase lieve", "Nessuna"],
+      },
+      `validaRisposte deve accettare ${dataValida}`,
+    );
+  }
 });

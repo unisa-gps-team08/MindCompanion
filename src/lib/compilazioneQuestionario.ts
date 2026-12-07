@@ -7,6 +7,10 @@ import type { DomandaQuestionario, StatoQuestionario, TipoQuestionario } from "@
 export const MAX_LUNGHEZZA_RISPOSTA = 2000;
 export const INTERVALLO_BOZZA_AUTOMATICA_MS = 30_000;
 export const MESSAGGIO_GIA_COMPLETATO = "Il questionario è già stato completato.";
+export const MESSAGGIO_DATA_NON_VALIDA = "Inserisci una data valida (GG/MM/AAAA).";
+
+const REGEX_DATA_IT = /^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$/;
+const REGEX_DATA_ISO = /^(\d{4})-(\d{1,2})-(\d{1,2})$/;
 
 /** Questionario come lo vede chi lo compila: tipo, domande e risposte (bozza o inviate). */
 export type QuestionarioDaCompilare = {
@@ -32,8 +36,32 @@ export function risposteVuote(domande: readonly DomandaQuestionario[]): string[]
   return domande.map(() => "");
 }
 
+function isDataCalendarioValida(giorno: number, mese: number, anno: number): boolean {
+  if (anno < 1000 || mese < 1 || mese > 12 || giorno < 1 || giorno > 31) {
+    return false;
+  }
+  const data = new Date(Date.UTC(anno, mese - 1, giorno));
+  return (
+    data.getUTCFullYear() === anno &&
+    data.getUTCMonth() === mese - 1 &&
+    data.getUTCDate() === giorno
+  );
+}
+
+function isFormatoDataNonValido(risposta: string): boolean {
+  const matchIt = REGEX_DATA_IT.exec(risposta);
+  if (matchIt) {
+    return !isDataCalendarioValida(Number(matchIt[1]), Number(matchIt[2]), Number(matchIt[3]));
+  }
+  const matchIso = REGEX_DATA_ISO.exec(risposta);
+  if (matchIso) {
+    return !isDataCalendarioValida(Number(matchIso[3]), Number(matchIso[2]), Number(matchIso[1]));
+  }
+  return false;
+}
+
 // Controlli sul formato, validi anche per la bozza: un elenco di testi lungo quanto le domande,
-// con le scelte multiple ristrette alle opzioni previste.
+// scelte multiple ristrette alle opzioni previste e controllo di calendario sulle risposte in formato data.
 function leggiRisposte(domande: readonly DomandaQuestionario[], dati: unknown, errori: ErroriRisposte): string[] {
   const elenco = typeof dati === "object" && dati !== null && "risposte" in dati ? dati.risposte : undefined;
   if (!Array.isArray(elenco) || elenco.length !== domande.length || elenco.some((voce) => typeof voce !== "string")) {
@@ -47,6 +75,8 @@ function leggiRisposte(domande: readonly DomandaQuestionario[], dati: unknown, e
       errori[`risposte.${indice}`] = `Scrivi al massimo ${MAX_LUNGHEZZA_RISPOSTA} caratteri.`;
     } else if (risposta !== "" && domanda.opzioni && !domanda.opzioni.includes(risposta)) {
       errori[`risposte.${indice}`] = "Scegli una delle opzioni indicate.";
+    } else if (risposta !== "" && !domanda.opzioni && isFormatoDataNonValido(risposta)) {
+      errori[`risposte.${indice}`] = MESSAGGIO_DATA_NON_VALIDA;
     }
     return risposta;
   });
