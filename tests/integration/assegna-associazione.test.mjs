@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { describe, test } from "node:test";
 import mongoose from "mongoose";
 import { usaAmbienteIntegrazione } from "../helpers/ambiente.mjs";
 import { UTENTI_SEED, accedi, creaClient } from "../helpers/sessione.mjs";
@@ -7,9 +7,9 @@ import { FIXTURE, inserisciDatiDiTest } from "../fixtures/dati-di-test.mjs";
 
 // TC_AD_8.1–8.13 (C08_TP §7.1.1, C08_TCS §2.1.1, UC_AD_1, RF_AD_8, RF_AD_7, RNF_FUN_3):
 // un test per frame con esiti attesi dall'oracolo del Test Plan, del TCS e del RAD.
-// Gli stati solo UI (pulsante "Associa" disabilitato in TC_AD_8.8; messaggio informativo e
-// campi disabilitati in TC_AD_8.10) sono verificati nei test di sistema (#140): qui si verificano
-// i corrispondenti contratti API e l'integrità su MongoDB.
+// Gli esiti solo UI di TC_AD_8.8 (pulsante "Associa" disabilitato) e TC_AD_8.10 (messaggio
+// informativo e campi disabilitati) sono registrati con skip esplicito e verificati nei test di
+// sistema (#140); qui si verificano i corrispondenti contratti API e l'integrità su MongoDB.
 
 const PERCORSO = "/api/admin/associazioni";
 const { MEDICO: M01, NUTRIZIONISTA: N01, TUTORE: T01 } = UTENTI_SEED;
@@ -78,8 +78,8 @@ async function leggiAssociazioni(pazienteId) {
   };
 }
 
-async function snapshotUtenti() {
-  return utentiCol().find({}).sort({ _id: 1 }).toArray();
+async function snapshotUtenti(collezione = utentiCol()) {
+  return collezione.find({}).sort({ _id: 1 }).toArray();
 }
 
 /** Verifica che la GET esponga solo dati anagrafici (RNF_FUN_3), mai passwordHash né dati sanitari. */
@@ -237,9 +237,7 @@ test("TC_AD_8.7 – ruolo assente o fuori da {Medico, Nutrizionista, Tutore} →
   assert.deepEqual(await snapshotUtenti(), prima);
 });
 
-test("TC_AD_8.8 – nessun utente selezionato → 400 lato API (pulsante Associa disabilitato in UI #140)", async () => {
-  // In UI (AssegnaAssociazioniUtenteForm) il pulsante "Associa" è disabilitato senza utenteId (#140);
-  // lato API una richiesta con utenteId vuoto o assente è rifiutata con 400.
+test("TC_AD_8.8 – nessun utente selezionato → 400 lato API e nessuna associazione", async () => {
   await impostaAssociazioniP01();
   const prima = await snapshotUtenti();
 
@@ -253,6 +251,14 @@ test("TC_AD_8.8 – nessun utente selezionato → 400 lato API (pulsante Associa
 
   assert.deepEqual(await snapshotUtenti(), prima);
 });
+
+test(
+  'TC_AD_8.8 – pulsante "Associa" disabilitato senza utente selezionato (UI)',
+  {
+    skip: 'Lo stato disabilitato del pulsante "Associa" (UC_AD_1 passo 8) si verifica solo nell\'interfaccia: la parte UI del frame è coperta dai test di sistema (#140), qui andrebbe simulata.',
+  },
+  () => {},
+);
 
 test("TC_AD_8.9 – utente con ruolo diverso da quello selezionato → 400 e nessuna associazione", async () => {
   await impostaAssociazioniP01();
@@ -274,18 +280,24 @@ test("TC_AD_8.9 – utente con ruolo diverso da quello selezionato → 400 e nes
   assert.deepEqual(await snapshotUtenti(), prima);
 });
 
-test("TC_AD_8.10 – nessun nutrizionista registrato → utenti vuoti dalla GET e nessuna associazione (UI #140)", async () => {
-  // In UI (AssegnaAssociazioniUtenteForm / CampiSelezioneAssociazione) la lista vuota mostra il messaggio
-  // informativo e disabilita campo e pulsante (#140); qui si verifica la GET con DB privo di nutrizionisti.
-  await impostaAssociazioniP01();
-  const nutrizionisti = await utentiCol().find({ ruolo: "NUTRIZIONISTA" }).toArray();
-  assert.ok(nutrizionisti.length > 0, "Devono esistere nutrizionisti nel DB prima del test");
+describe("TC_AD_8.10 – ambiente isolato senza nutrizionisti", () => {
+  let adminSenzaNutrizionisti;
+  const ambienteSenzaNutrizionisti = usaAmbienteIntegrazione({
+    nome: "tc_ad_8_senza_nutrizionisti",
+    async prepara({ db, baseUrl }) {
+      const utenti = db.collection("utenti");
+      await utenti.deleteMany({ ruolo: "NUTRIZIONISTA" });
+      await utenti.updateMany({ ruolo: "PAZIENTE" }, { $set: { nutrizionista: null } });
+      adminSenzaNutrizionisti = await accedi(baseUrl, "AMMINISTRATORE");
+    },
+  });
 
-  try {
-    await utentiCol().deleteMany({ ruolo: "NUTRIZIONISTA" });
-    const prima = await snapshotUtenti();
+  test("TC_AD_8.10 – nessun nutrizionista registrato → utenti vuoti dalla GET e nessuna associazione", async () => {
+    const utenti = ambienteSenzaNutrizionisti.db.collection("utenti");
+    assert.equal(await utenti.countDocuments({ ruolo: "NUTRIZIONISTA" }), 0);
+    const prima = await snapshotUtenti(utenti);
 
-    const risposta = await admin.get(`${PERCORSO}?ruolo=NUTRIZIONISTA`);
+    const risposta = await adminSenzaNutrizionisti.get(`${PERCORSO}?ruolo=NUTRIZIONISTA`);
     assert.equal(risposta.status, 200);
     assert.equal(risposta.headers.get("cache-control"), "no-store");
 
@@ -297,16 +309,17 @@ test("TC_AD_8.10 – nessun nutrizionista registrato → utenti vuoti dalla GET 
     assert.ok(p01, "Il paziente P01 deve comparire nella GET");
     assert.equal(p01.associazioni.nutrizionista, null);
 
-    assert.deepEqual(await snapshotUtenti(), prima);
-  } finally {
-    await utentiCol().insertMany(nutrizionisti);
-  }
-
-  assert.equal(
-    await utentiCol().countDocuments({ ruolo: "NUTRIZIONISTA" }),
-    nutrizionisti.length,
-  );
+    assert.deepEqual(await snapshotUtenti(utenti), prima);
+  });
 });
+
+test(
+  'TC_AD_8.10 – messaggio "Nessun utente registrato con ruolo nutrizionista." e campi disabilitati (UI)',
+  {
+    skip: 'Il messaggio informativo "Nessun utente registrato con ruolo nutrizionista." (UC_AD_1 flusso 6.a1), il campo "Utente da associare" e il pulsante "Associa" disabilitati si verificano solo nell\'interfaccia: la parte UI del frame è coperta dai test di sistema (#140), qui andrebbe simulata.',
+  },
+  () => {},
+);
 
 test("TC_AD_8.11 – tutore già associato al paziente → 409 e MongoDB invariato", async () => {
   await impostaAssociazioniP01({ tutori: [T01.id] });

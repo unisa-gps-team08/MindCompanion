@@ -102,7 +102,7 @@ Ogni issue `[Test]` aggiunge qui le righe dei propri frame.
 | ------------------ | -------------------------------------------- | ----- |
 | RF_AD_3 (regressione #22) | `tests/integration/elimina-utente.test.mjs` | #130 |
 | Esempio di unità (generatore) | `tests/unit/generatore-casuale.test.mjs` | #130 |
-| TC_AD_8.1–TC_AD_8.13 (parti solo UI di TC_AD_8.8 e TC_AD_8.10 in #140) | `tests/integration/assegna-associazione.test.mjs` | #131, #198 |
+| TC_AD_8.1–TC_AD_8.13 (parti solo UI di TC_AD_8.8 e TC_AD_8.10 saltate: solo interfaccia, #140) | `tests/integration/assegna-associazione.test.mjs` | #131, #198 |
 | TC_PZ_1.2, TC_PZ_1.4, TC_PZ_1.5 (unità generatore) | `tests/unit/generatore-esercizi.test.mjs` | #135 |
 | TC_PZ_1.1–TC_PZ_1.10 | `tests/integration/tc-pz-1-svolgi-sessione.test.mjs` | #183 |
 | TC_MD_1.1–TC_MD_1.12 (TC_MD_1.11 saltato: solo interfaccia, #140) | `tests/integration/crea-piano-stimolazione.test.mjs` | #181 |
