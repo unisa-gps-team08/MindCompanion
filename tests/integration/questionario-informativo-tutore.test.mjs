@@ -83,7 +83,11 @@ let qidCompleto;
 let qidSenzaFacoltativo;
 let qidConflitto;
 let qidNonAssociato;
-let qidBozzaEValidazione;
+let qidControlloAccessi;
+let qidBozza;
+let qidCampiMancanti;
+let qidDataNonValida;
+let qidFormatoRisposte;
 
 async function creaQuestionarioInviato(model, pazienteId, destinatari) {
   const id = await model.creaQuestionario(
@@ -133,7 +137,26 @@ const ambiente = usaAmbienteIntegrazione({
         P04.id,
         [T02.id],
       );
-      qidBozzaEValidazione = await creaQuestionarioInviato(
+      qidControlloAccessi = await creaQuestionarioInviato(
+        modelQuestionario,
+        P01.id,
+        [T01.id, T02.id],
+      );
+      qidBozza = await creaQuestionarioInviato(modelQuestionario, P01.id, [
+        T01.id,
+        T02.id,
+      ]);
+      qidCampiMancanti = await creaQuestionarioInviato(
+        modelQuestionario,
+        P01.id,
+        [T01.id, T02.id],
+      );
+      qidDataNonValida = await creaQuestionarioInviato(
+        modelQuestionario,
+        P01.id,
+        [T01.id, T02.id],
+      );
+      qidFormatoRisposte = await creaQuestionarioInviato(
         modelQuestionario,
         P01.id,
         [T01.id, T02.id],
@@ -155,17 +178,17 @@ function leggiGrezzo(qid) {
 }
 
 test("Controllo accessi – senza sessione 401, ruoli diversi da Tutore 403 e nessuna modifica su MongoDB", async () => {
-  const prima = await leggiGrezzo(qidBozzaEValidazione);
+  const prima = await leggiGrezzo(qidControlloAccessi);
   const anonimo = creaClient(ambiente.baseUrl);
 
   assert.equal((await anonimo.get(percorsoElenco(P01.id))).status, 401);
   assert.equal(
-    (await anonimo.get(percorsoQuestionario(qidBozzaEValidazione))).status,
+    (await anonimo.get(percorsoQuestionario(qidControlloAccessi))).status,
     401,
   );
   assert.equal(
     (
-      await anonimo.put(percorsoBozza(qidBozzaEValidazione), {
+      await anonimo.put(percorsoBozza(qidControlloAccessi), {
         risposte: RISPOSTE_VALIDE,
       })
     ).status,
@@ -173,7 +196,7 @@ test("Controllo accessi – senza sessione 401, ruoli diversi da Tutore 403 e ne
   );
   assert.equal(
     (
-      await anonimo.post(percorsoInvio(qidBozzaEValidazione), {
+      await anonimo.post(percorsoInvio(qidControlloAccessi), {
         risposte: RISPOSTE_VALIDE,
       })
     ).status,
@@ -188,13 +211,13 @@ test("Controllo accessi – senza sessione 401, ruoli diversi da Tutore 403 e ne
       `GET elenco per ruolo ${ruolo}`,
     );
     assert.equal(
-      (await client.get(percorsoQuestionario(qidBozzaEValidazione))).status,
+      (await client.get(percorsoQuestionario(qidControlloAccessi))).status,
       403,
       `GET questionario per ruolo ${ruolo}`,
     );
     assert.equal(
       (
-        await client.put(percorsoBozza(qidBozzaEValidazione), {
+        await client.put(percorsoBozza(qidControlloAccessi), {
           risposte: RISPOSTE_VALIDE,
         })
       ).status,
@@ -203,7 +226,7 @@ test("Controllo accessi – senza sessione 401, ruoli diversi da Tutore 403 e ne
     );
     assert.equal(
       (
-        await client.post(percorsoInvio(qidBozzaEValidazione), {
+        await client.post(percorsoInvio(qidControlloAccessi), {
           risposte: RISPOSTE_VALIDE,
         })
       ).status,
@@ -212,7 +235,7 @@ test("Controllo accessi – senza sessione 401, ruoli diversi da Tutore 403 e ne
     );
   }
 
-  assert.deepEqual(await leggiGrezzo(qidBozzaEValidazione), prima);
+  assert.deepEqual(await leggiGrezzo(qidControlloAccessi), prima);
 });
 
 test("TC_TT_8.1 – compilazione completa: risposte cifrate AES-256, stato COMPLETATO immodificabile e lettura medico", async () => {
@@ -377,18 +400,17 @@ test("TC_TT_8.6 – persistenza e ripristino della bozza cifrata (RNF_AFF_2) man
   // La simulazione dell'evento browser offline/online (UC_TT_1 E1.1–E1.2) è nei test di sistema
   // (#140); a livello di integrazione API si verifica il salvataggio cifrato in bozzaRisposte e il
   // recupero integrale al ripristino.
-  const rispostaBozza = await tutoreT01.put(
-    percorsoBozza(qidBozzaEValidazione),
-    { risposte: RISPOSTE_SENZA_FACOLTATIVO },
-  );
+  const rispostaBozza = await tutoreT01.put(percorsoBozza(qidBozza), {
+    risposte: RISPOSTE_SENZA_FACOLTATIVO,
+  });
   assert.equal(rispostaBozza.status, 200);
   assert.equal(rispostaBozza.headers.get("cache-control"), "no-store");
   assert.deepEqual(await rispostaBozza.json(), {
-    id: qidBozzaEValidazione,
+    id: qidBozza,
     stato: "DA_COMPLETARE",
   });
 
-  const grezzo = await leggiGrezzo(qidBozzaEValidazione);
+  const grezzo = await leggiGrezzo(qidBozza);
   assert.equal(grezzo.stato, "DA_COMPLETARE");
   assert.equal(grezzo.risposte, undefined);
   assert.equal(grezzo.dataCompletamento, null);
@@ -400,18 +422,12 @@ test("TC_TT_8.6 – persistenza e ripristino della bozza cifrata (RNF_AFF_2) man
 
   // RF_MD_8: il medico non vede la bozza prima dell'invio definitivo.
   assert.equal(
-    (
-      await medicoM01.get(
-        percorsoRisposteMedico(P01.id, qidBozzaEValidazione),
-      )
-    ).status,
+    (await medicoM01.get(percorsoRisposteMedico(P01.id, qidBozza))).status,
     409,
   );
 
   // Al ripristino, il 100% della bozza salvata viene recuperato con stato ancora DA_COMPLETARE.
-  const riapertura = await tutoreT01.get(
-    percorsoQuestionario(qidBozzaEValidazione),
-  );
+  const riapertura = await tutoreT01.get(percorsoQuestionario(qidBozza));
   assert.equal(riapertura.status, 200);
   assert.equal(riapertura.headers.get("cache-control"), "no-store");
   const { questionario } = await riapertura.json();
@@ -420,9 +436,9 @@ test("TC_TT_8.6 – persistenza e ripristino della bozza cifrata (RNF_AFF_2) man
 });
 
 test("TC_TT_8.7 – campi obbligatori mancanti: invio bloccato (400) e stato invariato DA_COMPLETARE", async () => {
-  const prima = await leggiGrezzo(qidBozzaEValidazione);
+  const prima = await leggiGrezzo(qidCampiMancanti);
 
-  const risposta = await tutoreT01.post(percorsoInvio(qidBozzaEValidazione), {
+  const risposta = await tutoreT01.post(percorsoInvio(qidCampiMancanti), {
     risposte: ["", "", "Donepezil 10 mg, una volta al giorno", "", ""],
   });
 
@@ -436,19 +452,50 @@ test("TC_TT_8.7 – campi obbligatori mancanti: invio bloccato (400) e stato inv
   assert.equal(corpo.campi?.["risposte.3"], "Scegli una risposta.");
   assert.equal(corpo.campi?.["risposte.4"], undefined);
 
-  const dopo = await leggiGrezzo(qidBozzaEValidazione);
+  const dopo = await leggiGrezzo(qidCampiMancanti);
   assert.equal(dopo.stato, "DA_COMPLETARE");
   assert.deepEqual(dopo, prima);
 });
 
-test("TC_TT_8.8 – campo obbligatorio in formato/valore non valido (SDD §4.2): invio bloccato (400) e stato invariato", async () => {
-  // Decisione di team coerente con SDD §4.2 e RAD UC_TT_1 passo 3: il modello Questionario supporta
-  // testo libero (max 2000 caratteri) e scelta multipla (opzioni), senza tipo data; si verifica CO2
-  // sui vincoli di formato/valore definiti dal modello.
-  const prima = await leggiGrezzo(qidBozzaEValidazione);
+test(
+  "TC_TT_8.8 – data non valida (32/13/2026) in Data della diagnosi: invio bloccato (400) e stato invariato DA_COMPLETARE",
+  {
+    skip: "In attesa di fix (bug collegato a #186): validaRisposte non valida il formato data e accetta '32/13/2026' con 200 invece di 400",
+  },
+  async () => {
+    const prima = await leggiGrezzo(qidDataNonValida);
+
+    const risposta = await tutoreT01.post(percorsoInvio(qidDataNonValida), {
+      risposte: [
+        "32/13/2026",
+        "Malattia di Alzheimer, fase lieve",
+        "Donepezil 10 mg, una volta al giorno",
+        "Nessuna",
+        "",
+      ],
+    });
+
+    assert.equal(risposta.status, 400);
+    assert.equal(risposta.headers.get("cache-control"), "no-store");
+    const corpo = await risposta.json();
+    assert.equal(corpo.errore, "Controlla i campi evidenziati.");
+    assert.ok(
+      typeof corpo.campi?.["risposte.0"] === "string" &&
+        corpo.campi["risposte.0"].length > 0,
+      "Atteso un messaggio di errore di formato su risposte.0 (Data della diagnosi)",
+    );
+
+    const dopo = await leggiGrezzo(qidDataNonValida);
+    assert.equal(dopo.stato, "DA_COMPLETARE");
+    assert.deepEqual(dopo, prima);
+  },
+);
+
+test("Validazione aggiuntiva – opzione fuori elenco e testo oltre 2000 caratteri: invio bloccato (400) e stato invariato", async () => {
+  const prima = await leggiGrezzo(qidFormatoRisposte);
 
   const rispostaOpzioneNonValida = await tutoreT01.post(
-    percorsoInvio(qidBozzaEValidazione),
+    percorsoInvio(qidFormatoRisposte),
     {
       risposte: [
         "12/03/2022",
@@ -460,6 +507,7 @@ test("TC_TT_8.8 – campo obbligatorio in formato/valore non valido (SDD §4.2):
     },
   );
   assert.equal(rispostaOpzioneNonValida.status, 400);
+  assert.equal(rispostaOpzioneNonValida.headers.get("cache-control"), "no-store");
   const corpoOpzione = await rispostaOpzioneNonValida.json();
   assert.equal(corpoOpzione.errore, "Controlla i campi evidenziati.");
   assert.equal(
@@ -468,7 +516,7 @@ test("TC_TT_8.8 – campo obbligatorio in formato/valore non valido (SDD §4.2):
   );
 
   const rispostaOltreLimite = await tutoreT01.post(
-    percorsoInvio(qidBozzaEValidazione),
+    percorsoInvio(qidFormatoRisposte),
     {
       risposte: [
         "12/03/2022",
@@ -480,6 +528,7 @@ test("TC_TT_8.8 – campo obbligatorio in formato/valore non valido (SDD §4.2):
     },
   );
   assert.equal(rispostaOltreLimite.status, 400);
+  assert.equal(rispostaOltreLimite.headers.get("cache-control"), "no-store");
   const corpoLimite = await rispostaOltreLimite.json();
   assert.equal(corpoLimite.errore, "Controlla i campi evidenziati.");
   assert.equal(
@@ -487,7 +536,7 @@ test("TC_TT_8.8 – campo obbligatorio in formato/valore non valido (SDD §4.2):
     "Scrivi al massimo 2000 caratteri.",
   );
 
-  const dopo = await leggiGrezzo(qidBozzaEValidazione);
+  const dopo = await leggiGrezzo(qidFormatoRisposte);
   assert.equal(dopo.stato, "DA_COMPLETARE");
   assert.deepEqual(dopo, prima);
 });
