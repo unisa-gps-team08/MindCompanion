@@ -15,17 +15,20 @@ import {
   type ErroriRisposte,
   type QuestionarioDaCompilare,
 } from "@/lib/compilazioneQuestionario";
+import { ETICHETTE_TIPO_QUESTIONARIO } from "@/lib/questionario";
 
 type QuestionarioInformativoFormProps = {
   questionarioId: string;
   /** Elenco dei questionari del paziente, dove si torna dopo l'invio. */
   percorsoElenco: string;
-  /** Endpoint del destinatario; di default quello del tutore (RF_TT_8). */
+  /** Endpoint del destinatario; di default quello del tutore (RF_TT_8, RF_TT_5). */
   baseApi?: string;
   /** Testo del collegamento a percorsoElenco. */
   etichettaElenco?: string;
   /** Mostra "Chiudi" con la conferma di uscita, che salva la bozza prima di uscire (RF_PZ_4, 4.a1-4.a4). */
   confermaUscita?: boolean;
+  /** Mostra titolo e descrizione in base al tipo di questionario caricato (medico o alimentare). */
+  mostraIntestazioneTipo?: boolean;
 };
 
 type Problema = { messaggio: string; accessoNegato: boolean };
@@ -51,6 +54,7 @@ export function QuestionarioInformativoForm({
   baseApi = "/api/guardian/questionnaires",
   etichettaElenco = "Torna ai questionari",
   confermaUscita = false,
+  mostraIntestazioneTipo = false,
 }: QuestionarioInformativoFormProps) {
   const router = useRouter();
   const endpointApi = `${baseApi}/${encodeURIComponent(questionarioId)}`;
@@ -283,6 +287,18 @@ export function QuestionarioInformativoForm({
 
   return (
     <form ref={modulo} onSubmit={invia} noValidate className="flex min-w-0 flex-col gap-5">
+      {mostraIntestazioneTipo && (
+        <div className="flex flex-col gap-2">
+          <h1 className="text-2xl font-semibold">
+            {ETICHETTE_TIPO_QUESTIONARIO[questionario.tipo]}
+          </h1>
+          <p className="text-lg text-muted-foreground">
+            {questionario.tipo === "QUESTIONARIO_ALIMENTARE"
+              ? "Rispondi alle domande del nutrizionista. Puoi salvare una bozza e riprendere più tardi: dopo l'invio le risposte non sono più modificabili."
+              : "Rispondi alle domande del medico. Puoi salvare una bozza e riprendere più tardi: dopo l'invio le risposte non sono più modificabili."}
+          </p>
+        </div>
+      )}
       {!modificabile && (
         <Avviso tipo="successo">
           Questionario completato

@@ -1,6 +1,6 @@
 import type { DomandaQuestionario, StatoQuestionario, TipoQuestionario } from "@/lib/questionario";
 
-// Compilazione dei questionari da parte del destinatario (RF_TT_8, RF_PZ_4, RF_PZ_5): tipi e
+// Compilazione dei questionari da parte del destinatario (RF_TT_8, RF_TT_5, RF_PZ_4): tipi e
 // validazione condivisi da Model, Controller e View (che non può importare da @/db). Le risposte
 // sono un elenco di testi nello stesso ordine delle domande; "" indica una domanda senza risposta.
 

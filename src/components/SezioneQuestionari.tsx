@@ -5,6 +5,8 @@ type SezioneQuestionariProps = {
   titolo: string;
   descrizione: string;
   questionari: readonly RiepilogoQuestionario[];
+  /** Etichetta opzionale mostrata accanto al numero di domande (es. tipo di questionario). */
+  badge?: (questionario: RiepilogoQuestionario) => ReactNode;
   /** Solo nella sezione "Da inviare": disegna il pulsante di invio del questionario. */
   pulsanteInvio?: (questionario: RiepilogoQuestionario) => ReactNode;
 };
@@ -31,6 +33,7 @@ export function SezioneQuestionari({
   titolo,
   descrizione,
   questionari,
+  badge,
   pulsanteInvio,
 }: SezioneQuestionariProps) {
   if (questionari.length === 0) return null;
@@ -57,10 +60,13 @@ export function SezioneQuestionari({
             className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card p-4 shadow-xs"
           >
             <div className="flex flex-col gap-1">
-              <span className="text-base font-semibold">
-                {questionario.numeroDomande}{" "}
-                {questionario.numeroDomande === 1 ? "domanda" : "domande"}
-              </span>
+              <div className="flex flex-wrap items-center gap-2">
+                {badge?.(questionario)}
+                <span className="text-base font-semibold">
+                  {questionario.numeroDomande}{" "}
+                  {questionario.numeroDomande === 1 ? "domanda" : "domande"}
+                </span>
+              </div>
               <span className="text-sm text-muted-foreground">
                 {descrizioneDate(questionario)}
               </span>

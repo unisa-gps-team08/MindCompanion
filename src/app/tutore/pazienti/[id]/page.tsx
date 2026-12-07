@@ -17,8 +17,16 @@ const AZIONE_ANDAMENTO: AzioneSchedaPaziente = {
   icona: "andamento",
 };
 
-// Scheda anagrafica del paziente associato al tutore (RF_TT_9). Le altre azioni (andamento,
-// questionari) le aggiungono i rispettivi requisiti.
+const AZIONE_QUESTIONARI: AzioneSchedaPaziente = {
+  titolo: "Questionari",
+  descrizione: "Compila e consulta i questionari medici e alimentari inviati per il paziente.",
+  etichettaPulsante: "Apri questionari",
+  percorsoRelativo: "questionari",
+  icona: "questionari",
+};
+
+// Scheda anagrafica del paziente associato al tutore (RF_TT_9) con accesso ad andamento,
+// piano alimentare e questionari medici e alimentari (RF_TT_1, RF_TT_2, RF_TT_5, RF_TT_8).
 export default function SchedaPazienteTutorePage({ params }: { params: Promise<{ id: string }> }) {
   return (
     <SchedaPazienteAssociatoPage
@@ -26,7 +34,7 @@ export default function SchedaPazienteTutorePage({ params }: { params: Promise<{
       endpointApiBase="/api/guardian/patients"
       percorsoElenco="/tutore"
       percorsoBaseScheda="/tutore/pazienti"
-      azioni={[AZIONE_ANDAMENTO, AZIONE_PIANO_ALIMENTARE]}
+      azioni={[AZIONE_QUESTIONARI, AZIONE_ANDAMENTO, AZIONE_PIANO_ALIMENTARE]}
     />
   );
 }

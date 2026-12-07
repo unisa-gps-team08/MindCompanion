@@ -1,4 +1,4 @@
 import { GETQuestionario } from "@/lib/compilaQuestionarioPianoAlimentareControl";
 
-/** Questionario informativo da compilare (RF_TT_8): domande e ultima bozza decifrata. */
+/** Questionario medico o alimentare da compilare (RF_TT_8, RF_TT_5): domande e ultima bozza decifrata. */
 export const GET = GETQuestionario;

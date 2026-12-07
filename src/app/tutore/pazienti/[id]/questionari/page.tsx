@@ -24,14 +24,16 @@ async function ElencoDelPaziente({ params }: ParametriPagina) {
   );
 }
 
-// Questionari medici del paziente (RF_TT_8). Il proxy riserva l'area al tutore; l'API verifica
-// che il paziente gli sia associato prima di restituire i questionari.
+// Questionari medici e alimentari del paziente (RF_TT_8, RF_TT_5). Il proxy riserva l'area
+// al tutore; l'API verifica che il paziente gli sia associato prima di restituire i questionari.
 export default function QuestionariTutorePage({ params }: ParametriPagina) {
   return (
     <section className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6">
       <div className="flex flex-col gap-2">
-        <h1 className="text-2xl font-semibold">Questionari medici</h1>
-        <p className="text-lg text-muted-foreground">Compila i questionari che il medico ha inviato per il paziente.</p>
+        <h1 className="text-2xl font-semibold">Questionari</h1>
+        <p className="text-lg text-muted-foreground">
+          Compila e consulta i questionari medici e alimentari inviati per il paziente.
+        </p>
       </div>
       <Suspense fallback={<Skeleton className="h-40 w-full rounded-xl" />}>
         <ElencoDelPaziente params={params} />
