@@ -56,10 +56,10 @@ const PROFILO_TUTORE: ProfiloCompilazione = {
   puoAccedere: async (questionario, tutoreId) => Boolean(await tutoreAssociato(questionario.pazienteId, tutoreId)),
 };
 
-// Il paziente compila solo il questionario alimentare che riguarda lui stesso.
+// Il paziente compila i questionari alimentari (RF_PZ_4) e informativi (RF_PZ_5) a lui destinati.
 const PROFILO_PAZIENTE: ProfiloCompilazione = {
   ruolo: "PAZIENTE",
-  tipi: ["QUESTIONARIO_ALIMENTARE"],
+  tipi: ["QUESTIONARIO_ALIMENTARE", "QUESTIONARIO_INFORMATIVO"],
   puoAccedere: async (questionario, pazienteId) => questionario.pazienteId === pazienteId,
 };
 
@@ -138,22 +138,32 @@ function creaControllerCompilazione(profilo: ProfiloCompilazione) {
 /** Questionari informativo e alimentare compilati dal tutore (RF_TT_8, RF_TT_5). */
 export const { GETQuestionario, PUTBozza, POSTInvio } = creaControllerCompilazione(PROFILO_TUTORE);
 
-/** Questionario alimentare compilato dal paziente (RF_PZ_4). */
+/** Questionari alimentare (RF_PZ_4) e informativo (RF_PZ_5) compilati dal paziente. */
 export const {
   GETQuestionario: GETQuestionarioPaziente,
   PUTBozza: PUTBozzaPaziente,
   POSTInvio: POSTInvioPaziente,
 } = creaControllerCompilazione(PROFILO_PAZIENTE);
 
-/** GET elenco del paziente: questionari alimentari ancora da compilare a lui destinati (RF_PZ_4, passo 2). */
-export async function GETQuestionariDaCompilarePaziente() {
+function isTipoPaziente(valore: string): valore is TipoQuestionario {
+  return (PROFILO_PAZIENTE.tipi as readonly string[]).includes(valore);
+}
+
+/** GET elenco del paziente: questionari alimentari (RF_PZ_4) e informativi (RF_PZ_5) da compilare. */
+export async function GETQuestionariDaCompilarePaziente(request: Request) {
   try {
     const { utente, risposta: rifiuto } = await richiediRuolo("PAZIENTE");
     if (rifiuto) return rifiuto;
 
+    const filtro = new URL(request.url).searchParams.get("tipo");
+    if (filtro !== null && !isTipoPaziente(filtro)) {
+      return risposta({ errore: "Tipo di questionario non valido." }, 400);
+    }
+
     await connectDB();
     const pazienteId = utente._id.toString();
-    const questionari = await elencoQuestionariDestinatario(pazienteId, pazienteId, PROFILO_PAZIENTE.tipi);
+    const tipiRichiesti = filtro ? [filtro] : PROFILO_PAZIENTE.tipi;
+    const questionari = await elencoQuestionariDestinatario(pazienteId, pazienteId, tipiRichiesti);
     return risposta({ questionari: questionari.filter((voce) => voce.stato === "DA_COMPLETARE") }, 200);
   } catch {
     return risposta503();
