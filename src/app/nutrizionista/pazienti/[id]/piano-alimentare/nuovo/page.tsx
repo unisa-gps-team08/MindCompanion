@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { CreaPianoAlimentareForm } from "@/components/CreaPianoAlimentareForm";
+import { PaginaCreaPianoAlimentare } from "@/components/PaginaCreaPianoAlimentare";
 
 type ParametriPagina = { params: Promise<{ id: string }> };
 
@@ -8,11 +8,11 @@ type ParametriPagina = { params: Promise<{ id: string }> };
 // della pagina si mostra subito.
 async function FormDelPaziente({ params }: ParametriPagina) {
   const { id } = await params;
-  return <CreaPianoAlimentareForm pazienteId={id} />;
+  return <PaginaCreaPianoAlimentare pazienteId={id} />;
 }
 
 // Pagina di CreaPianoAlimentare (RF_NT_1, UI_NT_1). Il proxy riserva l'area al nutrizionista;
-// l'API verifica che il paziente sia associato a lui prima di salvare.
+// la pagina mostra il form solo se il paziente è associato a lui e non ha già un piano.
 export default function CreaPianoAlimentarePage({ params }: ParametriPagina) {
   return (
     <section className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6">
