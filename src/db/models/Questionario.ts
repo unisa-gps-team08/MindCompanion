@@ -104,6 +104,7 @@ export const Questionario =
 
 type DocumentoRiepilogo = {
   _id: Types.ObjectId;
+  tipo: TipoQuestionario;
   stato: StatoQuestionario;
   domande: unknown[];
   dataCreazione: Date;
@@ -114,6 +115,7 @@ type DocumentoRiepilogo = {
 function mappaRiepilogo(documento: DocumentoRiepilogo): RiepilogoQuestionario {
   return {
     id: documento._id.toString(),
+    tipo: documento.tipo,
     stato: documento.stato,
     numeroDomande: documento.domande.length,
     dataCreazione: documento.dataCreazione.toISOString(),
@@ -187,7 +189,7 @@ export async function elencoQuestionari(
   tipo: TipoQuestionario,
 ): Promise<RiepilogoQuestionario[]> {
   const documenti = await Questionario.find({ paziente: pazienteId, tipo })
-    .select("stato domande dataCreazione dataInvio dataCompletamento")
+    .select("tipo stato domande dataCreazione dataInvio dataCompletamento")
     .sort({ dataCreazione: -1 })
     .lean<DocumentoRiepilogo[]>();
   return documenti.map(mappaRiepilogo);
@@ -196,11 +198,17 @@ export async function elencoQuestionari(
 const PATTERN_OBJECT_ID = /^[0-9a-fA-F]{24}$/;
 const TIPO_INFORMATIVO: TipoQuestionario = "QUESTIONARIO_INFORMATIVO";
 
-// Questionario informativo che il destinatario può ancora compilare: inviato a lui, non completato.
-function filtroCompilabile(questionarioId: string, destinatarioId: string, tipo: TipoQuestionario) {
+type FiltroTipiQuestionario = TipoQuestionario | readonly TipoQuestionario[];
+
+function filtroTipo(tipi: FiltroTipiQuestionario) {
+  return typeof tipi === "string" ? tipi : { $in: [...tipi] };
+}
+
+// Questionario che il destinatario può ancora compilare: inviato a lui, non completato.
+function filtroCompilabile(questionarioId: string, destinatarioId: string, tipi: FiltroTipiQuestionario) {
   return {
     _id: new Types.ObjectId(questionarioId),
-    tipo,
+    tipo: filtroTipo(tipi),
     destinatari: new Types.ObjectId(destinatarioId),
     stato: "DA_COMPLETARE" as const,
   };
@@ -270,22 +278,21 @@ export async function getRisposte(
 }
 
 /**
- * leggiQuestionarioDestinatario (RF_TT_8, RF_PZ_4): domande e ultima bozza decifrata, oppure le
- * risposte inviate se il questionario è già COMPLETATO. Restituisce null se l'id non è valido,
- * il questionario non esiste, non è del tipo richiesto (informativo per il tutore, alimentare per
- * il paziente), non è stato inviato o l'utente non è tra i destinatari: il chiamante risponde 403
- * in tutti questi casi, senza distinguerli.
+ * leggiQuestionarioDestinatario (RF_TT_8, RF_TT_5, RF_PZ_4): domande e ultima bozza decifrata,
+ * oppure le risposte inviate se il questionario è già COMPLETATO. Restituisce null se l'id non è
+ * valido, il questionario non esiste, non rientra nei tipi richiesti, non è stato inviato o
+ * l'utente non è tra i destinatari: il chiamante risponde 403 in tutti questi casi, senza distinguerli.
  */
 export async function leggiQuestionarioDestinatario(
   questionarioId: string,
   destinatarioId: string,
-  tipo: TipoQuestionario = TIPO_INFORMATIVO,
+  tipi: FiltroTipiQuestionario = TIPO_INFORMATIVO,
 ): Promise<QuestionarioDaCompilare | null> {
   if (!sonoIdValidi(questionarioId, destinatarioId)) return null;
 
   const documento = await Questionario.findOne({
     _id: new Types.ObjectId(questionarioId),
-    tipo,
+    tipo: filtroTipo(tipi),
     destinatari: new Types.ObjectId(destinatarioId),
     stato: { $in: ["DA_COMPLETARE", "COMPLETATO"] },
   });
@@ -300,6 +307,7 @@ export async function leggiQuestionarioDestinatario(
 
   return {
     id: documento._id.toString(),
+    tipo: documento.tipo as TipoQuestionario,
     pazienteId: documento.paziente.toString(),
     stato: documento.stato as StatoQuestionario,
     domande,
@@ -310,63 +318,64 @@ export async function leggiQuestionarioDestinatario(
 }
 
 /**
- * elencoQuestionariDestinatario (RF_TT_8, RF_PZ_4): questionari del tipo richiesto sul paziente
- * inviati al destinatario, dal più recente. Come l'elenco del medico, non legge risposte né bozza.
+ * elencoQuestionariDestinatario (RF_TT_8, RF_TT_5, RF_PZ_4): questionari dei tipi richiesti sul
+ * paziente inviati al destinatario, dal più recente. Non legge risposte né bozza.
  */
 export async function elencoQuestionariDestinatario(
   destinatarioId: string,
   pazienteId: string,
-  tipo: TipoQuestionario = TIPO_INFORMATIVO,
+  tipi: FiltroTipiQuestionario = TIPO_INFORMATIVO,
 ): Promise<RiepilogoQuestionario[]> {
   if (!sonoIdValidi(destinatarioId, pazienteId)) return [];
 
   const documenti = await Questionario.find({
     paziente: new Types.ObjectId(pazienteId),
-    tipo,
+    tipo: filtroTipo(tipi),
     destinatari: new Types.ObjectId(destinatarioId),
     stato: { $in: ["DA_COMPLETARE", "COMPLETATO"] },
   })
-    .select("stato domande dataCreazione dataInvio dataCompletamento")
+    .select("tipo stato domande dataCreazione dataInvio dataCompletamento")
     .sort({ dataInvio: -1 })
     .lean<DocumentoRiepilogo[]>();
   return documenti.map(mappaRiepilogo);
 }
 
 /**
- * salvaBozzaRisposte (RF_TT_8 passi 5.a1-5.a2, RF_PZ_4): salva le risposte cifrate come bozza; lo stato
- * resta DA_COMPLETARE. La bozza è unica e condivisa tra i destinatari. Restituisce false se il
- * questionario non è più compilabile, per esempio perché è stato completato nel frattempo. Le risposte si cifrano qui in modo esplicito: cifra()
- * non cifra due volte, quindi il setter dello schema, se interviene, non cambia il risultato.
+ * salvaBozzaRisposte (RF_TT_8 passi 5.a1-5.a2, RF_TT_5, RF_PZ_4): salva le risposte cifrate come
+ * bozza; lo stato resta DA_COMPLETARE. La bozza è unica e condivisa tra i destinatari. Restituisce
+ * false se il questionario non è più compilabile, per esempio perché è stato completato nel
+ * frattempo. Le risposte si cifrano qui in modo esplicito: cifra() non cifra due volte, quindi il
+ * setter dello schema, se interviene, non cambia il risultato.
  */
 export async function salvaBozzaRisposte(
   questionarioId: string,
   destinatarioId: string,
   risposte: string[],
-  tipo: TipoQuestionario = TIPO_INFORMATIVO,
+  tipi: FiltroTipiQuestionario = TIPO_INFORMATIVO,
 ): Promise<boolean> {
   if (!sonoIdValidi(questionarioId, destinatarioId)) return false;
 
-  const esito = await Questionario.updateOne(filtroCompilabile(questionarioId, destinatarioId, tipo), {
+  const esito = await Questionario.updateOne(filtroCompilabile(questionarioId, destinatarioId, tipi), {
     $set: { bozzaRisposte: risposte.map((risposta) => cifra(risposta)) },
   });
   return esito.matchedCount === 1;
 }
 
 /**
- * completaQuestionario (RF_TT_8 passi 6-7, RF_PZ_4; statechart: Da completare → Completato): salva le
- * risposte cifrate, imposta stato COMPLETATO e data di completamento ed elimina la bozza.
- * L'aggiornamento è condizionato allo stato DA_COMPLETARE: con due invii contemporanei vince
- * uno solo, l'altro riceve false e il chiamante risponde 409 (6.a1-6.a2).
+ * completaQuestionario (RF_TT_8 passi 6-7, RF_TT_5, RF_PZ_4; statechart: Da completare →
+ * Completato): salva le risposte cifrate, imposta stato COMPLETATO e data di completamento ed
+ * elimina la bozza. L'aggiornamento è condizionato allo stato DA_COMPLETARE: con due invii
+ * contemporanei vince uno solo, l'altro riceve false e il chiamante risponde 409 (6.a1-6.a2).
  */
 export async function completaQuestionario(
   questionarioId: string,
   destinatarioId: string,
   risposte: string[],
-  tipo: TipoQuestionario = TIPO_INFORMATIVO,
+  tipi: FiltroTipiQuestionario = TIPO_INFORMATIVO,
 ): Promise<boolean> {
   if (!sonoIdValidi(questionarioId, destinatarioId)) return false;
 
-  const esito = await Questionario.updateOne(filtroCompilabile(questionarioId, destinatarioId, tipo), {
+  const esito = await Questionario.updateOne(filtroCompilabile(questionarioId, destinatarioId, tipi), {
     $set: {
       risposte: risposte.map((risposta) => cifra(risposta)),
       stato: "COMPLETATO",

@@ -128,7 +128,7 @@ function ricavaSottoPagina(pathname: string): string | undefined {
     return "Gestione associazioni";
   }
   if (PATTERN_QUESTIONARI_TUTORE.test(pathname)) {
-    return "Questionari medici";
+    return "Questionari";
   }
   if (PATTERN_COMPILA_QUESTIONARIO_TUTORE.test(pathname)) {
     return "Compila questionario";

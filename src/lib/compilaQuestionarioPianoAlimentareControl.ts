@@ -43,22 +43,23 @@ const tutoreAssociato = (pazienteId: string, tutoreId: string) =>
 
 type ProfiloCompilazione = {
   ruolo: "TUTORE" | "PAZIENTE";
-  tipo: TipoQuestionario;
+  tipi: readonly TipoQuestionario[];
   /** Verifica di accesso oltre all'essere destinatario. */
   puoAccedere: (questionario: QuestionarioDaCompilare, utenteId: string) => Promise<boolean>;
 };
 
-// Il tutore deve essere ancora associato al paziente del questionario.
+// Il tutore compila sia i questionari informativi (RF_TT_8) sia quelli alimentari (RF_TT_5)
+// dei pazienti a lui ancora associati.
 const PROFILO_TUTORE: ProfiloCompilazione = {
   ruolo: "TUTORE",
-  tipo: "QUESTIONARIO_INFORMATIVO",
+  tipi: ["QUESTIONARIO_INFORMATIVO", "QUESTIONARIO_ALIMENTARE"],
   puoAccedere: async (questionario, tutoreId) => Boolean(await tutoreAssociato(questionario.pazienteId, tutoreId)),
 };
 
 // Il paziente compila solo il questionario alimentare che riguarda lui stesso.
 const PROFILO_PAZIENTE: ProfiloCompilazione = {
   ruolo: "PAZIENTE",
-  tipo: "QUESTIONARIO_ALIMENTARE",
+  tipi: ["QUESTIONARIO_ALIMENTARE"],
   puoAccedere: async (questionario, pazienteId) => questionario.pazienteId === pazienteId,
 };
 
@@ -75,7 +76,7 @@ function creaControllerCompilazione(profilo: ProfiloCompilazione) {
     if (!REGEX_ID.test(qid)) return { risposta: risposta403() };
 
     await connectDB();
-    const questionario = await leggiQuestionarioDestinatario(qid, utenteId, profilo.tipo);
+    const questionario = await leggiQuestionarioDestinatario(qid, utenteId, profilo.tipi);
     if (!questionario || !(await profilo.puoAccedere(questionario, utenteId))) {
       return { risposta: risposta403() };
     }
@@ -104,7 +105,7 @@ function creaControllerCompilazione(profilo: ProfiloCompilazione) {
       const esito = validaBozzaRisposte(questionario.domande, await request.json().catch(() => null));
       if (!esito.valido) return risposta({ errore: "Controlla i campi evidenziati.", campi: esito.errori }, 400);
 
-      return (await salvaBozzaRisposte(questionario.id, utenteId, esito.risposte, profilo.tipo))
+      return (await salvaBozzaRisposte(questionario.id, utenteId, esito.risposte, profilo.tipi))
         ? risposta({ id: questionario.id, stato: "DA_COMPLETARE" }, 200)
         : risposta409();
     } catch {
@@ -123,7 +124,7 @@ function creaControllerCompilazione(profilo: ProfiloCompilazione) {
       const esito = validaRisposte(questionario.domande, await request.json().catch(() => null));
       if (!esito.valido) return risposta({ errore: "Controlla i campi evidenziati.", campi: esito.errori }, 400);
 
-      return (await completaQuestionario(questionario.id, utenteId, esito.risposte, profilo.tipo))
+      return (await completaQuestionario(questionario.id, utenteId, esito.risposte, profilo.tipi))
         ? risposta({ id: questionario.id, stato: "COMPLETATO" }, 200)
         : risposta409();
     } catch {
@@ -134,7 +135,7 @@ function creaControllerCompilazione(profilo: ProfiloCompilazione) {
   return { GETQuestionario, PUTBozza, POSTInvio };
 }
 
-/** Questionario informativo compilato dal tutore (RF_TT_8). */
+/** Questionari informativo e alimentare compilati dal tutore (RF_TT_8, RF_TT_5). */
 export const { GETQuestionario, PUTBozza, POSTInvio } = creaControllerCompilazione(PROFILO_TUTORE);
 
 /** Questionario alimentare compilato dal paziente (RF_PZ_4). */
@@ -152,15 +153,19 @@ export async function GETQuestionariDaCompilarePaziente() {
 
     await connectDB();
     const pazienteId = utente._id.toString();
-    const questionari = await elencoQuestionariDestinatario(pazienteId, pazienteId, PROFILO_PAZIENTE.tipo);
+    const questionari = await elencoQuestionariDestinatario(pazienteId, pazienteId, PROFILO_PAZIENTE.tipi);
     return risposta({ questionari: questionari.filter((voce) => voce.stato === "DA_COMPLETARE") }, 200);
   } catch {
     return risposta503();
   }
 }
 
-/** GET elenco: questionari informativi inviati al tutore per il paziente indicato. */
-export async function GETElencoQuestionari(_request: Request, { params }: ContestoPaziente) {
+function isTipoTutore(valore: string): valore is TipoQuestionario {
+  return (PROFILO_TUTORE.tipi as readonly string[]).includes(valore);
+}
+
+/** GET elenco: questionari medici e alimentari inviati al tutore per il paziente (RF_TT_8, RF_TT_5). */
+export async function GETElencoQuestionari(request: Request, { params }: ContestoPaziente) {
   try {
     const { utente, risposta: rifiuto } = await richiediRuolo("TUTORE");
     if (rifiuto) return rifiuto;
@@ -168,11 +173,17 @@ export async function GETElencoQuestionari(_request: Request, { params }: Contes
     const { id } = await params;
     if (!REGEX_ID.test(id)) return risposta403(MESSAGGIO_PAZIENTE_NON_ASSOCIATO);
 
+    const filtro = new URL(request.url).searchParams.get("tipo");
+    if (filtro !== null && !isTipoTutore(filtro)) {
+      return risposta({ errore: "Tipo di questionario non valido." }, 400);
+    }
+
     await connectDB();
     const tutoreId = utente._id.toString();
     if (!(await tutoreAssociato(id, tutoreId))) return risposta403(MESSAGGIO_PAZIENTE_NON_ASSOCIATO);
 
-    return risposta({ questionari: await elencoQuestionariDestinatario(tutoreId, id) }, 200);
+    const tipiRichiesti = filtro ? [filtro] : PROFILO_TUTORE.tipi;
+    return risposta({ questionari: await elencoQuestionariDestinatario(tutoreId, id, tipiRichiesti) }, 200);
   } catch {
     return risposta503();
   }

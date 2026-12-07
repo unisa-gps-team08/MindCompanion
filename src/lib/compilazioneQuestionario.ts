@@ -1,16 +1,17 @@
-import type { DomandaQuestionario, StatoQuestionario } from "@/lib/questionario";
+import type { DomandaQuestionario, StatoQuestionario, TipoQuestionario } from "@/lib/questionario";
 
-// Compilazione del questionario informativo da parte del tutore (RF_TT_8): tipi e validazione
-// condivisi da Model, Controller e View (che non può importare da @/db). Le risposte sono un
-// elenco di testi nello stesso ordine delle domande; "" indica una domanda senza risposta.
+// Compilazione dei questionari da parte del destinatario (RF_TT_8, RF_TT_5, RF_PZ_4): tipi e
+// validazione condivisi da Model, Controller e View (che non può importare da @/db). Le risposte
+// sono un elenco di testi nello stesso ordine delle domande; "" indica una domanda senza risposta.
 
 export const MAX_LUNGHEZZA_RISPOSTA = 2000;
 export const INTERVALLO_BOZZA_AUTOMATICA_MS = 30_000;
 export const MESSAGGIO_GIA_COMPLETATO = "Il questionario è già stato completato.";
 
-/** Questionario come lo vede il tutore: domande e risposte (ultima bozza, o quelle inviate). */
+/** Questionario come lo vede chi lo compila: tipo, domande e risposte (bozza o inviate). */
 export type QuestionarioDaCompilare = {
   id: string;
+  tipo: TipoQuestionario;
   pazienteId: string;
   stato: StatoQuestionario;
   domande: DomandaQuestionario[];
