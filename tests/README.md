@@ -107,3 +107,4 @@ Ogni issue `[Test]` aggiunge qui le righe dei propri frame.
 | TC_PZ_1.1–TC_PZ_1.10 | `tests/integration/tc-pz-1-svolgi-sessione.test.mjs` | #183 |
 | TC_MD_1.1–TC_MD_1.12 (TC_MD_1.11 saltato: solo interfaccia, #140) | `tests/integration/crea-piano-stimolazione.test.mjs` | #181 |
 | TC_NT_1.1–TC_NT_1.9 | `tests/integration/crea-piano-alimentare.test.mjs` | #185 |
+| TC_MD_4.1–TC_MD_4.14 (TC_MD_4.4 e TC_MD_4.13 saltati: solo interfaccia, #140) | `tests/integration/tc-md-4-revisione-piano.test.mjs` | #182 |
