@@ -6,6 +6,9 @@ import { setTimeout } from "node:timers/promises";
 import { test } from "node:test";
 import { promisify } from "node:util";
 import mongoose from "mongoose";
+import { usaAmbienteIntegrazione } from "../helpers/ambiente.mjs";
+import { accediConEmail, UTENTI_SEED } from "../helpers/sessione.mjs";
+import { FIXTURE, inserisciDatiDiTest } from "../fixtures/dati-di-test.mjs";
 
 const execFileAsync = promisify(execFile);
 
@@ -392,3 +395,176 @@ test(
     );
   },
 );
+
+// TC_MD_1.1–1.12 (C08_TP §7.2.1, UC_MD_2, RF_MD_1, RF_MD_3, issue #181): un test per frame, con
+// esiti attesi dall'oracolo del Test Plan. M01 è il medico del seed; P01 è il paziente delle
+// fixture senza piano e P03 quello con piano "Attivo", entrambi associati a M01. Per TC_MD_1.1
+// il medico autenticato è il secondo medico delle fixture, che non è associato a P01: è lo stesso
+// caso del TP (paziente non associato al medico autenticato). Le parti visibili solo nel modulo
+// (campi in rosso, pulsante nascosto, valori conservati) sono nei test di sistema (#140); qui si
+// verificano la risposta dell'API e lo stato di MongoDB.
+
+const MESSAGGIO_CAMPI_NON_VALIDI =
+  "Compila correttamente tutti i parametri obbligatori prima di confermare.";
+const MESSAGGIO_LIVELLO_FUORI_INTERVALLO =
+  "Il livello di difficoltà deve essere compreso tra 1 e 5.";
+const MESSAGGIO_ESERCIZI_FUORI_INTERVALLO =
+  "Il numero di esercizi deve essere compreso tra 5 e 20.";
+
+const P01 = FIXTURE.PAZIENTE_SENZA_PIANO_STIMOLAZIONE;
+const P03 = FIXTURE.PAZIENTE_PIANO_ATTIVO;
+const percorsoPiano = (paziente) =>
+  `/api/doctor/patients/${encodeURIComponent(paziente.id)}/stimulation-plan`;
+
+let medicoM01;
+let medicoNonAssociato;
+
+const ambiente = usaAmbienteIntegrazione({
+  nome: "tc_md_1",
+  async prepara({ uri, baseUrl }) {
+    await inserisciDatiDiTest(uri);
+    medicoM01 = await accediConEmail(baseUrl, UTENTI_SEED.MEDICO.email);
+    medicoNonAssociato = await accediConEmail(
+      baseUrl,
+      FIXTURE.SECONDO_MEDICO.email,
+    );
+  },
+});
+
+const pianiDi = (paziente) =>
+  ambiente.db
+    .collection("pianiStimolazione")
+    .find({ paziente: new mongoose.Types.ObjectId(paziente.id) })
+    .toArray();
+
+async function assertNessunPianoPerP01() {
+  assert.equal((await pianiDi(P01)).length, 0, "Nessun piano deve essere creato per P01");
+}
+
+/** Invia la creazione per P01 come M01 e verifica il 400 con il messaggio del campo indicato. */
+async function assertParametroRifiutato(parametri, campo, messaggio) {
+  const risposta = await medicoM01.post(percorsoPiano(P01), parametri);
+  assert.equal(risposta.status, 400);
+  const corpo = await risposta.json();
+  assert.equal(corpo.errore, MESSAGGIO_CAMPI_NON_VALIDI);
+  assert.equal(corpo.campi?.[campo], messaggio);
+  await assertNessunPianoPerP01();
+}
+
+test("TC_MD_1.1 – medico non associato al paziente: 403 e nessun piano", async () => {
+  const risposta = await medicoNonAssociato.post(percorsoPiano(P01), {
+    livelloDifficolta: 3,
+    numeroEsercizi: 10,
+  });
+  assert.equal(risposta.status, 403);
+  assert.equal(
+    (await risposta.json()).errore,
+    "Accesso negato: il paziente non è associato al tuo profilo.",
+  );
+  await assertNessunPianoPerP01();
+});
+
+test("TC_MD_1.2 – paziente con piano già presente: 409 e piano invariato", async () => {
+  const prima = await pianiDi(P03);
+  const risposta = await medicoM01.post(percorsoPiano(P03), {
+    livelloDifficolta: 3,
+    numeroEsercizi: 10,
+  });
+  assert.equal(risposta.status, 409);
+  assert.equal(
+    (await risposta.json()).errore,
+    "Il paziente ha già un piano di stimolazione.",
+  );
+  assert.deepEqual(await pianiDi(P03), prima);
+});
+
+test("TC_MD_1.3 – livello di difficoltà vuoto rifiutato", async () => {
+  await assertParametroRifiutato(
+    { livelloDifficolta: "", numeroEsercizi: 10 },
+    "livelloDifficolta",
+    "Inserisci il livello di difficoltà.",
+  );
+});
+
+test("TC_MD_1.4 – livello di difficoltà non intero rifiutato", async () => {
+  await assertParametroRifiutato(
+    { livelloDifficolta: 2.5, numeroEsercizi: 10 },
+    "livelloDifficolta",
+    "Il livello di difficoltà deve essere un numero intero.",
+  );
+});
+
+test("TC_MD_1.5 – livello di difficoltà < 1 rifiutato", async () => {
+  await assertParametroRifiutato(
+    { livelloDifficolta: 0, numeroEsercizi: 10 },
+    "livelloDifficolta",
+    MESSAGGIO_LIVELLO_FUORI_INTERVALLO,
+  );
+});
+
+test("TC_MD_1.6 – livello di difficoltà > 5 rifiutato", async () => {
+  await assertParametroRifiutato(
+    { livelloDifficolta: 6, numeroEsercizi: 10 },
+    "livelloDifficolta",
+    MESSAGGIO_LIVELLO_FUORI_INTERVALLO,
+  );
+});
+
+test("TC_MD_1.7 – numero di esercizi vuoto rifiutato", async () => {
+  await assertParametroRifiutato(
+    { livelloDifficolta: 3, numeroEsercizi: "" },
+    "numeroEsercizi",
+    "Inserisci il numero di esercizi.",
+  );
+});
+
+test("TC_MD_1.8 – numero di esercizi non intero rifiutato", async () => {
+  await assertParametroRifiutato(
+    { livelloDifficolta: 3, numeroEsercizi: 7.5 },
+    "numeroEsercizi",
+    "Il numero di esercizi deve essere un numero intero.",
+  );
+});
+
+test("TC_MD_1.9 – numero di esercizi < 5 rifiutato", async () => {
+  await assertParametroRifiutato(
+    { livelloDifficolta: 3, numeroEsercizi: 4 },
+    "numeroEsercizi",
+    MESSAGGIO_ESERCIZI_FUORI_INTERVALLO,
+  );
+});
+
+test("TC_MD_1.10 – numero di esercizi > 20 rifiutato", async () => {
+  await assertParametroRifiutato(
+    { livelloDifficolta: 3, numeroEsercizi: 21 },
+    "numeroEsercizi",
+    MESSAGGIO_ESERCIZI_FUORI_INTERVALLO,
+  );
+});
+
+test(
+  "TC_MD_1.11 – errore di connessione durante il salvataggio",
+  {
+    skip: "La connessione interrotta e i valori conservati nel modulo si verificano solo nell'interfaccia: il frame è coperto dai test di sistema (#140), qui andrebbe simulato.",
+  },
+  () => {},
+);
+
+test("TC_MD_1.12 – creazione riuscita: piano Attivo con livello 3 e 10 esercizi", async () => {
+  const risposta = await medicoM01.post(percorsoPiano(P01), {
+    livelloDifficolta: 3,
+    numeroEsercizi: 10,
+  });
+  assert.equal(risposta.status, 201);
+  const { piano } = await risposta.json();
+  assert.equal(piano.pazienteId, P01.id);
+  assert.equal(piano.stato, "ATTIVO");
+  assert.equal(piano.livelloDifficolta, 3);
+  assert.equal(piano.numeroEsercizi, 10);
+  assert.ok(!Number.isNaN(Date.parse(piano.dataCreazione)), "Data di creazione mancante");
+
+  const salvati = await pianiDi(P01);
+  assert.equal(salvati.length, 1, "Deve esistere un solo piano per P01");
+  assert.equal(salvati[0].stato, "ATTIVO");
+  assert.ok(salvati[0].dataCreazione instanceof Date);
+});
