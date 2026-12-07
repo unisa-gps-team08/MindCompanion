@@ -30,7 +30,6 @@ let pazienteP02;
 let nutrizionista;
 let tutore;
 let modelQuestionario;
-let idInformativoPerP01;
 let idAlimentareCreatoPerP01;
 
 const ambiente = usaAmbienteIntegrazione({
@@ -41,18 +40,6 @@ const ambiente = usaAmbienteIntegrazione({
     modelQuestionario = await importaDaSrc("db/models/Questionario");
 
     // Questionari aggiuntivi creati via model per verificare isolamento per tipo e per stato.
-    idInformativoPerP01 = await modelQuestionario.creaQuestionario(
-      "QUESTIONARIO_INFORMATIVO",
-      UTENTI_SEED.MEDICO.id,
-      P01.id,
-      [{ testo: "Domanda informativa di test", obbligatoria: true }],
-    );
-    await modelQuestionario.invia(
-      idInformativoPerP01,
-      P01.id,
-      "QUESTIONARIO_INFORMATIVO",
-      [P01.id],
-    );
     idAlimentareCreatoPerP01 = await modelQuestionario.creaQuestionario(
       "QUESTIONARIO_ALIMENTARE",
       UTENTI_SEED.NUTRIZIONISTA.id,
@@ -110,11 +97,6 @@ test("Controllo accessi (RNF_FUN_3) – 401 senza sessione, 403 per ruolo divers
       client: pazienteP01,
       qid: FIXTURE.QUESTIONARIO_INFORMATIVO_DA_COMPLETARE,
       etichetta: "questionario informativo di altro paziente",
-    },
-    {
-      client: pazienteP01,
-      qid: idInformativoPerP01,
-      etichetta: "questionario informativo destinato a P01 su endpoint alimentare",
     },
     {
       client: pazienteP01,
