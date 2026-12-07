@@ -123,7 +123,7 @@ Di seguito è riportata la lista delle funzionalità di cui si effettuerà il te
 <td style="text-align: center;">RF_MD_4, RF_MD_3, RF_MD_2</td>
 </tr>
 <tr>
-<td>Svolgimento della sessione di stimolazione cognitiva con validatore di univocità e aiuto progressivo.</td>
+<td>Svolgimento della sessione di stimolazione cognitiva con validatore di univocità e aiuto progressivo. Il validatore di univocità (RNF_FUN_2) è verificato con i test di unità del Generatore Esercizi e non dai frame di TC_PZ_1 (vedi §7.2.3).</td>
 <td style="text-align: center;">RF_PZ_1, RF_PZ_6</td>
 </tr>
 <tr>
