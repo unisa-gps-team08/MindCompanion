@@ -16,7 +16,7 @@ const { validaEsercizio } = await importaDaSrc("db/generatore/validatori");
 const { famigliaDi } = await importaDaSrc("db/generatore/registro");
 const { AREE_COGNITIVE } = await importaDaSrc("db/generatore/tipi");
 
-test("TC_PZ_1.2 (PS2, VG1) – validaEsercizio e validaUnivocita scartano esercizi non validi o senza risposta univoca", () => {
+test("RNF_FUN_2 – validaEsercizio e validaUnivocita scartano esercizi non validi o senza risposta univoca", () => {
   // Partiamo da un esercizio reale generato dal sistema per avere una famiglia registrata valida
   const [valido] = generaEserciziCalibrati(2, 5, { seme: 42 });
   const famiglia = famigliaDi(valido.tipo);
@@ -83,7 +83,7 @@ test("TC_PZ_1.2 (PS2, VG1) – validaEsercizio e validaUnivocita scartano eserci
   assert.equal(validaUnivocita(rispostaVuota), false);
 });
 
-test("TC_PZ_1.2 (PS2, VG2) – proprietà: ogni esercizio generato ha risposta univoca e nessun duplicato nella sessione", () => {
+test("RNF_FUN_2 – proprietà: ogni esercizio generato ha risposta univoca e nessun duplicato nella sessione", () => {
   const semi = [1, 7, 42, 123, 999, 2026];
   const livelli = [1, 2, 3, 4, 5];
 
@@ -105,14 +105,14 @@ test("TC_PZ_1.2 (PS2, VG2) – proprietà: ogni esercizio generato ha risposta u
   }
 });
 
-test("TC_PZ_1.2 – stesso seme e stessi parametri riproducono la stessa sessione", () => {
+test("RF_PZ_1 – stesso seme e stessi parametri riproducono la stessa sessione", () => {
   const sessione1 = generaEserciziCalibrati(3, 12, { seme: 12345 });
   const sessione2 = generaEserciziCalibrati(3, 12, { seme: 12345 });
 
   assert.deepEqual(sessione1, sessione2);
 });
 
-test("TC_PZ_1.2 – parametri fuori dominio sollevano ErroreGenerazione con motivo PARAMETRI_NON_VALIDI", () => {
+test("RF_PZ_1 – parametri fuori dominio sollevano ErroreGenerazione con motivo PARAMETRI_NON_VALIDI", () => {
   const casiInvalidi = [
     () => generaEserciziCalibrati(0, 10, { seme: 1 }),
     () => generaEserciziCalibrati(6, 10, { seme: 1 }),
@@ -131,7 +131,7 @@ test("TC_PZ_1.2 – parametri fuori dominio sollevano ErroreGenerazione con moti
   }
 });
 
-test("TC_PZ_1.2 – numero esercizi uguale a quello richiesto e aree bilanciate secondo le quote", () => {
+test("RF_PZ_1 – numero esercizi uguale a quello richiesto e aree bilanciate secondo le quote", () => {
   const numeroRichiesto = 15;
   const esercizi = generaEserciziCalibrati(2, numeroRichiesto, { seme: 777 });
 
@@ -150,7 +150,7 @@ test("TC_PZ_1.2 – numero esercizi uguale a quello richiesto e aree bilanciate 
   }
 });
 
-test("TC_PZ_1.4 / TC_PZ_1.5 – verificaRisposta, getAiuto (max 2 livelli) e vistaPaziente senza leak", () => {
+test("RF_PZ_6 – verificaRisposta, getAiuto (max 2 livelli) e vistaPaziente senza leak", () => {
   const [esercizio] = generaEserciziCalibrati(2, 5, { seme: 101 });
 
   // verificaRisposta riconosce la risposta corretta (anche con spazi/maiuscole) e rifiuta le errate
@@ -188,7 +188,7 @@ test("TC_PZ_1.4 / TC_PZ_1.5 – verificaRisposta, getAiuto (max 2 livelli) e vis
   assert.deepEqual(vista2.aiuti, [aiuto1, aiuto2]);
 });
 
-test("TC_PZ_1.2 (RNF_FUN_2) – la generazione di 20 esercizi rispetta il limite temporale di 2s", () => {
+test("RNF_PRE_1 – la generazione di 20 esercizi rispetta il limite temporale di 2s", () => {
   const inizio = performance.now();
   const esercizi = generaEserciziCalibrati(5, 20, { seme: 9999 });
   const durataMs = performance.now() - inizio;
