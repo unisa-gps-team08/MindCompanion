@@ -398,9 +398,9 @@ test(
 
 // TC_MD_1.1–1.12 (C08_TP §7.2.1, UC_MD_2, RF_MD_1, RF_MD_3, issue #181): un test per frame, con
 // esiti attesi dall'oracolo del Test Plan. M01 è il medico del seed; P01 è il paziente delle
-// fixture senza piano e P03 quello con piano "Attivo", entrambi associati a M01. Per TC_MD_1.1
-// il medico autenticato è il secondo medico delle fixture, che non è associato a P01: è lo stesso
-// caso del TP (paziente non associato al medico autenticato). Le parti visibili solo nel modulo
+// fixture senza piano e P03 quello con piano "Attivo", entrambi associati a M01. P02 è un paziente
+// associato a M02 (il secondo medico delle fixture), aggiunto da questo file per TC_MD_1.1. Il
+// paziente con piano "Sospeso" completa in TC_MD_1.2 il frame PE1. Le parti visibili solo nel modulo
 // (campi in rosso, pulsante nascosto, valori conservati) sono nei test di sistema (#140); qui si
 // verificano la risposta dell'API e lo stato di MongoDB.
 
@@ -412,22 +412,38 @@ const MESSAGGIO_ESERCIZI_FUORI_INTERVALLO =
   "Il numero di esercizi deve essere compreso tra 5 e 20.";
 
 const P01 = FIXTURE.PAZIENTE_SENZA_PIANO_STIMOLAZIONE;
+const P02 = { id: "665000000000000000000940", email: "paz.medicosecondo@mindcompanion.test" };
 const P03 = FIXTURE.PAZIENTE_PIANO_ATTIVO;
+const P03_SOSPESO = FIXTURE.PAZIENTE_PIANO_SOSPESO;
 const percorsoPiano = (paziente) =>
   `/api/doctor/patients/${encodeURIComponent(paziente.id)}/stimulation-plan`;
 
 let medicoM01;
-let medicoNonAssociato;
 
 const ambiente = usaAmbienteIntegrazione({
   nome: "tc_md_1",
-  async prepara({ uri, baseUrl }) {
+  async prepara({ uri, db, baseUrl }) {
     await inserisciDatiDiTest(uri);
+    // Lo schema richiede passwordHash: si riusa quello fittizio di un utente del seed.
+    const { passwordHash } = await db
+      .collection("utenti")
+      .findOne({ email: UTENTI_SEED.MEDICO.email });
+    await db.collection("utenti").insertOne({
+      _id: new mongoose.Types.ObjectId(P02.id),
+      nome: "Paziente",
+      cognome: "Medicosecondo",
+      codiceFiscale: "PZNMDS47A01H703N",
+      email: P02.email,
+      dataNascita: new Date("1947-01-01T00:00:00Z"),
+      passwordHash,
+      passwordTemporanea: false,
+      ruolo: "PAZIENTE",
+      livelloTesto: "NORMALE",
+      medico: new mongoose.Types.ObjectId(FIXTURE.SECONDO_MEDICO.id),
+      nutrizionista: null,
+      tutori: [],
+    });
     medicoM01 = await accediConEmail(baseUrl, UTENTI_SEED.MEDICO.email);
-    medicoNonAssociato = await accediConEmail(
-      baseUrl,
-      FIXTURE.SECONDO_MEDICO.email,
-    );
   },
 });
 
@@ -437,8 +453,8 @@ const pianiDi = (paziente) =>
     .find({ paziente: new mongoose.Types.ObjectId(paziente.id) })
     .toArray();
 
-async function assertNessunPianoPerP01() {
-  assert.equal((await pianiDi(P01)).length, 0, "Nessun piano deve essere creato per P01");
+async function assertNessunPiano(paziente) {
+  assert.equal((await pianiDi(paziente)).length, 0, "Nessun piano deve essere creato");
 }
 
 /** Invia la creazione per P01 come M01 e verifica il 400 con il messaggio del campo indicato. */
@@ -448,11 +464,11 @@ async function assertParametroRifiutato(parametri, campo, messaggio) {
   const corpo = await risposta.json();
   assert.equal(corpo.errore, MESSAGGIO_CAMPI_NON_VALIDI);
   assert.equal(corpo.campi?.[campo], messaggio);
-  await assertNessunPianoPerP01();
+  await assertNessunPiano(P01);
 }
 
-test("TC_MD_1.1 – medico non associato al paziente: 403 e nessun piano", async () => {
-  const risposta = await medicoNonAssociato.post(percorsoPiano(P01), {
+test("TC_MD_1.1 – paziente non associato al medico: 403 e nessun piano", async () => {
+  const risposta = await medicoM01.post(percorsoPiano(P02), {
     livelloDifficolta: 3,
     numeroEsercizi: 10,
   });
@@ -461,21 +477,23 @@ test("TC_MD_1.1 – medico non associato al paziente: 403 e nessun piano", async
     (await risposta.json()).errore,
     "Accesso negato: il paziente non è associato al tuo profilo.",
   );
-  await assertNessunPianoPerP01();
+  await assertNessunPiano(P02);
 });
 
-test("TC_MD_1.2 – paziente con piano già presente: 409 e piano invariato", async () => {
-  const prima = await pianiDi(P03);
-  const risposta = await medicoM01.post(percorsoPiano(P03), {
-    livelloDifficolta: 3,
-    numeroEsercizi: 10,
-  });
-  assert.equal(risposta.status, 409);
-  assert.equal(
-    (await risposta.json()).errore,
-    "Il paziente ha già un piano di stimolazione.",
-  );
-  assert.deepEqual(await pianiDi(P03), prima);
+test("TC_MD_1.2 – paziente con piano già presente (Attivo o Sospeso): 409 e piano invariato", async () => {
+  for (const paziente of [P03, P03_SOSPESO]) {
+    const prima = await pianiDi(paziente);
+    const risposta = await medicoM01.post(percorsoPiano(paziente), {
+      livelloDifficolta: 3,
+      numeroEsercizi: 10,
+    });
+    assert.equal(risposta.status, 409);
+    assert.equal(
+      (await risposta.json()).errore,
+      "Il paziente ha già un piano di stimolazione.",
+    );
+    assert.deepEqual(await pianiDi(paziente), prima);
+  }
 });
 
 test("TC_MD_1.3 – livello di difficoltà vuoto rifiutato", async () => {
