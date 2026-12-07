@@ -13,6 +13,7 @@ import { useEffect, useState } from "react";
 import { AvviaSessioneButton } from "@/components/AvviaSessioneButton";
 import { Avviso } from "@/components/Avviso";
 import { QuestionarioAlimentareLink } from "@/components/QuestionarioAlimentareLink";
+import { QuestionarioInformativoLink } from "@/components/QuestionarioInformativoLink";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
@@ -269,6 +270,7 @@ export function HomePazientePage() {
             Piano Alimentare
           </Link>
           <QuestionarioAlimentareLink className={CLASSE_COLLEGAMENTO} />
+          <QuestionarioInformativoLink className={CLASSE_COLLEGAMENTO} />
         </div>
       </section>
     </div>
