@@ -8,6 +8,11 @@ export const TIPI_QUESTIONARIO = [
 ] as const;
 export type TipoQuestionario = (typeof TIPI_QUESTIONARIO)[number];
 
+export const ETICHETTE_TIPO_QUESTIONARIO: Record<TipoQuestionario, string> = {
+  QUESTIONARIO_INFORMATIVO: "Questionario medico",
+  QUESTIONARIO_ALIMENTARE: "Questionario alimentare",
+};
+
 /** Stati dello statechart "Ciclo di vita del questionario informativo" (RAD 3.4.6.1.2). */
 export const STATI_QUESTIONARIO = [
   "CREATO",
@@ -32,6 +37,7 @@ export type DomandaQuestionario = {
 /** Voce dell'elenco dei questionari di un paziente: niente risposte, sono dati sanitari. */
 export type RiepilogoQuestionario = {
   id: string;
+  tipo: TipoQuestionario;
   stato: StatoQuestionario;
   numeroDomande: number;
   dataCreazione: string;
