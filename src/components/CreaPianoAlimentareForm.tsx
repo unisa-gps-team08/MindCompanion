@@ -9,7 +9,6 @@ import {
   type FormEvent,
   type KeyboardEvent,
 } from "react";
-import { Avviso } from "@/components/Avviso";
 import { PastiSettimanaFieldset } from "@/components/PastiSettimanaFieldset";
 import {
   RaccomandazioniPiano,
@@ -205,13 +204,6 @@ export function CreaPianoAlimentareForm({
       noValidate
       className="flex min-w-0 flex-col gap-6"
     >
-      {/* UC_NT_1, flusso 4.a1: il questionario alimentare non è in questo sprint. */}
-      {!modifica && (
-        <Avviso tipo="informazione">
-          Le risposte al questionario alimentare non sono ancora disponibili.
-          Puoi comunque compilare e pubblicare il piano alimentare del paziente.
-        </Avviso>
-      )}
       <PastiSettimanaFieldset
         pasti={bozza.pasti}
         errori={errori}

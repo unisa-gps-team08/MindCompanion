@@ -22,8 +22,9 @@ function contaPerStato(
   return conteggi;
 }
 
-// Il questionario completato più di recente: quello che il medico consulta dalla scheda.
-function ultimoCompletato(
+// Il questionario completato più di recente: quello che medico e nutrizionista consultano dalla
+// scheda (RF_MD_8, RF_NT_2).
+export function ultimoCompletato(
   questionari: readonly RiepilogoQuestionario[],
 ): string | null {
   let ultimo: RiepilogoQuestionario | null = null;
