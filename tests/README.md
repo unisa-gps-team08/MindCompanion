@@ -105,3 +105,4 @@ Ogni issue `[Test]` aggiunge qui le righe dei propri frame.
 | TC_AD_8.1–TC_AD_8.7 | `tests/integration/assegna-associazione.test.mjs` | #131 |
 | TC_PZ_1.2, TC_PZ_1.4, TC_PZ_1.5 (unità generatore) | `tests/unit/generatore-esercizi.test.mjs` | #135 |
 | TC_PZ_1.1–TC_PZ_1.10 | `tests/integration/tc-pz-1-svolgi-sessione.test.mjs` | #183 |
+| TC_NT_1.1–TC_NT_1.9 | `tests/integration/crea-piano-alimentare.test.mjs` | #185 |
