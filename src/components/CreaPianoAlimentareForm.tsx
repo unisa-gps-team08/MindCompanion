@@ -69,7 +69,8 @@ export function CreaPianoAlimentareForm({
 }: CreaPianoAlimentareFormProps) {
   const router = useRouter();
   const modifica = pianoIniziale !== undefined;
-  const percorsoPiano = `/nutrizionista/pazienti/${encodeURIComponent(pazienteId)}/piano-alimentare`;
+  const percorsoScheda = `/nutrizionista/pazienti/${encodeURIComponent(pazienteId)}`;
+  const percorsoPiano = `${percorsoScheda}/piano-alimentare`;
   const [bozza, setBozza] = useState<BozzaPianoAlimentare>(() =>
     pianoIniziale ? pianoInBozza(pianoIniziale) : creaBozzaVuota(),
   );
@@ -226,8 +227,9 @@ export function CreaPianoAlimentareForm({
       />
 
       <div className="flex flex-col-reverse gap-3 border-t pt-6 sm:flex-row sm:justify-end">
+        {/* UC_NT_1, 7.a2: annullando la creazione si torna alla scheda del paziente. */}
         <Link
-          href={modifica ? percorsoPiano : PERCORSO_RITORNO}
+          href={modifica ? percorsoPiano : percorsoScheda}
           className={buttonVariants({
             variant: "outline",
             className: "h-11 px-4 text-base",
