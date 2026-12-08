@@ -319,7 +319,7 @@ Questo documento mostra la specifica e la pianificazione dei Test Case individua
 <td colspan="4" style="text-align: center;"><strong>Oracolo</strong></td>
 </tr>
 <tr>
-<td colspan="4" style="text-align: center;">Pulsante "Associa" disabilitato (UC_AD_1 passo 8); nessuna associazione creata su MongoDB.</td>
+<td colspan="4" style="text-align: center;">Pulsante "Associa" disabilitato (UC_AD_1 passo 6); nessuna associazione creata su MongoDB.</td>
 </tr>
 </tbody>
 </table>
@@ -383,7 +383,7 @@ Questo documento mostra la specifica e la pianificazione dei Test Case individua
 <td colspan="4" style="text-align: center;"><strong>Oracolo</strong></td>
 </tr>
 <tr>
-<td colspan="4" style="text-align: center;">Messaggio informativo "Nessun utente registrato con ruolo nutrizionista." (UC_AD_1 flusso 6.a1); campo "Utente da associare" e pulsante "Associa" disabilitati; nessuna associazione creata su MongoDB.</td>
+<td colspan="4" style="text-align: center;">Messaggio informativo "Nessun utente registrato con ruolo nutrizionista." (UC_AD_1 flusso 4.a1); campo "Utente da associare" e pulsante "Associa" disabilitati; nessuna associazione creata su MongoDB.</td>
 </tr>
 </tbody>
 </table>
@@ -418,7 +418,7 @@ Questo documento mostra la specifica e la pianificazione dei Test Case individua
 <td colspan="4" style="text-align: center;"><strong>Oracolo</strong></td>
 </tr>
 <tr>
-<td colspan="4" style="text-align: center;">Operazione bloccata (UC_AD_1 passo 10.e1): messaggio di errore "Questo tutore è già associato al paziente."; MongoDB invariato.</td>
+<td colspan="4" style="text-align: center;">Operazione bloccata (UC_AD_1 passo 8.e1): messaggio di errore "Questo tutore è già associato al paziente."; MongoDB invariato.</td>
 </tr>
 </tbody>
 </table>
@@ -453,7 +453,7 @@ Questo documento mostra la specifica e la pianificazione dei Test Case individua
 <td colspan="4" style="text-align: center;"><strong>Oracolo</strong></td>
 </tr>
 <tr>
-<td colspan="4" style="text-align: center;">Violazione cardinalità (UC_AD_1 passo 10.e1): messaggio di errore "Il paziente ha già un medico associato. Rimuovi o sostituisci l'associazione esistente."; P01 resta associato a M01.</td>
+<td colspan="4" style="text-align: center;">Violazione cardinalità (UC_AD_1 passo 8.e1): messaggio di errore "Il paziente ha già un medico associato. Rimuovi o sostituisci l'associazione esistente."; P01 resta associato a M01.</td>
 </tr>
 </tbody>
 </table>
@@ -488,7 +488,7 @@ Questo documento mostra la specifica e la pianificazione dei Test Case individua
 <td colspan="4" style="text-align: center;"><strong>Oracolo</strong></td>
 </tr>
 <tr>
-<td colspan="4" style="text-align: center;">Violazione cardinalità (UC_AD_1 passo 10.e1): messaggio di errore "Il paziente ha già un nutrizionista associato. Rimuovi o sostituisci l'associazione esistente."; P01 resta associato a N01.</td>
+<td colspan="4" style="text-align: center;">Violazione cardinalità (UC_AD_1 passo 8.e1): messaggio di errore "Il paziente ha già un nutrizionista associato. Rimuovi o sostituisci l'associazione esistente."; P01 resta associato a N01.</td>
 </tr>
 </tbody>
 </table>
@@ -1717,7 +1717,7 @@ Questo documento mostra la specifica e la pianificazione dei Test Case individua
 <thead>
 <tr>
 <th style="text-align: center;"><strong>Test Case ID</strong></th>
-<th style="text-align: center;"><strong>TC _TT _8.1</strong></th>
+<th style="text-align: center;"><strong>TC_TT_8.1</strong></th>
 <th style="text-align: center;"><strong>Test Frame</strong></th>
 <th style="text-align: center;"><strong>AU2, SQ3, CN2, CO3, CF2</strong></th>
 </tr>
@@ -1734,7 +1734,7 @@ Questo documento mostra la specifica e la pianificazione dei Test Case individua
 </tr>
 <tr>
 <td colspan="4" style="text-align: center;"><ol type="1">
-<li><p>Il Tutore individua il paziente P01 nella tabella <em>"I miei pazienti"</em> e preme <em>"Compila Questionario Medico"</em>.</p></li>
+<li><p>Il Tutore individua il paziente P01 nella tabella <em>"I miei pazienti"</em>, preme <em>"Apri scheda"</em>, poi <em>"Apri questionari"</em> e infine <em>"Compila Questionario Medico"</em>.</p></li>
 <li><p>Il Sistema apre il modulo del questionario informativo Q01.</p></li>
 <li><p>Il Tutore compila tutti i campi obbligatori e il campo facoltativo con i valori: <em>Data della diagnosi</em> = "12/03/2022", <em>Diagnosi principale</em> = "Malattia di Alzheimer, fase lieve", <em>Terapie farmacologiche in corso</em> = "Donepezil 10 mg, una volta al giorno", <em>Allergie note</em> = "Nessuna", <em>Note aggiuntive del tutore</em> = "Difficoltà nelle ore serali".</p></li>
 <li><p>Il Tutore preme <em>"Conferma e Invia"</em>.</p></li>
@@ -1744,7 +1744,7 @@ Questo documento mostra la specifica e la pianificazione dei Test Case individua
 <td colspan="4" style="text-align: center;"><strong>Oracolo</strong></td>
 </tr>
 <tr>
-<td colspan="4" style="text-align: center;">Risposte salvate e cifrate con AES-256 (RNF_FUN_4) nel campo risposte su MongoDB, stato aggiornato a "COMPLETATO" (immodificabile) con dataCompletamento, messaggio "Questionario inviato correttamente. Le informazioni sono ora disponibili per il medico." (UI_TT_1) e risposte consultabili dal medico (RF_MD_8).</td>
+<td colspan="4" style="text-align: center;">Risposte salvate e cifrate con AES-256 (RNF_FUN_4) nel campo risposte su MongoDB, stato aggiornato a "COMPLETATO" (immodificabile) con dataCompletamento, messaggio "Questionario completato il gg/mm/aaaa. Le risposte non sono più modificabili." con i campi in sola lettura (UI_TT_1) e risposte consultabili dal medico (RF_MD_8).</td>
 </tr>
 </tbody>
 </table>
@@ -1753,7 +1753,7 @@ Questo documento mostra la specifica e la pianificazione dei Test Case individua
 <thead>
 <tr>
 <th style="text-align: center;"><strong>Test Case ID</strong></th>
-<th style="text-align: center;"><strong>TC _TT _8.2</strong></th>
+<th style="text-align: center;"><strong>TC_TT_8.2</strong></th>
 <th style="text-align: center;"><strong>Test Frame</strong></th>
 <th style="text-align: center;"><strong>AU2, SQ3, CN2, CO3, CF1 [SINGLE]</strong></th>
 </tr>
@@ -1770,7 +1770,7 @@ Questo documento mostra la specifica e la pianificazione dei Test Case individua
 </tr>
 <tr>
 <td colspan="4" style="text-align: center;"><ol type="1">
-<li><p>Il Tutore individua il paziente P01 nella tabella <em>"I miei pazienti"</em> e preme <em>"Compila Questionario Medico"</em>.</p></li>
+<li><p>Il Tutore individua il paziente P01 nella tabella <em>"I miei pazienti"</em>, preme <em>"Apri scheda"</em>, poi <em>"Apri questionari"</em> e infine <em>"Compila Questionario Medico"</em>.</p></li>
 <li><p>2. Il Sistema apre il modulo del questionario informativo Q01.</p></li>
 <li><p>Il Tutore compila tutti i campi obbligatori con i valori: <em>Data della diagnosi</em> = "12/03/2022", <em>Diagnosi principale</em> = "Malattia di Alzheimer, fase lieve", <em>Terapie farmacologiche in corso</em> = "Donepezil 10 mg, una volta al giorno", <em>Allergie note</em> = "Nessuna", lasciando vuoto ("") il campo facoltativo <em>Note aggiuntive del tutore</em>.</p></li>
 <li><p>Il Tutore preme <em>"Conferma e Invia"</em>.</p></li>
@@ -1789,7 +1789,7 @@ Questo documento mostra la specifica e la pianificazione dei Test Case individua
 <thead>
 <tr>
 <th style="text-align: center;"><strong>Test Case ID</strong></th>
-<th style="text-align: center;"><strong>TC _TT _8.3</strong></th>
+<th style="text-align: center;"><strong>TC_TT_8.3</strong></th>
 <th style="text-align: center;"><strong>Test Frame</strong></th>
 <th style="text-align: center;"><strong>AU1 [ERROR]</strong></th>
 </tr>
@@ -1813,14 +1813,21 @@ Questo documento mostra la specifica e la pianificazione dei Test Case individua
 <td colspan="4" style="text-align: center;"><strong>Oracolo</strong></td>
 </tr>
 <tr>
-<td colspan="4" style="text-align: center;">Accesso rifiutato (RNF_FUN_3); nessuna lettura o scrittura su MongoDB.</td>
+<td colspan="4" style="text-align: center;">Richiesta rifiutata (HTTP 403) con messaggio "Accesso negato: il questionario non è tra quelli a te destinati." (RNF_FUN_3); aprendo il paziente P04 la pagina mostra "Accesso negato: il paziente non è associato al tuo profilo."; nessuna lettura o scrittura su MongoDB.</td>
 </tr>
+</tbody>
+</table>
+
+<table>
+<thead>
 <tr>
-<td style="text-align: center;"><strong>Test Case ID</strong></td>
-<td style="text-align: center;"><strong>TC _TT _8.4</strong></td>
-<td style="text-align: center;"><strong>Test Frame</strong></td>
-<td style="text-align: center;"><strong>SQ1 [ERROR]</strong></td>
+<th style="text-align: center;"><strong>Test Case ID</strong></th>
+<th style="text-align: center;"><strong>TC_TT_8.4</strong></th>
+<th style="text-align: center;"><strong>Test Frame</strong></th>
+<th style="text-align: center;"><strong>SQ1 [ERROR]</strong></th>
 </tr>
+</thead>
+<tbody>
 <tr>
 <td colspan="4" style="text-align: center;"><strong>Pre-condizione</strong></td>
 </tr>
@@ -1833,14 +1840,14 @@ Questo documento mostra la specifica e la pianificazione dei Test Case individua
 <tr>
 <td colspan="4" style="text-align: center;"><ol type="1">
 <li><p>Il Tutore individua il paziente P02 nella tabella <em>"I miei pazienti"</em>.</p></li>
-<li><p>Il Tutore verifica lo stato del questionario e le azioni disponibili sulla riga del paziente P02.</p></li>
+<li><p>Il Tutore preme <em>"Apri scheda"</em> sulla riga del paziente P02, poi <em>"Apri questionari"</em>, e verifica le azioni disponibili nella pagina <em>"Questionari"</em>.</p></li>
 </ol></td>
 </tr>
 <tr>
 <td colspan="4" style="text-align: center;"><strong>Oracolo</strong></td>
 </tr>
 <tr>
-<td colspan="4" style="text-align: left;">Pulsante "Compila Questionario Medico" non presente nella pagina <em>"I miei pazienti"</em> (UI_TT_1); nessuna operazione eseguita su MongoDB.</td>
+<td colspan="4" style="text-align: left;">Pulsante "Compila Questionario Medico" non presente nella pagina <em>"Questionari"</em> del paziente P02 (UI_TT_1); nessuna operazione eseguita su MongoDB.</td>
 </tr>
 </tbody>
 </table>
@@ -1849,7 +1856,7 @@ Questo documento mostra la specifica e la pianificazione dei Test Case individua
 <thead>
 <tr>
 <th style="text-align: center;"><strong>Test Case ID</strong></th>
-<th style="text-align: center;"><strong>TC _TT _8.5</strong></th>
+<th style="text-align: center;"><strong>TC_TT_8.5</strong></th>
 <th style="text-align: center;"><strong>Test Frame</strong></th>
 <th style="text-align: center;"><strong>SQ2 [ERROR]</strong></th>
 </tr>
@@ -1883,7 +1890,7 @@ Questo documento mostra la specifica e la pianificazione dei Test Case individua
 <thead>
 <tr>
 <th style="text-align: center;"><strong>Test Case ID</strong></th>
-<th style="text-align: center;"><strong>TC _TT _8.6</strong></th>
+<th style="text-align: center;"><strong>TC_TT_8.6</strong></th>
 <th style="text-align: center;"><strong>Test Frame</strong></th>
 <th style="text-align: center;"><strong>CN1 [ERROR]</strong></th>
 </tr>
@@ -1900,7 +1907,7 @@ Questo documento mostra la specifica e la pianificazione dei Test Case individua
 </tr>
 <tr>
 <td colspan="4" style="text-align: center;"><ol type="1">
-<li><p>Il Tutore individua il paziente P01 e preme <em>"Compila Questionario Medico"</em>.</p></li>
+<li><p>Il Tutore individua il paziente P01, preme <em>"Apri scheda"</em>, poi <em>"Apri questionari"</em> e infine <em>"Compila Questionario Medico"</em>.</p></li>
 <li><p>Il Tutore compila il modulo con i valori: <em>Data della diagnosi</em> = "12/03/2022", <em>Diagnosi principale</em> = "Malattia di Alzheimer, fase lieve", <em>Terapie farmacologiche in corso</em> = "Donepezil 10 mg, una volta al giorno", <em>Allergie note</em> = "Nessuna", <em>Note aggiuntive del tutore</em> = "" (il sistema effettua il salvataggio automatico in bozza).</p></li>
 <li><p>La connessione di rete si interrompe.</p></li>
 <li><p>Il Tutore preme <em>"Conferma e Invia"</em>.</p></li>
@@ -1920,7 +1927,7 @@ Questo documento mostra la specifica e la pianificazione dei Test Case individua
 <thead>
 <tr>
 <th style="text-align: center;"><strong>Test Case ID</strong></th>
-<th style="text-align: center;"><strong>TC _TT _8.7</strong></th>
+<th style="text-align: center;"><strong>TC_TT_8.7</strong></th>
 <th style="text-align: center;"><strong>Test Frame</strong></th>
 <th style="text-align: center;"><strong>CO1 [ERROR]</strong></th>
 </tr>
@@ -1937,7 +1944,7 @@ Questo documento mostra la specifica e la pianificazione dei Test Case individua
 </tr>
 <tr>
 <td colspan="4" style="text-align: center;"><ol type="1">
-<li><p>Il Tutore individua il paziente P01 e preme <em>"Compila Questionario Medico"</em>.</p></li>
+<li><p>Il Tutore individua il paziente P01, preme <em>"Apri scheda"</em>, poi <em>"Apri questionari"</em> e infine <em>"Compila Questionario Medico"</em>.</p></li>
 <li><p>Il Tutore compila solo il campo <em>Terapie farmacologiche in corso</em> = "Donepezil 10 mg, una volta al giorno", lasciando vuoti i campi obbligatori <em>Data della diagnosi</em> (""), <em>Diagnosi principale</em> ("") e <em>Allergie note</em> (nessuna opzione selezionata) e il campo facoltativo <em>Note aggiuntive del tutore</em> ("").</p></li>
 <li><p>Il Tutore preme <em>"Conferma e Invia"</em>.</p></li>
 </ol></td>
@@ -1946,7 +1953,7 @@ Questo documento mostra la specifica e la pianificazione dei Test Case individua
 <td colspan="4" style="text-align: center;"><strong>Oracolo</strong></td>
 </tr>
 <tr>
-<td colspan="4" style="text-align: center;">Salvataggio definitivo bloccato (UC_TT_1 6.e1-6.e2, UI_TT_1); campi obbligatori vuoti evidenziati in rosso ("Campo obbligatorio" / "Seleziona una risposta") con banner "Compila tutti i campi obbligatori prima di inviare il questionario."; stato invariato ("DA_COMPLETARE").</td>
+<td colspan="4" style="text-align: center;">Salvataggio definitivo bloccato (UC_TT_1 6.e1-6.e2, UI_TT_1); campi obbligatori vuoti evidenziati in rosso ("Questa risposta è obbligatoria." / "Scegli una risposta.") con il messaggio "Controlla i campi evidenziati."; stato invariato ("DA_COMPLETARE").</td>
 </tr>
 </tbody>
 </table>
@@ -1955,7 +1962,7 @@ Questo documento mostra la specifica e la pianificazione dei Test Case individua
 <thead>
 <tr>
 <th style="text-align: center;"><strong>Test Case ID</strong></th>
-<th style="text-align: center;"><strong>TC _TT _8.8</strong></th>
+<th style="text-align: center;"><strong>TC_TT_8.8</strong></th>
 <th style="text-align: center;"><strong>Test Frame</strong></th>
 <th style="text-align: center;"><strong>CO2 [ERROR]</strong></th>
 </tr>
@@ -1972,7 +1979,7 @@ Questo documento mostra la specifica e la pianificazione dei Test Case individua
 </tr>
 <tr>
 <td colspan="4" style="text-align: center;"><ol type="1">
-<li><p>Il Tutore individua il paziente P01 e preme "Compila Questionario Medico".</p></li>
+<li><p>Il Tutore individua il paziente P01, preme "Apri scheda", poi "Apri questionari" e infine "Compila Questionario Medico".</p></li>
 <li><p>Il Tutore inserisce nel campo obbligatorio Data della diagnosi una data non valida ("32/13/2026") e compila regolarmente gli altri campi: Diagnosi principale = "Malattia di Alzheimer, fase lieve", Terapie farmacologiche in corso = "Donepezil 10 mg, una volta al giorno", Allergie note = "Nessuna", Note aggiuntive del tutore = "".</p></li>
 <li><p>Il Tutore preme "Conferma e Invia".</p></li>
 </ol></td>
@@ -1981,7 +1988,7 @@ Questo documento mostra la specifica e la pianificazione dei Test Case individua
 <td colspan="4" style="text-align: center;"><strong>Oracolo</strong></td>
 </tr>
 <tr>
-<td colspan="4" style="text-align: center;">Salvataggio definitivo bloccato (UC_TT_1 passo 6 e 6.e1-6.e2); campo <em>Data della diagnosi</em> evidenziato in rosso con messaggio di errore di formato; stato invariato ("DA_COMPLETARE").</td>
+<td colspan="4" style="text-align: center;">Salvataggio definitivo bloccato (UC_TT_1 passo 6 e 6.e1-6.e2); campo <em>Data della diagnosi</em> evidenziato in rosso con messaggio "Inserisci una data valida (GG/MM/AAAA)."; stato invariato ("DA_COMPLETARE").</td>
 </tr>
 </tbody>
 </table>
