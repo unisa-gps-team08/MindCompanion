@@ -64,6 +64,16 @@ export function AvviaSessioneButton({
     };
   }, [etichetta, inCorso]);
 
+  useEffect(() => {
+    // Con cacheComponents Next conserva la home nascosta mentre il paziente è negli
+    // esercizi: tornando con "Conferma uscita" (UC_PZ_1, 5.a4) il pulsante deve essere
+    // di nuovo utilizzabile, quindi lo si riporta allo stato iniziale quando si esce.
+    return () => {
+      setInCorso(false);
+      setAvviso(null);
+    };
+  }, []);
+
   async function avviaSessione() {
     if (inCorso) return;
     setInCorso(true);

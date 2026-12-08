@@ -17,7 +17,10 @@ export function QuestionarioAlimentareLink({ className }: { className?: string }
     const controller = new AbortController();
     async function carica() {
       try {
-        const risposta = await fetch("/api/patient/questionnaires", { cache: "no-store", signal: controller.signal });
+        const risposta = await fetch("/api/patient/questionnaires?tipo=QUESTIONARIO_ALIMENTARE", {
+          cache: "no-store",
+          signal: controller.signal,
+        });
         if (!risposta.ok) return;
         const dati = (await risposta.json().catch(() => null)) as { questionari?: RiepilogoQuestionario[] } | null;
         setQuestionarioId(dati?.questionari?.[0]?.id ?? null);

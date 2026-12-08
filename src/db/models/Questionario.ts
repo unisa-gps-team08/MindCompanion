@@ -278,6 +278,7 @@ export async function getRisposte(
 }
 
 /**
+ * leggiQuestionarioDestinatario (RF_TT_8, RF_PZ_4, RF_PZ_5): domande e ultima bozza decifrata,
  * leggiQuestionarioDestinatario (RF_TT_8, RF_TT_5, RF_PZ_4): domande e ultima bozza decifrata,
  * oppure le risposte inviate se il questionario è già COMPLETATO. Restituisce null se l'id non è
  * valido, il questionario non esiste, non rientra nei tipi richiesti, non è stato inviato o
@@ -318,6 +319,7 @@ export async function leggiQuestionarioDestinatario(
 }
 
 /**
+ * elencoQuestionariDestinatario (RF_TT_8, RF_PZ_4, RF_PZ_5): questionari dei tipi richiesti sul
  * elencoQuestionariDestinatario (RF_TT_8, RF_TT_5, RF_PZ_4): questionari dei tipi richiesti sul
  * paziente inviati al destinatario, dal più recente. Non legge risposte né bozza.
  */
@@ -341,6 +343,7 @@ export async function elencoQuestionariDestinatario(
 }
 
 /**
+ * salvaBozzaRisposte (RF_TT_8 passi 5.a1-5.a2, RF_PZ_4, RF_PZ_5): salva le risposte cifrate come
  * salvaBozzaRisposte (RF_TT_8 passi 5.a1-5.a2, RF_TT_5, RF_PZ_4): salva le risposte cifrate come
  * bozza; lo stato resta DA_COMPLETARE. La bozza è unica e condivisa tra i destinatari. Restituisce
  * false se il questionario non è più compilabile, per esempio perché è stato completato nel
@@ -362,6 +365,7 @@ export async function salvaBozzaRisposte(
 }
 
 /**
+ * completaQuestionario (RF_TT_8 passi 6-7, RF_PZ_4, RF_PZ_5; statechart: Da completare →
  * completaQuestionario (RF_TT_8 passi 6-7, RF_TT_5, RF_PZ_4; statechart: Da completare →
  * Completato): salva le risposte cifrate, imposta stato COMPLETATO e data di completamento ed
  * elimina la bozza. L'aggiornamento è condizionato allo stato DA_COMPLETARE: con due invii
