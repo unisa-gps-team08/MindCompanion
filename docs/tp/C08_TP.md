@@ -255,8 +255,8 @@ Verifica i controlli applicativi di integrità referenziale, corrispondenza ruol
 <li><p>Utente con ruolo == ruolo selezionato [property CR_OK]</p></li>
 </ol></td>
 <td style="text-align: center;"><ol type="1">
-<li><p>"Associa" non abilitato (UC_AD_1 passo 8)</p></li>
-<li><p>Controllo del ruolo previsto al passo 10</p></li>
+<li><p>"Associa" non abilitato (UC_AD_1 passo 6)</p></li>
+<li><p>Controllo del ruolo previsto al passo 8</p></li>
 <li><p>Classe valida</p></li>
 </ol></td>
 </tr>
@@ -275,7 +275,7 @@ Verifica i controlli applicativi di integrità referenziale, corrispondenza ruol
 <li><p>Almeno un utente con quel ruolo</p></li>
 </ol></td>
 <td style="text-align: center;"><ol type="1">
-<li><p>Flusso alternativo 6.a1 "Nessun utente trovato"</p></li>
+<li><p>Flusso alternativo 4.a1 "Nessun utente registrato con ruolo …"</p></li>
 <li><p>Classe valida</p></li>
 </ol></td>
 </tr>
@@ -294,7 +294,7 @@ Verifica i controlli applicativi di integrità referenziale, corrispondenza ruol
 <li><p>Coppia (paziente, utente) non presente [if CR_OK]</p></li>
 </ol></td>
 <td style="text-align: center;"><ol type="1">
-<li><p>Associazione duplicata (10.e1)</p></li>
+<li><p>Associazione duplicata (8.e1)</p></li>
 <li><p>Classe valida</p></li>
 </ol></td>
 </tr>
@@ -310,9 +310,9 @@ Verifica i controlli applicativi di integrità referenziale, corrispondenza ruol
 </ol></td>
 <td style="text-align: center;"><ol type="1">
 <li><p>Valore limite: dopo l'operazione il paziente arriva a 1 medico, il massimo</p></li>
-<li><p>Supera il massimo di 1 medico associato (10.e1)</p></li>
+<li><p>Supera il massimo di 1 medico associato (8.e1)</p></li>
 <li><p>Valore limite: dopo l'operazione il paziente arriva a 1 nutrizionista, il massimo</p></li>
-<li><p>Supera il massimo di 1 nutrizionista associato (10.e1)</p></li>
+<li><p>Supera il massimo di 1 nutrizionista associato (8.e1)</p></li>
 <li><p>Limite inferiore della cardinalità 0..*</p></li>
 <li><p>0..* non ha massimo: verifica che il limite di 1 non sia applicato anche ai tutori</p></li>
 </ol></td>
@@ -329,12 +329,12 @@ Verifica i controlli applicativi di integrità referenziale, corrispondenza ruol
 | TC_AD_8.5 | PZ1 \[ERROR\] | pazienteId = P99 (id ben formato ma non presente nel database), ruolo Medico, utente M01 | **Errore** | Richiesta rifiutata (HTTP 404) con messaggio "Il paziente selezionato non esiste."; nessuna associazione creata su MongoDB. |
 | TC_AD_8.6 | PZ2 \[ERROR\] | pazienteId = M02 (utente con ruolo Medico), ruolo Medico, utente M01 | **Errore** | Richiesta rifiutata (HTTP 404) con messaggio "Il paziente selezionato non esiste."; nessuna associazione creata su MongoDB. |
 | TC_AD_8.7 | RS1 \[ERROR\] | P01, ruolo assente, utente M01 | **Errore** | Richiesta rifiutata (HTTP 400) con messaggio "Paziente, utente o ruolo non validi."; nessuna associazione creata su MongoDB. |
-| TC_AD_8.8 | CR1 \[ERROR\] | P01, ruolo Medico, nessun utente selezionato | **Errore** | Pulsante "Associa" disabilitato (UC_AD_1 passo 8); nessuna associazione creata su MongoDB. |
+| TC_AD_8.8 | CR1 \[ERROR\] | P01, ruolo Medico, nessun utente selezionato | **Errore** | Pulsante "Associa" disabilitato (UC_AD_1 passo 6); nessuna associazione creata su MongoDB. |
 | TC_AD_8.9 | CR2 \[ERROR\] | P01, ruolo Medico, utente N01 (ruolo Nutrizionista) | **Errore** | Richiesta rifiutata (HTTP 400) con messaggio "L'utente selezionato non appartiene al ruolo richiesto."; nessuna associazione creata su MongoDB. |
-| TC_AD_8.10 | UD1 \[ERROR\] | P01, ruolo Nutrizionista; nessun nutrizionista registrato | **Errore** | Messaggio informativo "Nessun utente registrato con ruolo nutrizionista." (UC_AD_1 flusso 6.a1); campo "Utente da associare" e pulsante "Associa" disabilitati; nessuna associazione creata su MongoDB. |
-| TC_AD_8.11 | UA1 \[ERROR\] | P01, ruolo Tutore, utente T01; P01 già associato al tutore T01 | **Errore** | Operazione bloccata (UC_AD_1 passo 10.e1): messaggio di errore "Questo tutore è già associato al paziente."; MongoDB invariato. |
-| TC_AD_8.12 | VC2 \[ERROR\] | P01, ruolo Medico, utente M02; P01 già associato al medico M01 | **Errore** | Violazione cardinalità (UC_AD_1 passo 10.e1): messaggio di errore "Il paziente ha già un medico associato. Rimuovi o sostituisci l'associazione esistente."; P01 resta associato a M01. |
-| TC_AD_8.13 | VC4 \[ERROR\] | P01, ruolo Nutrizionista, utente N02; P01 già associato al nutrizionista N01 | **Errore** | Violazione cardinalità (UC_AD_1 passo 10.e1): messaggio di errore "Il paziente ha già un nutrizionista associato. Rimuovi o sostituisci l'associazione esistente."; P01 resta associato a N01. |
+| TC_AD_8.10 | UD1 \[ERROR\] | P01, ruolo Nutrizionista; nessun nutrizionista registrato | **Errore** | Messaggio informativo "Nessun utente registrato con ruolo nutrizionista." (UC_AD_1 flusso 4.a1); campo "Utente da associare" e pulsante "Associa" disabilitati; nessuna associazione creata su MongoDB. |
+| TC_AD_8.11 | UA1 \[ERROR\] | P01, ruolo Tutore, utente T01; P01 già associato al tutore T01 | **Errore** | Operazione bloccata (UC_AD_1 passo 8.e1): messaggio di errore "Questo tutore è già associato al paziente."; MongoDB invariato. |
+| TC_AD_8.12 | VC2 \[ERROR\] | P01, ruolo Medico, utente M02; P01 già associato al medico M01 | **Errore** | Violazione cardinalità (UC_AD_1 passo 8.e1): messaggio di errore "Il paziente ha già un medico associato. Rimuovi o sostituisci l'associazione esistente."; P01 resta associato a M01. |
+| TC_AD_8.13 | VC4 \[ERROR\] | P01, ruolo Nutrizionista, utente N02; P01 già associato al nutrizionista N01 | **Errore** | Violazione cardinalità (UC_AD_1 passo 8.e1): messaggio di errore "Il paziente ha già un nutrizionista associato. Rimuovi o sostituisci l'associazione esistente."; P01 resta associato a N01. |
 
 ## 7.2. Gestione Stimolazione Cognitiva
 
@@ -929,7 +929,7 @@ Verifica l'accesso al paziente associato e la compilazione del questionario info
 <td colspan="2" style="text-align: center;">AU2, SQ3, CN2, CO3, CF2</td>
 <td style="text-align: center;">risposte = ["12/03/2022", "Malattia di Alzheimer, fase lieve", "Donepezil 10 mg, una volta al giorno", "Nessuna", "Difficoltà nelle ore serali"]; tutore associato, stato = "DA_COMPLETARE", connessione attiva.</td>
 <td style="text-align: center;"><strong>Corretto</strong></td>
-<td style="text-align: center;">Risposte salvate e cifrate con AES-256 (RNF_FUN_4) nel campo risposte su MongoDB, stato aggiornato a "COMPLETATO" (immodificabile) con dataCompletamento, messaggio "Questionario inviato correttamente. Le informazioni sono ora disponibili per il medico." (UI_TT_1) e risposte consultabili dal medico (RF_MD_8).</td>
+<td style="text-align: center;">Risposte salvate e cifrate con AES-256 (RNF_FUN_4) nel campo risposte su MongoDB, stato aggiornato a "COMPLETATO" (immodificabile) con dataCompletamento, messaggio "Questionario completato il gg/mm/aaaa. Le risposte non sono più modificabili." con i campi in sola lettura (UI_TT_1) e risposte consultabili dal medico (RF_MD_8).</td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>TC_TT_8.2</strong></td>
@@ -943,14 +943,14 @@ Verifica l'accesso al paziente associato e la compilazione del questionario info
 <td colspan="2" style="text-align: center;">AU1 [ERROR]</td>
 <td style="text-align: center;">Stessi input validi di TC_TT_8.1; tutore <strong>non associato</strong> al paziente destinatario, stato = "DA_COMPLETARE", connessione attiva.</td>
 <td style="text-align: center;"><strong>Errore</strong></td>
-<td style="text-align: center;">Accesso rifiutato (RNF_FUN_3); nessuna lettura o scrittura su MongoDB.</td>
+<td style="text-align: center;">Richiesta rifiutata (HTTP 403) con messaggio "Accesso negato: il questionario non è tra quelli a te destinati." (RNF_FUN_3); aprendo il paziente P04 la pagina mostra "Accesso negato: il paziente non è associato al tuo profilo."; nessuna lettura o scrittura su MongoDB.</td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>TC_TT_8.4</strong></td>
 <td colspan="2" style="text-align: center;">SQ1 [ERROR]</td>
 <td style="text-align: center;">Tutore associato al paziente; <strong>nessun questionario</strong> informativo inviato dal medico per quel paziente, connessione attiva.</td>
 <td style="text-align: center;"><strong>Errore</strong></td>
-<td style="text-align: center;">Pulsante "Compila Questionario Medico" non presente nella pagina <em>"I miei pazienti"</em> (UI_TT_1); nessuna operazione eseguita su MongoDB.</td>
+<td style="text-align: center;">Pulsante "Compila Questionario Medico" non presente nella pagina <em>"Questionari"</em> del paziente P02 (UI_TT_1); nessuna operazione eseguita su MongoDB.</td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>TC_TT_8.5</strong></td>
@@ -971,21 +971,21 @@ Verifica l'accesso al paziente associato e la compilazione del questionario info
 <td colspan="2" style="text-align: center;">CO1 [ERROR]</td>
 <td style="text-align: center;">risposte = ["", "", "Donepezil 10 mg, una volta al giorno", "", ""] (campi obbligatori mancanti); tutore associato, stato = "DA_COMPLETARE", connessione attiva.</td>
 <td style="text-align: center;"><strong>Errore</strong></td>
-<td style="text-align: center;">Salvataggio definitivo bloccato (UC_TT_1 6.e1–6.e2, UI_TT_1); campi obbligatori vuoti evidenziati in rosso ("Campo obbligatorio" / "Seleziona una risposta") con banner "Compila tutti i campi obbligatori prima di inviare il questionario."; stato invariato ("DA_COMPLETARE").</td>
+<td style="text-align: center;">Salvataggio definitivo bloccato (UC_TT_1 6.e1–6.e2, UI_TT_1); campi obbligatori vuoti evidenziati in rosso ("Questa risposta è obbligatoria." / "Scegli una risposta.") con il messaggio "Il questionario non è stato inviato: 3 risposte da correggere."; se la richiesta arriva comunque al server, è rifiutata (HTTP 400) con messaggio "Controlla i campi evidenziati."; stato invariato ("DA_COMPLETARE").</td>
 </tr>
 <tr>
 <td style="text-align: center;">TC_TT_8.8</td>
 <td colspan="2" style="text-align: center;">CO2 [ERROR]</td>
 <td style="text-align: center;">risposte = ["32/13/2026", "Malattia di Alzheimer, fase lieve", "Donepezil 10 mg, una volta al giorno", "Nessuna", ""] (data malformata); tutore associato, stato = "DA_COMPLETARE", connessione attiva.</td>
 <td style="text-align: center;"><strong>Errore</strong></td>
-<td style="text-align: center;">Salvataggio definitivo bloccato (UC_TT_1 passo 6 e 6.e1–6.e2); campo Data della diagnosi evidenziato in rosso con messaggio di errore di formato; stato invariato ("DA_COMPLETARE").</td>
+<td style="text-align: center;">Salvataggio definitivo bloccato (UC_TT_1 passo 6 e 6.e1–6.e2); campo Data della diagnosi evidenziato in rosso con messaggio "Inserisci una data valida (GG/MM/AAAA)." e il messaggio "Il questionario non è stato inviato: 1 risposta da correggere."; stato invariato ("DA_COMPLETARE").</td>
 </tr>
 </tbody>
 </table>
 
 ### 7.3.2. TC_PZ_4: Compilazione e invio del questionario alimentare da parte del paziente
 
-Verifica la compilazione del questionario alimentare inviato dal Nutrizionista al Paziente (UC_PZ_2, RF_PZ_4): la disponibilità del questionario (inviato e non ancora compilato), l'uscita volontaria con salvataggio della bozza (4.a1–4.a4, RNF_AFF_2), la conservazione delle risposte in caso di interruzione di rete (E1.1–E1.2, RNF_AFF_2), il controllo dei campi obbligatori e della validità delle risposte (6.e1–6.e3) e l'invio definitivo con salvataggio cifrato delle risposte (RNF_FUN_4). Unità funzionale da testare: invia() e salvaBozza() di Questionario (Class Diagram).
+Verifica la compilazione del questionario alimentare inviato dal Nutrizionista al Paziente (UC_PZ_2, RF_PZ_4): la disponibilità del questionario (inviato e non ancora compilato), l'uscita volontaria con salvataggio della bozza (4.a1–4.a4, RNF_AFF_2), la conservazione delle risposte in caso di interruzione di rete (E1.1–E1.2, RNF_AFF_2), il controllo dei campi obbligatori e della validità delle risposte (5.e1–5.e3) e l'invio definitivo con salvataggio cifrato delle risposte (RNF_FUN_4). Unità funzionale da testare: invia() e salvaBozza() di Questionario (Class Diagram).
 
 <table>
 <thead>
@@ -1066,8 +1066,8 @@ Verifica la compilazione del questionario alimentare inviato dal Nutrizionista a
 <li><p>Tutte le domande obbligatorie con una risposta valida [if PROPERTY_QA_OK] [PROPERTY_RQ_OK]</p></li>
 </ol></td>
 <td style="text-align: center;"><ol type="1">
-<li><p>Classe non valida: campo obbligatorio vuoto (6.e1–6.e2)</p></li>
-<li><p>Classe non valida: campo non valido (6.e1–6.e2)</p></li>
+<li><p>Classe non valida: campo obbligatorio vuoto (5.e1–5.e2)</p></li>
+<li><p>Classe non valida: campo non valido (5.e1–5.e2)</p></li>
 <li><p>Classe valida (passo 6)</p></li>
 </ol></td>
 </tr>
@@ -1080,8 +1080,8 @@ Verifica la compilazione del questionario alimentare inviato dal Nutrizionista a
 | TC_PZ_4.2 | QA2 | Paziente P03, questionario alimentare Q03 già in stato "Completato" | **Errore** | Nell'area personale non compare il pulsante "Compila questionario alimentare"; aprendo direttamente il questionario Q03 compare "Questionario completato il gg/mm/aaaa. Le risposte non sono più modificabili." con i campi in sola lettura, il solo pulsante "Torna alla home" e nessun pulsante "Conferma e Invia"; una richiesta diretta di invio è rifiutata (HTTP 409) con messaggio "Il questionario è già stato completato."; le risposte salvate non cambiano. |
 | TC_PZ_4.3 | QA3, US1 | Paziente P01, questionario Q01 "Da completare"; risponde solo alla prima domanda, preme "Chiudi" e poi "Conferma uscita" | **Errore** | Compare la finestra "Conferma uscita" con il testo "Vuoi uscire dal questionario? Salviamo le tue risposte come bozza: potrai continuare quando vuoi." e i pulsanti "Annulla" e "Conferma uscita"; dopo la conferma il Paziente torna alla propria area personale, dove il pulsante "Compila questionario alimentare" è ancora presente; su MongoDB il questionario resta "Da completare" con la bozza delle risposte salvata e cifrata con AES-256; riaprendo il questionario la risposta inserita è ripristinata (4.a4, RNF_AFF_2). |
 | TC_PZ_4.4 | QA3, US2, CN1 | Paziente P01, questionario Q01 "Da completare"; durante la compilazione la connessione si interrompe e poi torna | **Errore** | Durante l'interruzione compare l'avviso "Sei offline. Le risposte restano in questa pagina ma non sono salvate: appena torna la connessione le salviamo come bozza."; premendo "Conferma e Invia" compare "Servizio non raggiungibile: le risposte restano qui, controlla la connessione e riprova." e il questionario non risulta inviato (resta "Da completare"); al ripristino l'avviso scompare, compare "Bozza salvata alle hh:mm." e la bozza cifrata contiene il 100% delle risposte inserite; il Paziente può continuare e inviare il questionario (E1.1–E1.2, RNF_AFF_2). |
-| TC_PZ_4.5 | QA3, US2, CN2, RQ1 | Paziente P01, questionario Q01 "Da completare"; una domanda obbligatoria a risposta libera e una a scelta multipla lasciate senza risposta | **Errore** | Salvataggio definitivo interrotto: compare "Il questionario non è stato inviato: 2 risposte da correggere."; sotto la domanda a risposta libera compare in rosso "Questa risposta è obbligatoria." (campo con bordo rosso) e sotto quella a scelta multipla "Scegli una risposta."; il cursore si sposta sul primo campo da correggere; il questionario resta "Da completare" (6.e1–6.e2). |
-| TC_PZ_4.6 | QA3, US2, CN2, RQ2 | Paziente P01, questionario Q01 "Da completare"; risposta alla domanda a scelta multipla non prevista tra le opzioni | **Errore** | L'invio è rifiutato (HTTP 400) con messaggio "Controlla i campi evidenziati." e, per la domanda a scelta multipla, "Scegli una delle opzioni indicate."; con una risposta di 2001 caratteri l'invio è rifiutato (HTTP 400) con "Scrivi al massimo 2000 caratteri."; il questionario resta "Da completare" (6.e1–6.e2). |
+| TC_PZ_4.5 | QA3, US2, CN2, RQ1 | Paziente P01, questionario Q01 "Da completare"; una domanda obbligatoria a risposta libera e una a scelta multipla lasciate senza risposta | **Errore** | Salvataggio definitivo interrotto: compare "Il questionario non è stato inviato: 2 risposte da correggere."; sotto la domanda a risposta libera compare in rosso "Questa risposta è obbligatoria." (campo con bordo rosso) e sotto quella a scelta multipla "Scegli una risposta."; il cursore si sposta sul primo campo da correggere; il questionario resta "Da completare" (5.e1–5.e2). |
+| TC_PZ_4.6 | QA3, US2, CN2, RQ2 | Paziente P01, questionario Q01 "Da completare"; risposta alla domanda a scelta multipla non prevista tra le opzioni | **Errore** | L'invio è rifiutato (HTTP 400) con messaggio "Controlla i campi evidenziati." e, per la domanda a scelta multipla, "Scegli una delle opzioni indicate."; con una risposta di 2001 caratteri l'invio è rifiutato (HTTP 400) con "Scrivi al massimo 2000 caratteri."; il questionario resta "Da completare" (5.e1–5.e2). |
 | TC_PZ_4.7 | QA3, US2, CN2, RQ3 | Paziente P01, questionario Q01 "Da completare"; tutte le domande obbligatorie con una risposta valida | **Corretto** | Compare il messaggio di conferma "Questionario completato il gg/mm/aaaa. Le risposte non sono più modificabili." con i campi in sola lettura e il pulsante "Torna alla home"; su MongoDB il questionario è in stato "Completato" con le risposte cifrate con AES-256 (RNF_FUN_4) e la data di completamento, e la bozza è eliminata; nell'area personale il pulsante "Compila questionario alimentare" non compare più; il Nutrizionista associato vede il questionario tra i "Completati" con la data di completamento (passo 6). |
 
 ## 7.4. Gestione Nutrizionale

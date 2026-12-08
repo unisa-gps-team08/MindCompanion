@@ -4,7 +4,7 @@
 
 | **Riferimento** | C08_RAD |
 | --- | --- |
-| **Versione** | 2.1 |
+| **Versione** | 2.2 |
 | **Data** | 07/12/2026 |
 | **Destinatario** | RSA; Cooperative; Enti Pubblici; |
 | **Presentato da** | Gianluca Scisciolo, Gabriele Santoro, Francesco Rao |
@@ -194,9 +194,9 @@
 - [3. Sistema proposto](#3-sistema-proposto)
   - [3.1. Panoramica](#31-panoramica)
     - [3.1.1. Activity Diagram Sistema Proposto](#311-activity-diagram-sistema-proposto)
-    - [3.1.2. Questionario informativo e assegnazione del piano di stimolazione:](#312-questionario-informativo-e-assegnazione-del-piano-di-stimolazione)
-    - [3.1.3. Svolgimento e monitoraggio piano di stimolazione:](#313-svolgimento-e-monitoraggio-piano-di-stimolazione)
-    - [3.1.4. Questionario Alimentare e Piano alimentare:](#314-questionario-alimentare-e-piano-alimentare)
+    - [3.1.2. Questionario informativo e assegnazione del piano di stimolazione](#312-questionario-informativo-e-assegnazione-del-piano-di-stimolazione)
+    - [3.1.3. Svolgimento e monitoraggio piano di stimolazione](#313-svolgimento-e-monitoraggio-piano-di-stimolazione)
+    - [3.1.4. Questionario Alimentare e Piano alimentare](#314-questionario-alimentare-e-piano-alimentare)
     - [3.1.5. Consultazione e monitoraggio paziente e tutore](#315-consultazione-e-monitoraggio-paziente-e-tutore)
     - [3.1.6. Gestione amministrativa](#316-gestione-amministrativa)
   - [3.2. Requisiti funzionali](#32-requisiti-funzionali)
@@ -226,38 +226,38 @@
     - [3.4.9. Lato Medico](#349-lato-medico)
     - [3.4.10. Lato Tutore](#3410-lato-tutore)
     - [3.4.11. Lato Amministratore](#3411-lato-amministratore)
-    - [3.4.12 Lato Nutrizionista](#3412-3412-lato-nutrizionista)
-    - [3.4.12. Use Case Diagram](#3412-use-case-diagram)
-    - [3.4.13. Use Case Diagram Paziente:](#3413-use-case-diagram-paziente)
-    - [3.4.14. Use Case Diagram Medico:](#3414-use-case-diagram-medico)
-    - [3.4.15. Use Case Diagram Tutore](#3415-use-case-diagram-tutore)
-    - [3.4.16. Use Case Diagram Amministratore:](#3416-use-case-diagram-amministratore)
-    - [3.4.17. Use Case Diagram Nutrizionista](#3417-use-case-diagram-nutrizionista)
-    - [3.4.18. Modello ad oggetti](#3418-modello-ad-oggetti)
-      - [3.4.18.1. Tabella oggetti](#34181-tabella-oggetti)
-    - [3.4.19. Class Diagram](#3419-class-diagram)
-    - [3.4.20. Modello dinamico](#3420-modello-dinamico)
-      - [3.4.20.1. Statechart Diagram](#34201-statechart-diagram)
-    - [3.4.21. Ciclo di vita del piano di stimolazione](#3421-ciclo-di-vita-del-piano-di-stimolazione)
-    - [3.4.5.1.2 Ciclo di vita del questionario informativo](#34512-34512-ciclo-di-vita-del-questionario-informativo)
-    - [3.4.5.1.3 Ciclo di vita della sessione di stimolazione](#34513-34513-ciclo-di-vita-della-sessione-di-stimolazione)
-    - [3.4.22. RevisionePianoStimolazione SD_UC_MD_1](#3422-revisionepianostimolazione-sd_uc_md_1)
-    - [3.4.23. SvolgiSessioneStimolazione SD_UC_PZ_1](#3423-svolgisessionestimolazione-sd_uc_pz_1)
-    - [3.4.24. CreaPianoAlimentarePaziente SD_UC_NT_1](#3424-creapianoalimentarepaziente-sd_uc_nt_1)
-    - [3.4.25. CompilaQuestionarioInformativoPaziente SD_UC_TT_1](#3425-compilaquestionarioinformativopaziente-sd_uc_tt_1)
-    - [3.4.26. Interfaccia Utente - Percorsi di Navigazione e Mock-ups](#3426-interfaccia-utente---percorsi-di-navigazione-e-mock-ups)
-    - [3.4.27. NP_AD](#3427-np_ad)
-    - [3.4.28. NP_NT](#3428-np_nt)
-    - [3.4.29. NP_PZ](#3429-np_pz)
-    - [3.4.30. NP_TT](#3430-np_tt)
-    - [3.4.31. NP_MD](#3431-np_md)
-    - [3.4.32. UI_AD_1 AssegnaAssociazioniUtente](#3432-ui_ad_1-assegnaassociazioniutente)
-    - [3.4.33. UI_TT_1 Compila Questionario Medico](#3433-ui_tt_1-compila-questionario-medico)
-    - [3.4.34. UI_TT_2 CercaCentriEAttivita](#3434-ui_tt_2-cercacentrieattivita)
-    - [3.4.35. UI_MD_2 CreazionePianoStimolazione](#3435-ui_md_2-creazionepianostimolazione)
-    - [3.4.36. UI_PZ_1 SvolgiSessioneStimolazione](#3436-ui_pz_1-svolgisessionestimolazione)
-    - [3.4.37. UI_NT_1 CreaPianoAlimentarePaziente](#3437-ui_nt_1-creapianoalimentarepaziente)
-    - [3.4.38. UI_MD_1 VisualizzaAndamentoPaziente](#3438-ui_md_1-visualizzaandamentopaziente)
+    - [3.4.12. Lato Nutrizionista](#3412-lato-nutrizionista)
+    - [3.4.13. Use Case Diagram](#3413-use-case-diagram)
+    - [3.4.14. Use Case Diagram Paziente](#3414-use-case-diagram-paziente)
+    - [3.4.15. Use Case Diagram Medico](#3415-use-case-diagram-medico)
+    - [3.4.16. Use Case Diagram Tutore](#3416-use-case-diagram-tutore)
+    - [3.4.17. Use Case Diagram Amministratore](#3417-use-case-diagram-amministratore)
+    - [3.4.18. Use Case Diagram Nutrizionista](#3418-use-case-diagram-nutrizionista)
+    - [3.4.19. Modello ad oggetti](#3419-modello-ad-oggetti)
+      - [3.4.19.1. Tabella oggetti](#34191-tabella-oggetti)
+    - [3.4.20. Class Diagram](#3420-class-diagram)
+    - [3.4.21. Modello dinamico](#3421-modello-dinamico)
+      - [3.4.21.1. Statechart Diagram](#34211-statechart-diagram)
+    - [3.4.22. Ciclo di vita del piano di stimolazione](#3422-ciclo-di-vita-del-piano-di-stimolazione)
+    - [3.4.23. Ciclo di vita del questionario (informativo e alimentare)](#3423-ciclo-di-vita-del-questionario-informativo-e-alimentare)
+    - [3.4.24. Ciclo di vita della sessione di stimolazione](#3424-ciclo-di-vita-della-sessione-di-stimolazione)
+    - [3.4.25. RevisionePianoStimolazione SD_UC_MD_1](#3425-revisionepianostimolazione-sd_uc_md_1)
+    - [3.4.26. SvolgiSessioneStimolazione SD_UC_PZ_1](#3426-svolgisessionestimolazione-sd_uc_pz_1)
+    - [3.4.27. CreaPianoAlimentarePaziente SD_UC_NT_1](#3427-creapianoalimentarepaziente-sd_uc_nt_1)
+    - [3.4.28. CompilaQuestionarioInformativoPaziente SD_UC_TT_1](#3428-compilaquestionarioinformativopaziente-sd_uc_tt_1)
+    - [3.4.29. Interfaccia Utente - Percorsi di Navigazione e Mock-ups](#3429-interfaccia-utente---percorsi-di-navigazione-e-mock-ups)
+    - [3.4.30. NP_AD](#3430-np_ad)
+    - [3.4.31. NP_NT](#3431-np_nt)
+    - [3.4.32. NP_PZ](#3432-np_pz)
+    - [3.4.33. NP_TT](#3433-np_tt)
+    - [3.4.34. NP_MD](#3434-np_md)
+    - [3.4.35. UI_AD_1 AssegnaAssociazioniUtente](#3435-ui_ad_1-assegnaassociazioniutente)
+    - [3.4.36. UI_TT_1 Compila Questionario Medico](#3436-ui_tt_1-compila-questionario-medico)
+    - [3.4.37. UI_TT_2 CercaCentriEAttivita](#3437-ui_tt_2-cercacentrieattivita)
+    - [3.4.38. UI_MD_2 CreazionePianoStimolazione](#3438-ui_md_2-creazionepianostimolazione)
+    - [3.4.39. UI_PZ_1 SvolgiSessioneStimolazione](#3439-ui_pz_1-svolgisessionestimolazione)
+    - [3.4.40. UI_NT_1 CreaPianoAlimentarePaziente](#3440-ui_nt_1-creapianoalimentarepaziente)
+    - [3.4.41. UI_MD_1 VisualizzaAndamentoPaziente](#3441-ui_md_1-visualizzaandamentopaziente)
 - [4. Glossario](#4-glossario)
 
 ---
@@ -318,7 +318,7 @@ Il sistema non supporta:
 
 - Favorire la continuità assistenziale e la collaborazione tra strutture sanitarie, medici, nutrizionisti e tutori.
 
-  **Criteri di successo del sistema:**
+**Criteri di successo del sistema:**
 
 - Semplificazione dell'assegnazione, della modifica e del monitoraggio dei piani di stimolazione cognitiva e nutrizionale da parte dei professionisti;
 
@@ -396,7 +396,7 @@ Il sistema non supporta:
 
   - **PRE**: Prestazioni
 
-  - **SO**: Sostenibilità
+  - **SO**: Supportabilità
 
   - **IMP**: Implementazione
 
@@ -410,7 +410,7 @@ Il sistema non supporta:
 
 ## 1.6. Organizzazione del documento
 
-- **Introduzione**: Delinea lo scopo, l'ambito applicativo e gli obiettivi del sistema MindCompanion, definendo le metriche di successo del progetto, la terminologia (1.4), i riferimenti documentali (1.5) e la struttura del RAD (1.6).
+- **Introduzione**: Delinea lo scopo, l'ambito applicativo e gli obiettivi del sistema MindCompanion, definendo i criteri di successo del progetto, la terminologia (1.4), i riferimenti documentali (1.5) e la struttura del RAD (1.6).
 
 - **Sistema corrente**: Descrive lo stato di fatto e le modalità operative attuali adottate nelle RSA, cooperative e ASL.
 
@@ -420,15 +420,15 @@ Il sistema non supporta:
 
   - **Requisiti Funzionali del sistema:** descrizione delle funzionalità che il sistema deve offrire. Queste sono suddivise in categorie e seguono la notazione:
 
-    RF\_\[attore\]\_\[numero\]
+RF\_\[attore\]\_\[numero\]
 
-  - **Requisiti Non Funzionali:** descrizione dei criteri di qualità del sistema, espressi con la notazione:
+- **Requisiti Non Funzionali:** descrizione dei criteri di qualità del sistema, espressi con la notazione:
 
-    RNF\_\[categoria\]\_\[numero\]
+RNF\_\[categoria\]\_\[numero\]
 
-  - **Modello di Sistema:** descrizione degli scenari e i casi d’uso, nonché i modelli, ad oggetti e dinamico, e le interfacce utente
+- **Modello di Sistema:** descrizione degli scenari e i casi d’uso, nonché i modelli, ad oggetti e dinamico, e le interfacce utente
 
-  - **Capitolo 4 – Glossario**: raccoglie in ordine alfabetico le definizioni dei termini di dominio, dei ruoli e degli stati del sistema utilizzati all'interno del documento.
+- **Capitolo 4 – Glossario**: raccoglie in ordine alfabetico le definizioni dei termini di dominio, dei ruoli e degli stati del sistema utilizzati all'interno del documento.
 
 # 2. Sistema corrente
 
@@ -472,19 +472,17 @@ Il MD potrà:
 
 - Visualizzare, cercare e selezionare i pazienti a lui associati dall'amministratore;
 
-- Creare il questionario informativo, inviarlo al tutore del paziente (o al paziente stesso in assenza di tutore) e consultare le risposte definitive inviate;
+- Creare il questionario informativo, inviarlo a tutti i tutori associati al paziente (il primo invio definitivo chiude la compilazione per tutti) o, in assenza di tutori, direttamente al paziente, e consultare le risposte definitive inviate;
 
 - Creare, revisionare, sospendere, riattivare ed eliminare il piano di stimolazione cognitiva del paziente;
 
 - Visualizzare l'andamento degli esercizi svolti a casa;
 
-- Creare e inviare questionari (informativi per il Medico, alimentari per il Nutrizionista): se il paziente ha uno o più tutori associati, il questionario viene inviato a tutti i tutori associati (e il primo invio definitivo rende il questionario completato per tutti); in assenza di tutori associati, il questionario viene inviato direttamente al paziente.
-
 Il TT potrà:
 
 - Compilare e inviare il questionario informativo ricevuto dal medico per un paziente associato;
 
-- Compilare il questionario alimentare del paziente quando il nutrizionista lo designa come destinatario;
+- Compilare e inviare il questionario alimentare ricevuto dal nutrizionista per un paziente associato;
 
 - Visualizzare l'andamento delle attività svolte dal paziente e il piano alimentare;
 
@@ -502,7 +500,7 @@ Il NT potrà:
 
 - Visualizzare il piano alimentare del paziente;
 
-- Creare e inviare questionari (informativi per il Medico, alimentari per il Nutrizionista): se il paziente ha uno o più tutori associati, il questionario viene inviato a tutti i tutori associati (e il primo invio definitivo rende il questionario completato per tutti); in assenza di tutori associati, il questionario viene inviato direttamente al paziente.
+- Creare e inviare un questionario alimentare a tutti i tutori associati al paziente (il primo invio definitivo chiude la compilazione per tutti) o, in assenza di tutori, direttamente al paziente, per raccogliere le informazioni necessarie a redigere la dieta;
 
 L'AD potrà:
 
@@ -516,15 +514,15 @@ L'AD potrà:
 
 L'activity diagram del sistema proposto è composto dalle seguenti attività principali:
 
-### 3.1.2. Questionario informativo e assegnazione del piano di stimolazione:
+### 3.1.2. Questionario informativo e assegnazione del piano di stimolazione
 
 ![Questionario informativo e assegnazione del piano di stimolazione](images/fig_02.png)
 
-### 3.1.3. Svolgimento e monitoraggio piano di stimolazione:
+### 3.1.3. Svolgimento e monitoraggio piano di stimolazione
 
 ![Svolgimento e monitoraggio piano di stimolazione](images/fig_03.png)
 
-### 3.1.4. Questionario Alimentare e Piano alimentare:
+### 3.1.4. Questionario Alimentare e Piano alimentare
 
 ![Questionario Alimentare e Piano alimentare](images/fig_04.png)
 
@@ -546,7 +544,7 @@ L'activity diagram del sistema proposto è composto dalle seguenti attività pri
 | --- | --- | --- | --- |
 | RF_UE_1 | LoginUtente | L'utente deve essere in grado di accedere alla piattaforma. | Alta |
 | RF_UE_2 | LogoutUtente | L'utente deve essere in grado di fare logout dalla piattaforma. | Alta |
-| RF_UE_3 | CambiaPassword | L'utente dovrebbe essere in grado di cambiare la propria password inserendo quella attuale e la nuova password scelta. La password deve essere lunghe almeno da 8 caratteri a un massimo 16, ed entrambe le password non dovranno coincidere in caratteri considerare valida la modifica. | Media |
+| RF_UE_3 | CambiaPassword | L'utente dovrebbe essere in grado di cambiare la propria password inserendo quella attuale e la nuova password scelta. La nuova password dovrà avere una lunghezza compresa tra 8 e 16 caratteri e coincidere con il campo di conferma per poter considerare valida la modifica. | Media |
 | RF_UE_4 | CambioPasswordPrimoAccesso | Al primo accesso l'utente è obbligato a impostare una nuova password. | Alta |
 
 ### 3.2.2. Lato Paziente
@@ -584,10 +582,10 @@ L'activity diagram del sistema proposto è composto dalle seguenti attività pri
 | RF_TT_2 | VisualizzaAndamentoPaziente | Il tutore deve essere in grado di visualizzare l'andamento delle attività svolte dal paziente a lui associato. | Alta |
 | RF_TT_3 | RicercaCentri | Il tutore dovrebbe essere in grado di ricercare i centri specializzati e consultarne la scheda con le attività fisiche e sociali disponibili, filtrando per comune, provincia o regione. | Media |
 | RF_TT_4 | VisualizzaDettaglioCentro | Il tutore dovrebbe essere in grado di visualizzare la scheda di un centro con i contatti, le attività offerte, la fonte e la data di ultima verifica delle informazioni. | Media |
-| RF_TT_5 | CompilaQuestionarioPianoAlimentarePaziente | Il tutore dovrebbe poter compilare e inviare il questionario alimentare del paziente associato quando il nutrizionista lo sceglie come destinatario. Il sistema valida i dati prima dell'invio definitivo. | Media |
+| RF_TT_5 | CompilaQuestionarioPianoAlimentarePaziente | Il tutore dovrebbe poter compilare e inviare il questionario alimentare del paziente associato quando lo ha ricevuto dal nutrizionista associato. Il sistema valida i dati prima dell'invio definitivo. | Media |
 | RF_TT_6 | EscludiEventiConclusi | Il sistema dovrebbe nascondere automaticamente dalle viste di ricerca e dettaglio delle attività e le iniziative la cui data di conclusione sia precedente alla data corrente. I centri privi di attività futuri restano comunque visibili nel catalogo. | Media |
 | RF_TT_7 | OrdinaCentriEAttivita | Il sistema potrebbe ordinare i risultati della ricerca dei centri per vicinanza rispetto al filtro geografico selezionato dall'utente (stesso comune, stessa provincia, stessa regione) e, a parità di area, per data di inizio delle attività future più imminenti. | Bassa |
-| RF_TT_8 | CompilaQuestionarioInformativoPaziente | Il tutore dovrebbe poter compilare e inviare il questionario informativo del paziente associato quando il medico lo sceglie come destinatario. Il sistema valida i dati prima dell'invio definitivo. | Media |
+| RF_TT_8 | CompilaQuestionarioInformativoPaziente | Il tutore dovrebbe poter compilare e inviare il questionario informativo del paziente associato quando lo ha ricevuto dal medico associato. Il sistema valida i dati prima dell'invio definitivo. | Media |
 | RF_TT_9 | VisualizzaElencoPazientiAssociati | Il tutore deve essere in grado di visualizzare l’elenco dei pazienti a lui associati. | Alta |
 
 ### 3.2.5. Lato Amministratore
@@ -627,10 +625,10 @@ L'activity diagram del sistema proposto è composto dalle seguenti attività pri
 <table>
 <thead>
 <tr>
-<th style="text-align: center;"><strong>ID</strong></th>
-<th style="text-align: center;"><strong>NOME</strong></th>
-<th style="text-align: center;"><strong>DESCRIZIONE</strong></th>
-<th style="text-align: center;"><strong>PRIORITA</strong></th>
+<th><strong>ID</strong></th>
+<th><strong>NOME</strong></th>
+<th><strong>DESCRIZIONE</strong></th>
+<th><strong>PRIORITA</strong></th>
 </tr>
 </thead>
 <tbody>
@@ -721,7 +719,7 @@ L'activity diagram del sistema proposto è composto dalle seguenti attività pri
 <thead>
 <tr>
 <th style="text-align: center;"><strong>NOME SCENARIO</strong></th>
-<th colspan="2" style="text-align: center;">SC_PZ_1 SvolgiSessioneStimolazione</th>
+<th colspan="2">SC_PZ_1 SvolgiSessioneStimolazione</th>
 </tr>
 </thead>
 <tbody>
@@ -730,7 +728,7 @@ L'activity diagram del sistema proposto è composto dalle seguenti attività pri
 <td colspan="2" style="text-align: center;">MARIO: Paziente</td>
 </tr>
 <tr>
-<td rowspan="9" style="text-align: center;"><strong>FLUSSO DI EVENTI</strong></td>
+<td rowspan="9"><strong>FLUSSO DI EVENTI</strong></td>
 <td style="text-align: center;"><strong>ATTORE</strong></td>
 <td style="text-align: center;"><strong>SISTEMA</strong></td>
 </tr>
@@ -740,10 +738,10 @@ L'activity diagram del sistema proposto è composto dalle seguenti attività pri
 </tr>
 <tr>
 <td style="text-align: center;"></td>
-<td style="text-align: center;">Il sistema mostra a Mario la sua schermata personale con l'indicazione della sessione di stimolazione cognitiva prescritta dal suo medico e il pulsante Avvia Sessione.</td>
+<td style="text-align: center;">Il sistema mostra a Mario la sua schermata personale con l'indicazione della sessione di stimolazione cognitiva prescritta dal suo medico e il pulsante Inizia sessione.</td>
 </tr>
 <tr>
-<td style="text-align: center;">Mario seleziona il pulsante Avvia Sessione.</td>
+<td style="text-align: center;">Mario seleziona il pulsante Inizia sessione.</td>
 <td style="text-align: center;"></td>
 </tr>
 <tr>
@@ -773,7 +771,7 @@ L'activity diagram del sistema proposto è composto dalle seguenti attività pri
 <thead>
 <tr>
 <th style="text-align: center;"><strong>NOME SCENARIO</strong></th>
-<th colspan="2" style="text-align: center;">SC_PZ_2 VisualizzaPianoAlimentarePaziente</th>
+<th colspan="2">SC_PZ_2 VisualizzaPianoAlimentarePaziente</th>
 </tr>
 </thead>
 <tbody>
@@ -809,7 +807,7 @@ L'activity diagram del sistema proposto è composto dalle seguenti attività pri
 <thead>
 <tr>
 <th style="text-align: center;"><strong>NOME SCENARIO</strong></th>
-<th colspan="2" style="text-align: center;">SC_PZ_3 CompilaQuestionarioPianoAlimentare</th>
+<th colspan="2">SC_PZ_3 CompilaQuestionarioPianoAlimentare</th>
 </tr>
 </thead>
 <tbody>
@@ -883,7 +881,7 @@ L'activity diagram del sistema proposto è composto dalle seguenti attività pri
 <thead>
 <tr>
 <th style="text-align: center;"><strong>NOME SCENARIO</strong></th>
-<th colspan="2" style="text-align: center;">SC_MD_1 RevisionePianoStimolazione</th>
+<th colspan="2">SC_MD_1 RevisionePianoStimolazione</th>
 </tr>
 </thead>
 <tbody>
@@ -951,7 +949,7 @@ L'activity diagram del sistema proposto è composto dalle seguenti attività pri
 <thead>
 <tr>
 <th style="text-align: center;"><strong>NOME SCENARIO</strong></th>
-<th colspan="2" style="text-align: center;">SC_MD_2 CreazionePianoStimolazione</th>
+<th colspan="2">SC_MD_2 CreazionePianoStimolazione</th>
 </tr>
 </thead>
 <tbody>
@@ -1003,7 +1001,7 @@ L'activity diagram del sistema proposto è composto dalle seguenti attività pri
 <thead>
 <tr>
 <th style="text-align: center;"><strong>NOME SCENARIO</strong></th>
-<th colspan="2" style="text-align: center;">SC_MD_3 VisualizzaElencoPazientiAssociati</th>
+<th colspan="2">SC_MD_3 VisualizzaElencoPazientiAssociati</th>
 </tr>
 </thead>
 <tbody>
@@ -1039,7 +1037,7 @@ L'activity diagram del sistema proposto è composto dalle seguenti attività pri
 <thead>
 <tr>
 <th style="text-align: center;"><strong>NOME SCENARIO</strong></th>
-<th colspan="2" style="text-align: center;">SC_MD_4 SospensionePianoStimolazione</th>
+<th colspan="2">SC_MD_4 SospensionePianoStimolazione</th>
 </tr>
 </thead>
 <tbody>
@@ -1896,7 +1894,7 @@ L'activity diagram del sistema proposto è composto dalle seguenti attività pri
 <th>IDENTIFICATIVO</th>
 <th>UC_PZ_2</th>
 <th>DATA</th>
-<th>21/11/2026</th>
+<th>07/12/2026</th>
 </tr>
 </thead>
 <tbody>
@@ -1904,7 +1902,7 @@ L'activity diagram del sistema proposto è composto dalle seguenti attività pri
 <td rowspan="2">NOME</td>
 <td rowspan="2">CompilaQuestionarioPianoAlimentare</td>
 <td>VERSIONE</td>
-<td>0.2</td>
+<td>0.3</td>
 </tr>
 <tr>
 <td>AUTORE</td>
@@ -1971,7 +1969,7 @@ L'activity diagram del sistema proposto è composto dalle seguenti attività pri
 <tr>
 <td>4</td>
 <td>Paziente</td>
-<td colspan="2">Al termine della compilazione, il Paziente seleziona il comando "Invia questionario" per procedere all'invio definitivo.</td>
+<td colspan="2">Al termine della compilazione, il Paziente seleziona il comando "Conferma e Invia" per procedere all'invio definitivo.</td>
 </tr>
 <tr>
 <td>5</td>
@@ -1980,7 +1978,7 @@ L'activity diagram del sistema proposto è composto dalle seguenti attività pri
 </tr>
 <tr>
 <td>6</td>
-<td style="text-align: left;">Sistema</td>
+<td>Sistema</td>
 <td colspan="2">Il Sistema salva definitivamente le risposte cifrandole con algoritmo AES-256, imposta lo stato del questionario su "Completato" e lo rende disponibile per la consultazione al Nutrizionista associato.</td>
 </tr>
 <tr>
@@ -1989,21 +1987,21 @@ L'activity diagram del sistema proposto è composto dalle seguenti attività pri
 <td colspan="2">Il Sistema mostra un messaggio di conferma dell'avvenuto invio e aggiorna lo stato del questionario nella dashboard del paziente.</td>
 </tr>
 <tr>
-<td colspan="4" style="text-align: left;">SCENARIO / FLUSSO DI EVENTI ALTERNATIVO: Salvataggio in bozza o interruzione della compilazione</td>
+<td colspan="4">SCENARIO / FLUSSO DI EVENTI ALTERNATIVO: Salvataggio in bozza o interruzione della compilazione</td>
 </tr>
 <tr>
 <td>4.a1</td>
-<td style="text-align: left;">Paziente</td>
-<td colspan="2" style="text-align: left;">Il Paziente interrompe la compilazione prima dell'invio definitivo oppure seleziona il comando "Salva in bozza".</td>
+<td>Paziente</td>
+<td colspan="2">Il Paziente interrompe la compilazione prima dell'invio definitivo oppure seleziona il comando "Salva in bozza".</td>
 </tr>
 <tr>
 <td>4.a2</td>
-<td style="text-align: left;">Sistema</td>
-<td colspan="2" style="text-align: left;">Il Sistema salva le risposte inserite fino a quel momento mantenendo lo stato del questionario su "Da completare" e consente al paziente di riprendere la compilazione in un secondo momento.</td>
+<td>Sistema</td>
+<td colspan="2">Il Sistema salva le risposte inserite fino a quel momento mantenendo lo stato del questionario su "Da completare" e consente al paziente di riprendere la compilazione in un secondo momento.</td>
 </tr>
 <tr>
 <td>4.a3</td>
-<td style="text-align: left;">Paziente</td>
+<td>Paziente</td>
 <td colspan="2">Il paziente conferma l'uscita. Se l'uscita viene annullata si ritorna al passo 4.</td>
 </tr>
 <tr>
@@ -2022,25 +2020,25 @@ L'activity diagram del sistema proposto è composto dalle seguenti attività pri
 <tr>
 <td>E1.2</td>
 <td>Sistema</td>
-<td colspan="2">Il Sistema informa l'utente del ripristino della connessione, consentendogli di completare o inviare il questionario, recuperando l'ultima bozza salvata e ripartendo dal passo 4</td>
+<td colspan="2">Al ripristino della connessione il Sistema toglie l'avviso di disconnessione e salva la bozza ("Bozza salvata alle hh:mm."); il Paziente può completare o inviare il questionario e il flusso riprende dal passo 4.</td>
 </tr>
 <tr>
 <td colspan="4">SCENARIO/FLUSSO DI EVENTI DI ERRORE: Mancata compilazione campi obbligatori</td>
 </tr>
 <tr>
-<td>6.e1</td>
+<td>5.e1</td>
 <td>Sistema</td>
-<td colspan="2">Se al passo 6 il sistema rileva che uno o più campi obbligatori sono vuoti o non validi, interrompe il salvataggio definitivo</td>
+<td colspan="2">Se al passo 5 il sistema rileva che uno o più campi obbligatori sono vuoti o non validi, interrompe il salvataggio definitivo.</td>
 </tr>
 <tr>
-<td>6.e2</td>
+<td>5.e2</td>
 <td>Sistema</td>
-<td colspan="2">Evidenzia in rosso i campi mancanti e mostra un messaggio di errore a schermo</td>
+<td colspan="2">Evidenzia in rosso i campi mancanti e mostra un messaggio di errore a schermo.</td>
 </tr>
 <tr>
-<td>6.e3</td>
+<td>5.e3</td>
 <td>Paziente</td>
-<td colspan="2">Inserisce le informazioni mancanti nei campi segnalati e clicca nuovamente sul tasto di conferma. Il flusso riprende dal passo 6</td>
+<td colspan="2">Inserisce le informazioni mancanti nei campi segnalati e clicca nuovamente sul tasto "Conferma e Invia". Il flusso riprende dal passo 5.</td>
 </tr>
 <tr>
 <td colspan="4">NOTE: I dati compilati e inviati definitivamente saranno successivamente consultabili dal Nutrizionista associato al paziente (RF_NT_2).</td>
@@ -2065,7 +2063,7 @@ L'activity diagram del sistema proposto è composto dalle seguenti attività pri
 <thead>
 <tr>
 <th style="text-align: center;">IDENTIFICATIVO</th>
-<th style="text-align: center;">UC_MD_1</th>
+<th>UC_MD_1</th>
 <th style="text-align: center;">DATA</th>
 <th style="text-align: center;">05/12/2026</th>
 </tr>
@@ -2151,7 +2149,7 @@ L'activity diagram del sistema proposto è composto dalle seguenti attività pri
 <tr>
 <td style="text-align: center;">5</td>
 <td style="text-align: center;">Medico</td>
-<td colspan="2" style="text-align: center;">Il Medico preme sul pulsante "Visualizza andamento paziente".</td>
+<td colspan="2">Il Medico preme sul pulsante "Visualizza andamento paziente".</td>
 </tr>
 <tr>
 <td style="text-align: center;">6</td>
@@ -2171,7 +2169,7 @@ L'activity diagram del sistema proposto è composto dalle seguenti attività pri
 <tr>
 <td style="text-align: center;">9</td>
 <td style="text-align: center;">Medico</td>
-<td colspan="2" style="text-align: center;">Il Medico modifica i parametri del piano di stimolazione ossia la difficoltà degli esercizi, scegliendo fra 1 e 5, estremi inclusi o/e aumenta il loro numero, da un minimo di 5 a un massimo di 20 esercizi, e preme sul pulsante "Salva".</td>
+<td colspan="2" style="text-align: center;">Il Medico modifica i parametri del piano di stimolazione, cioè il livello di difficoltà degli esercizi, scegliendo fra 1 e 5, estremi inclusi, e/o il numero di esercizi per sessione, da un minimo di 5 a un massimo di 20, e preme sul pulsante "Salva".</td>
 </tr>
 <tr>
 <td style="text-align: center;">10</td>
@@ -2386,7 +2384,7 @@ L'activity diagram del sistema proposto è composto dalle seguenti attività pri
 <tr>
 <td style="text-align: center;">3.a1</td>
 <td style="text-align: center;">Sistema</td>
-<td colspan="2" style="text-align: center;">La ricerca non produce risultati: il Sistema mostra il messaggio "Nessun paziente associato corrisponde ai criteri di ricerca.". Il flusso riprende dal passo 3.</td>
+<td colspan="2" style="text-align: center;">La ricerca non produce risultati: il Sistema mostra il messaggio "Nessun paziente trovato.". Il flusso riprende dal passo 3.</td>
 </tr>
 <tr>
 <td colspan="4" style="text-align: center;">SCENARIO / FLUSSO DI EVENTI ALTERNATIVO: Annullamento della creazione</td>
@@ -2452,7 +2450,7 @@ L'activity diagram del sistema proposto è composto dalle seguenti attività pri
 <th style="text-align: center;">IDENTIFICATIVO</th>
 <th style="text-align: center;">UC_TT_1</th>
 <th style="text-align: center;">DATA</th>
-<th style="text-align: center;">28/10/2026</th>
+<th style="text-align: center;">01/12/2026</th>
 </tr>
 </thead>
 <tbody>
@@ -2485,7 +2483,7 @@ L'activity diagram del sistema proposto è composto dalle seguenti attività pri
 </tr>
 <tr>
 <td style="text-align: center;">EXIT CONDITION ON SUCCESS</td>
-<td colspan="3" style="text-align: center;">Il questionario viene validato e salvato con stato "Completato", <strong>divenendo immodificabile</strong>. Le risposte definitive vengono cifrate (RNF_FUN_4), rese visibili al Medico curante</td>
+<td colspan="3" style="text-align: center;">Il questionario viene validato e salvato con stato "Completato", <strong>divenendo immodificabile</strong>. Le risposte definitive vengono cifrate (RNF_FUN_4), rese visibili al Medico curante.</td>
 </tr>
 <tr>
 <td style="text-align: center;">EXIT CONDITION ON FAILURE</td>
@@ -2501,6 +2499,10 @@ L'activity diagram del sistema proposto è composto dalle seguenti attività pri
 </tr>
 <tr>
 <td style="text-align: center;">EXTENSION POINT</td>
+<td colspan="3" style="text-align: center;">NA</td>
+</tr>
+<tr>
+<td style="text-align: center;">GENERALIZATION OF</td>
 <td colspan="3" style="text-align: center;">NA</td>
 </tr>
 <tr>
@@ -2534,12 +2536,12 @@ L'activity diagram del sistema proposto è composto dalle seguenti attività pri
 <tr>
 <td style="text-align: center;">6</td>
 <td style="text-align: center;">Sistema</td>
-<td colspan="2" style="text-align: center;">Il sistema valida i dati inseriti, verificando che tutti i campi contrassegnati come obbligatori siano stati compilati nel formato corretto e che il questionario sia ancora "Da completare".</td>
+<td colspan="2" style="text-align: center;">Il sistema valida i dati inseriti, verificando che tutti i campi contrassegnati come obbligatori siano stati compilati nel formato corretto e che il questionario sia ancora "Da completare"</td>
 </tr>
 <tr>
 <td style="text-align: center;">7</td>
 <td style="text-align: center;">Sistema</td>
-<td colspan="2" style="text-align: center;">Il sistema salva e cifra le risposte nel database, aggiorna lo stato del questionario in "Completato", mostra a schermo un messaggio di successo.</td>
+<td colspan="2" style="text-align: center;">Il sistema salva e cifra le risposte nel database, aggiorna lo stato del questionario in "Completato" e mostra a schermo un messaggio di successo.</td>
 </tr>
 <tr>
 <td colspan="4" style="text-align: center;">SCENARIO / FLUSSO DI EVENTI ALTERNATIVO: Annullamento volontario e Salvataggio Bozza Manuale</td>
@@ -2620,7 +2622,7 @@ L'activity diagram del sistema proposto è composto dalle seguenti attività pri
 <th style="text-align: center;">IDENTIFICATIVO</th>
 <th style="text-align: center;">UC_AD_1</th>
 <th style="text-align: center;">DATA</th>
-<th style="text-align: center;">09/11/2026</th>
+<th style="text-align: center;">07/12/2026</th>
 </tr>
 </thead>
 <tbody>
@@ -2628,7 +2630,7 @@ L'activity diagram del sistema proposto è composto dalle seguenti attività pri
 <td rowspan="2" style="text-align: center;">NOME</td>
 <td rowspan="2" style="text-align: center;">AssegnaAssociazioniUtente</td>
 <td style="text-align: center;">VERSIONE</td>
-<td style="text-align: center;">0.2</td>
+<td style="text-align: center;">0.3</td>
 </tr>
 <tr>
 <td style="text-align: center;">AUTORE</td>
@@ -2683,7 +2685,7 @@ L'activity diagram del sistema proposto è composto dalle seguenti attività pri
 <tr>
 <td style="text-align: center;">1</td>
 <td style="text-align: center;">Amministratore</td>
-<td colspan="2" style="text-align: center;">L'amministratore, dall'Elenco utenti, clicca su "Gestisci associazioni" accanto al paziente.</td>
+<td colspan="2" style="text-align: center;">L'amministratore, dall'Elenco utenti, clicca su "Gestisci associazioni" accanto al paziente (include VisualizzaElencoUtenti (RF_AD_7)).</td>
 </tr>
 <tr>
 <td style="text-align: center;">2</td>
@@ -2693,68 +2695,58 @@ L'activity diagram del sistema proposto è composto dalle seguenti attività pri
 <tr>
 <td style="text-align: center;">3</td>
 <td style="text-align: center;">Amministratore</td>
-<td colspan="2" style="text-align: center;">L'amministratore seleziona l'opzione per creare una nuova associazione utente.</td>
+<td colspan="2" style="text-align: center;">L'amministratore seleziona il ruolo della figura da associare dal campo "Figura da associare" (Medico, Nutrizionista o Tutore).</td>
 </tr>
 <tr>
 <td style="text-align: center;">4</td>
 <td style="text-align: center;">Sistema</td>
-<td colspan="2" style="text-align: center;">Il sistema chiede il ruolo della figura da associare.</td>
+<td colspan="2" style="text-align: center;">Il sistema mostra l'elenco di tutti gli utenti registrati con il ruolo selezionato (mentre le associazioni già attive restano visibili nel riquadro "Associazioni attuali").</td>
 </tr>
 <tr>
 <td style="text-align: center;">5</td>
 <td style="text-align: center;">Amministratore</td>
-<td colspan="2" style="text-align: center;">L'amministratore seleziona il ruolo desiderato per la nuova associazione (Medico, Nutrizionista o Tutore).</td>
+<td colspan="2" style="text-align: center;">L'amministratore seleziona l'utente nell'elenco.</td>
 </tr>
 <tr>
 <td style="text-align: center;">6</td>
 <td style="text-align: center;">Sistema</td>
-<td colspan="2" style="text-align: center;">Il sistema mostra l'elenco di tutti gli utenti, indicando quelli già associati, del ruolo selezionato.</td>
+<td colspan="2" style="text-align: center;">Il sistema evidenzia l'utente selezionato e abilita "Associa".</td>
 </tr>
 <tr>
 <td style="text-align: center;">7</td>
 <td style="text-align: center;">Amministratore</td>
-<td colspan="2" style="text-align: center;">L'amministratore seleziona l'utente nell'elenco.</td>
+<td colspan="2" style="text-align: center;">L'amministratore conferma l'operazione selezionando "Associa".</td>
 </tr>
 <tr>
 <td style="text-align: center;">8</td>
 <td style="text-align: center;">Sistema</td>
-<td colspan="2" style="text-align: center;">Il sistema evidenzia l'utente selezionato e abilita "Associa".</td>
+<td colspan="2" style="text-align: center;">"Il sistema verifica la validità della richiesta: che l'utente abbia il ruolo selezionato, che l'associazione non esista già e che la cardinalità sia rispettata (al massimo un medico e un nutrizionista)."</td>
 </tr>
 <tr>
 <td style="text-align: center;">9</td>
-<td style="text-align: center;">Amministratore</td>
-<td colspan="2" style="text-align: center;">L'amministratore preme "Associa".</td>
-</tr>
-<tr>
-<td style="text-align: center;">10</td>
 <td style="text-align: center;">Sistema</td>
-<td colspan="2" style="text-align: center;">Il sistema verifica la validità della richiesta (es. verifica che l'utente abbia il ruolo selezionato, che l'associazione non esista già e che la cardinalità sia rispettata).</td>
-</tr>
-<tr>
-<td style="text-align: center;">11</td>
-<td style="text-align: center;">Sistema</td>
-<td colspan="2" style="text-align: center;">Il sistema registra l'associazione e mostra un messaggio di conferma all'amministratore.</td>
+<td colspan="2" style="text-align: center;">Il sistema registra l'associazione, mostra il messaggio "Associazione creata correttamente." e aggiorna il riquadro "Associazioni attuali".</td>
 </tr>
 <tr>
 <td colspan="4" style="text-align: center;">SCENARIO / FLUSSO DI EVENTI ALTERNATIVO: Nessun utente per quel ruolo</td>
 </tr>
 <tr>
-<td style="text-align: center;">6.a1</td>
+<td style="text-align: center;">4.a1</td>
 <td style="text-align: center;">Sistema</td>
-<td colspan="2" style="text-align: center;">Se la selezione del ruolo degli utenti non produce alcun risultato (es. perché non c'è nessun utente appartenente a quel ruolo), il sistema mostra un messaggio informativo (es. <em>"</em>Nessun utente trovato<em>"</em>). Il flusso torna al punto 5 per consentire all'amministratore di effettuare una nuova ricerca con filtro del ruolo differente.</td>
+<td colspan="2" style="text-align: center;">Nessun utente registrato per il ruolo selezionato: il sistema mostra un messaggio informativo ("Nessun utente registrato con ruolo nutrizionista.", analogamente per medico/tutore) e non abilita l'associazione. Il flusso termina o l'amministratore seleziona un altro ruolo dal passo 3.</td>
 </tr>
 <tr>
 <td colspan="4" style="text-align: center;">SCENARIO / FLUSSO DI EVENTI DI ERRORE: Violazione vincoli di cardinalità</td>
 </tr>
 <tr>
-<td style="text-align: center;">10.e1</td>
+<td style="text-align: center;">8.e1</td>
 <td style="text-align: center;">Sistema</td>
-<td colspan="2" style="text-align: center;">Se il sistema rileva che il limite di cardinalità è stato superato (es. tentativo di associare un secondo medico quando è consentito un solo medico per paziente) o che si sta tentando di creare una associazione duplicata, blocca l'operazione.</td>
+<td colspan="2" style="text-align: center;">Se l'utente non ha il ruolo selezionato, se l'associazione esiste già o se la cardinalità non è rispettata (es. tentativo di associare un secondo medico), il sistema blocca l'operazione e mostra un messaggio di errore descrittivo.</td>
 </tr>
 <tr>
-<td style="text-align: center;">10.e2</td>
-<td style="text-align: center;">Sistema</td>
-<td colspan="2" style="text-align: center;">Il sistema mostra un messaggio di errore descrittivo all'amministratore, il flusso ricomincia dal punto 5.</td>
+<td style="text-align: center;">8.e2</td>
+<td style="text-align: center;">Amministratore</td>
+<td colspan="2" style="text-align: center;">Nessuna associazione viene salvata; il flusso ricomincia dal passo 3.</td>
 </tr>
 <tr>
 <td colspan="4" style="text-align: center;">NOTE</td>
@@ -2770,7 +2762,7 @@ L'activity diagram del sistema proposto è composto dalle seguenti attività pri
 </tbody>
 </table>
 
-### 3.4.12 3.4.12 Lato Nutrizionista
+### 3.4.12. Lato Nutrizionista
 
 <table>
 <thead>
@@ -2847,7 +2839,7 @@ L'activity diagram del sistema proposto è composto dalle seguenti attività pri
 <tr>
 <td style="text-align: center;">2</td>
 <td style="text-align: center;">Sistema</td>
-<td colspan="2" style="text-align: center;">Il Sistema mostra l'elenco dei pazienti associati al nutrizionista con nome, cognome, codice fiscale, età ed eventuali tutori associati (include VisualizzaElencoPazientiAssociati, RF_NT_6).</td>
+<td colspan="2" style="text-align: center;">Il Sistema mostra l'elenco dei pazienti associati al nutrizionista con nome e cognome, codice fiscale, e-mail ed eventuali tutori associati (include VisualizzaElencoPazientiAssociati, RF_NT_6).</td>
 </tr>
 <tr>
 <td style="text-align: center;">3</td>
@@ -2857,7 +2849,7 @@ L'activity diagram del sistema proposto è composto dalle seguenti attività pri
 <tr>
 <td style="text-align: center;">4</td>
 <td style="text-align: center;">Sistema</td>
-<td colspan="2" style="text-align: center;">Il Sistema mostra la scheda del paziente con i dati anagrafici, il pulsante 'Crea Piano Alimentare' e, se presente un questionario completato, le risposte definitive del questionario alimentare (extension point VisualizzaRisposteQuestionarioAlimentare, RF_NT_2)</td>
+<td colspan="2" style="text-align: center;">Il Sistema mostra la scheda del paziente con i dati anagrafici, il pulsante "Crea Piano Alimentare" e, se presente un questionario completato, le risposte definitive del questionario alimentare (extension point VisualizzaRisposteQuestionarioAlimentare, RF_NT_2)</td>
 </tr>
 <tr>
 <td style="text-align: center;">5</td>
@@ -2966,15 +2958,15 @@ L'activity diagram del sistema proposto è composto dalle seguenti attività pri
 </tbody>
 </table>
 
-### 3.4.12. Use Case Diagram
+### 3.4.13. Use Case Diagram
 
-### 3.4.13. Use Case Diagram Paziente:
+### 3.4.14. Use Case Diagram Paziente
 
 ![Use Case Diagram Paziente](images/fig_08.png)
 
 ![Use Case Diagram Paziente](images/fig_09.png)
 
-### 3.4.14. Use Case Diagram Medico:
+### 3.4.15. Use Case Diagram Medico
 
 ![Use Case Diagram Medico](images/fig_10.png)
 
@@ -2982,7 +2974,7 @@ L'activity diagram del sistema proposto è composto dalle seguenti attività pri
 
 ![Use Case Diagram Medico](images/fig_12.png)
 
-### 3.4.15. Use Case Diagram Tutore
+### 3.4.16. Use Case Diagram Tutore
 
 ![Use Case Diagram Tutore](images/fig_13.png)
 
@@ -2990,22 +2982,22 @@ L'activity diagram del sistema proposto è composto dalle seguenti attività pri
 
 ![Use Case Diagram Tutore](images/fig_15.png)
 
-### 3.4.16. Use Case Diagram Amministratore:
+### 3.4.17. Use Case Diagram Amministratore
 
 ![Use Case Diagram Amministratore](images/fig_16.png)
 
 ![Use Case Diagram Amministratore](images/fig_17.png)
 
-### 3.4.17. Use Case Diagram Nutrizionista
+### 3.4.18. Use Case Diagram Nutrizionista
 
 ![Use Case Diagram Nutrizionista](images/fig_18.png)
 
-### 3.4.18. Modello ad oggetti
+### 3.4.19. Modello ad oggetti
 
-#### 3.4.18.1. Tabella oggetti
+#### 3.4.19.1. Tabella oggetti
 
 |  |  |  |
-| :---: | :---: | :---: |
+| --- | --- | --- |
 | **Nome** | **Tipo** | **Descrizione** |
 | Utente | Entity | Contiene i dati relativi a un utente generico. |
 | Paziente | Entity | Contiene i dati relativi a un paziente. |
@@ -3013,7 +3005,7 @@ L'activity diagram del sistema proposto è composto dalle seguenti attività pri
 | Amministratore | Entity | Contiene i dati relativi a un amministratore della piattaforma. |
 | Nutrizionista | Entity | Contiene i dati relativi a un generico nutrizionista. |
 | PianoStimolazione | Entity | Contiene i dati del piano di stimolazione cognitiva assegnato dal medico (stato, livello di difficoltà, numero di esercizi, date di creazione e di ultima revisione). |
-| SessioneStimolazione | Entity | Contiene i dati di una sessione svolta dal paziente (data, stato, punteggio) usati dal medico per consultarne il monitoraggio. |
+| SessioneStimolazione | Entity | Contiene i dati di una sessione svolta dal paziente (data, stato, punteggio) consultabili dal paziente, dal medico e dal tutore associato. |
 | PianoAlimentare | Entity | Contiene i dati del piano alimentare del paziente (date, raccomandazioni idriche e nutrizionali). |
 | QuestionarioInformativo | Entity | Contiene i dati del questionario informativo creato dal medico e le relative risposte (bozza o definitive). |
 | QuestionarioAlimentare | Entity | Contiene i dati del questionario alimentare inviato dal nutrizionista e le relative risposte (bozza o definitive). |
@@ -3058,7 +3050,6 @@ L'activity diagram del sistema proposto è composto dalle seguenti attività pri
 | PianoAlimentarePazientePage | Boundary | Pagina di consultazione del piano alimentare con viste giornaliera e settimanale per il paziente e per il tutore associato (RF_PZ_3, RF_TT_1). |
 | IngrandimentoTestoButton | Boundary | Selettore che permette al paziente di scegliere tra i tre livelli di testo “normale”, “grande” e “molto grande” (RF_PZ_7). |
 | VisualizzaAndamentoPazienteButton | Boundary | Pulsante “Visualizza andamento paziente” nella scheda del paziente (RF_MD_2). |
-| AndamentoPazientePage | Boundary | Pagina con punteggi, numero e frequenza delle sessioni e livello di difficoltà degli esercizi del paziente (RF_MD_2). |
 | SospendiPianoStimolazioneButton | Boundary | Pulsante “Sospendi piano” per sospendere il piano di stimolazione (RF_MD_5). |
 | RiattivaPianoStimolazioneButton | Boundary | Pulsante “Riattiva Piano” per riattivare il piano sospeso (RF_MD_6). |
 | EliminaPianoStimolazioneButton | Boundary | Pulsante per eliminare il piano di stimolazione (RF_MD_10). |
@@ -3070,14 +3061,14 @@ L'activity diagram del sistema proposto è composto dalle seguenti attività pri
 | ModificaPianoAlimentareForm | Boundary | Form per modificare il piano alimentare assegnato (RF_NT_4). |
 | EliminaPianoAlimentareButton | Boundary | Pulsante per eliminare il piano alimentare del paziente (RF_NT_5). |
 | VisualizzaPianoAlimentarePage | Boundary | Pagina in cui il nutrizionista consulta il piano alimentare del paziente associato con i pulsanti per la modifica e l'eliminazione (RF_NT_7). |
-| AndamentoPazientePage | Buondary | Pagina con punteggi, numero e frequenza delle sessioni e livello di difficoltà degli esercizi del paziente, consultabile dal medico e dal tutore associato (RF_MD_2, RF_TT_2). |
+| AndamentoPazientePage | Boundary | Pagina con punteggi, numero e frequenza delle sessioni e livello di difficoltà degli esercizi del paziente, consultabile dal medico e dal tutore associato (RF_MD_2, RF_TT_2). |
 | RisposteQuestionarioAlimentarePage | Boundary | Pagina in cui il nutrizionista consulta le risposte definitive al questionario alimentare (RF_NT_2). |
-| LoginPage | Boundary | Pagina in cui l’utente inserisce le credenziali per accedere alla piattaforma (RF\_ UE_1). |
-| LogoutButton | Boundary | Pulsante per disconnettersi dalla piattaforma (RF\_ UE_2). |
+| LoginPage | Boundary | Pagina in cui l’utente inserisce le credenziali per accedere alla piattaforma (RF_UE_1). |
+| LogoutButton | Boundary | Pulsante per disconnettersi dalla piattaforma (RF_UE_2). |
 | CambiaPasswordButton | Boundary | Voce del menu utente che apre il form di cambio password (RF_UE_3). |
 | CambiaPasswordForm | Boundary | Form per il cambio password volontario (password attuale, nuova password e conferma) e per l'impostazione obbligatoria della nuova password al primo accesso (RF_UE_3, RF_UE_4). |
 | CredenzialiDialog | Boundary | Finestra che, al termine della registrazione, mostra all'amministratore l'e-mail e la password temporanea del nuovo utente con il pulsante "Esporta credenziali". Chiusa la finestra, la password non è più visibile (RF_AD_1, RF_AD_12). |
-| InviaQuestionarioAlimentareButton | Boundary | Permette l'invio del piano alimentare creato dal nutrizionista. (RF_NT_8) |
+| InviaQuestionarioAlimentareButton | Boundary | Permette l'invio del questionario alimentare creato dal nutrizionista (RF_NT_8). |
 | InviaQuestionarioAlimentareControl | Control | Coordina l'invio del questionario alimentare (RF_NT_8) |
 | CambiaPasswordControl | Control | Verifica la password attuale, valida la nuova e la salva (RF_UE_3, RF_UE_4). |
 | IngrandimentoTestoControl | Control | Coordina il cambio del livello di dimensione del testo e lo applica subito all’interfaccia (RF_PZ_7). |
@@ -3085,7 +3076,7 @@ L'activity diagram del sistema proposto è composto dalle seguenti attività pri
 | InserisciUtenteControl | Control | Coordina la validazione e la registrazione di un nuovo utente e genera la password temporanea salvandone l'hash (RF_AD_1). |
 | ModificaUtenteControl | Control | Coordina la validazione e l'aggiornamento dei dati di un utente (RF_AD_2). |
 | EliminaUtenteControl | Control | Coordina l'eliminazione di un utente dal sistema (RF_AD_3). |
-| AssegnaAssociazioniUtenteControl | Control | "Coordina la creazione di un'associazione tra utenti, verificando che l'utente abbia il ruolo selezionato, che l'associazione non esista già e che i vincoli di cardinalità siano rispettati (RF_AD_8). |
+| AssegnaAssociazioniUtenteControl | Control | Coordina la creazione di un'associazione tra utenti, verificando che l'utente abbia il ruolo selezionato, che l'associazione non esista già e che i vincoli di cardinalità siano rispettati (RF_AD_8). |
 | ModificaAssociazioniUtenteControl | Control | Coordina la sostituzione o l'aggiornamento di un'associazione esistente nel rispetto dei vincoli di cardinalità (RF_AD_10). |
 | RimuoviAssociazioniUtenteControl | Control | Coordina la rimozione di un'associazione tra utenti mantenendo gli account (RF_AD_11). |
 | AutenticazioneControl | Control | Coordina l'autenticazione e la disconnessione degli utenti all'interno della piattaforma e reindirizza a CambiaPasswordForm se la password è temporanea. (RF_UE_1, RF_UE_2, RF_UE_4). |
@@ -3097,12 +3088,12 @@ L'activity diagram del sistema proposto è composto dalle seguenti attività pri
 | SospensionePianoStimolazioneControl | Control | Coordina la sospensione del piano di stimolazione (RF_MD_5). |
 | RiattivazionePianoStimolazioneControl | Control | Coordina la riattivazione del piano di stimolazione (RF_MD_6). |
 | EliminazionePianoStimolazioneControl | Control | Coordina l'eliminazione del piano di stimolazione (RF_MD_10). |
-| VisualizzaAndamentoPazienteControl | Control | Recupera i punteggi, numero di sessioni e frequenza delle sessioni del paziente (RF_MD_2, RF_PZ_2, RF_TT_2 ). |
+| VisualizzaAndamentoPazienteControl | Control | Recupera i punteggi, numero di sessioni e frequenza delle sessioni del paziente (RF_MD_2, RF_PZ_2, RF_TT_2). |
 | VisualizzaElencoPazientiControl | Control | Recupera l'elenco dei pazienti associati all'utente (medico, nutrizionista o tutore), con gli eventuali tutori di ciascun paziente (RF_MD_3, RF_NT_6, RF_TT_9). |
 | CreaQuestionarioInformativoControl | Control | Coordina la creazione del questionario informativo (RF_MD_7). |
 | InviaQuestionarioInformativoControl | Control | Coordina l'invio del questionario informativo (RF_MD_9). |
 | VisualizzaRisposteQuestionarioControl | Control | Recupera le risposte definitive dei pazienti o dei tutori al questionario informativo (RF_MD_8) e al questionario alimentare (RF_NT_2). |
-| CreaQuestionarioAlimentareControl | Control | Coordina creazione del questionario alimentare (RF_NT_3). |
+| CreaQuestionarioAlimentareControl | Control | Coordina la creazione e l'invio del questionario alimentare (RF_NT_3). |
 | ModificaPianoAlimentareControl | Control | Coordina l'aggiornamento e la revisione del piano alimentare (RF_NT_4). |
 | EliminaPianoAlimentareControl | Control | Coordina l'eliminazione del piano alimentare (RF_NT_5). |
 | VisualizzaPianoAlimentareControl | Control | Recupera il piano alimentare del paziente (RF_NT_7, RF_PZ_3, RF_TT_1). |
@@ -3116,7 +3107,7 @@ L'activity diagram del sistema proposto è composto dalle seguenti attività pri
 | ModificaCentroControl | Control | Coordina la modifica di un centro e delle relative attività, aggiornandone la data di verifica (RF_AD_5). |
 | RimozioneCentroControl | Control | Coordina la rimozione di un centro non più attivo dal catalogo (RF_AD_6). |
 
-### 3.4.19. Class Diagram
+### 3.4.20. Class Diagram
 
 ![Class Diagram](images/fig_19.png)
 
@@ -3124,87 +3115,89 @@ L'activity diagram del sistema proposto è composto dalle seguenti attività pri
 
 ![Class Diagram](images/fig_21.png)
 
-![Class Diagram](images/fig_22.png)![Class Diagram](images/fig_23.png)![Class Diagram](images/fig_24.png)![Class Diagram](images/fig_25.png)
+![Class Diagram](images/fig_22.png)![Class Diagram](images/fig_23.png)![Class Diagram](images/fig_24.png)
 
-### 3.4.20. Modello dinamico
+### 3.4.21. Modello dinamico
 
-#### 3.4.20.1. Statechart Diagram
+#### 3.4.21.1. Statechart Diagram
 
-### 3.4.21. Ciclo di vita del piano di stimolazione
+### 3.4.22. Ciclo di vita del piano di stimolazione
 
-![Ciclo di vita del piano di stimolazione](images/fig_26.png)
+![Ciclo di vita del piano di stimolazione](images/fig_25.png)
 
-### 3.4.5.1.2 3.4.5.1.2 Ciclo di vita del questionario informativo
+### 3.4.23. Ciclo di vita del questionario (informativo e alimentare)
 
-![3.4.5.1.2 Ciclo di vita del questionario informativo](images/fig_27.png)
+![Ciclo di vita del questionario (informativo e alimentare)](images/fig_26.jpg)
 
-### 3.4.5.1.3 3.4.5.1.3 Ciclo di vita della sessione di stimolazione
+### 3.4.24. Ciclo di vita della sessione di stimolazione
 
-![3.4.5.1.3 Ciclo di vita della sessione di stimolazione](images/fig_28.jpg)
+![Ciclo di vita della sessione di stimolazione](images/fig_27.jpg)
 
-### 3.4.22. RevisionePianoStimolazione SD_UC_MD_1
+### 3.4.25. RevisionePianoStimolazione SD_UC_MD_1
 
 **Il sequence diagram è stato diviso in 2 moduli per facilitarne la lettura**
 
-Link visualizzazione: [cliccla qui](https://viewer.diagrams.net/?tags=%7B%7D&lightbox=1&highlight=0000ff&edit=_blank&layers=1&nav=1&title=SD_medico_definitivo.xml&dark=auto#Uhttps%3A%2F%2Fdrive.google.com%2Fuc%3Fid%3D1OKNssgEeB8s7qf4uSpWhg0bHZUkfbRC7%26export%3Ddownload)
+Link visualizzazione: [clicca qui](https://viewer.diagrams.net/?tags=%7B%7D&lightbox=1&highlight=0000ff&edit=_blank&layers=1&nav=1&title=SD_medico_definitivo.xml&dark=auto#Uhttps%3A%2F%2Fdrive.google.com%2Fuc%3Fid%3D1OKNssgEeB8s7qf4uSpWhg0bHZUkfbRC7%26export%3Ddownload)
+
+![RevisionePianoStimolazione SD_UC_MD_1](images/fig_28.jpg)
 
 ![RevisionePianoStimolazione SD_UC_MD_1](images/fig_29.jpg)
 
-![RevisionePianoStimolazione SD_UC_MD_1](images/fig_30.jpg)
-
-### 3.4.23. SvolgiSessioneStimolazione SD_UC_PZ_1
+### 3.4.26. SvolgiSessioneStimolazione SD_UC_PZ_1
 
 **Il sequence diagram è stato diviso in 3 moduli per facilitarne la lettura**
 
 Link visualizzazione: [clicca qui](https://viewer.diagrams.net/?tags=%7B%7D&lightbox=1&highlight=0000ff&edit=_blank&layers=1&nav=1&title=SD_PAZIENTE_DEFINITIVO.xml&page-id=SD_UC_PZ_1_M2&dark=auto#Uhttps%3A%2F%2Fdrive.google.com%2Fuc%3Fid%3D1LP24ihvfoieBYU5FDveDXb2mdX8qbKsX%26export%3Ddownload)
 
+![SvolgiSessioneStimolazione SD_UC_PZ_1](images/fig_30.jpg)
+
 ![SvolgiSessioneStimolazione SD_UC_PZ_1](images/fig_31.jpg)
 
 ![SvolgiSessioneStimolazione SD_UC_PZ_1](images/fig_32.jpg)
 
-![SvolgiSessioneStimolazione SD_UC_PZ_1](images/fig_33.jpg)
+### 3.4.27. CreaPianoAlimentarePaziente SD_UC_NT_1
 
-### 3.4.24. CreaPianoAlimentarePaziente SD_UC_NT_1
+![CreaPianoAlimentarePaziente SD_UC_NT_1](images/fig_33.png)
 
-![CreaPianoAlimentarePaziente SD_UC_NT_1](images/fig_34.png)
+### 3.4.28. CompilaQuestionarioInformativoPaziente SD_UC_TT_1
 
-### 3.4.25. CompilaQuestionarioInformativoPaziente SD_UC_TT_1
+![CompilaQuestionarioInformativoPaziente SD_UC_TT_1](images/fig_34.png)
 
-![CompilaQuestionarioInformativoPaziente SD_UC_TT_1](images/fig_35.png)
+### 3.4.29. Interfaccia Utente - Percorsi di Navigazione e Mock-ups
 
-### 3.4.26. Interfaccia Utente - Percorsi di Navigazione e Mock-ups
+### 3.4.30. NP_AD
 
-### 3.4.27. NP_AD
+![NP_AD](images/fig_35.png)
 
-![NP_AD](images/fig_36.png)
+### 3.4.31. NP_NT
 
-### 3.4.28. NP_NT
+![NP_NT](images/fig_36.png)
 
-![NP_NT](images/fig_37.png)
+### 3.4.32. NP_PZ
 
-### 3.4.29. NP_PZ
+![NP_PZ](images/fig_37.png)
 
-![NP_PZ](images/fig_38.png)
+### 3.4.33. NP_TT
 
-### 3.4.30. NP_TT
+![NP_TT](images/fig_38.png)
 
-![NP_TT](images/fig_39.png)
+### 3.4.34. NP_MD
 
-### 3.4.31. NP_MD
+![NP_MD](images/fig_39.png)
 
-![NP_MD](images/fig_40.png)
+### 3.4.35. UI_AD_1 AssegnaAssociazioniUtente
 
-### 3.4.32. UI_AD_1 AssegnaAssociazioniUtente
+![UI_AD_1 AssegnaAssociazioniUtente](images/fig_40.png)
 
 ![UI_AD_1 AssegnaAssociazioniUtente](images/fig_41.png)
 
 ![UI_AD_1 AssegnaAssociazioniUtente](images/fig_42.png)
 
-![UI_AD_1 AssegnaAssociazioniUtente](images/fig_43.png)
+![UI_AD_1 AssegnaAssociazioniUtente](images/fig_43.png)![UI_AD_1 AssegnaAssociazioniUtente](images/fig_44.png)![UI_AD_1 AssegnaAssociazioniUtente](images/fig_45.png)![UI_AD_1 AssegnaAssociazioniUtente](images/fig_46.png)![UI_AD_1 AssegnaAssociazioniUtente](images/fig_47.png)![UI_AD_1 AssegnaAssociazioniUtente](images/fig_48.png)![UI_AD_1 AssegnaAssociazioniUtente](images/fig_49.png)
 
-![UI_AD_1 AssegnaAssociazioniUtente](images/fig_44.png)![UI_AD_1 AssegnaAssociazioniUtente](images/fig_45.png)![UI_AD_1 AssegnaAssociazioniUtente](images/fig_46.png)![UI_AD_1 AssegnaAssociazioniUtente](images/fig_47.png)![UI_AD_1 AssegnaAssociazioniUtente](images/fig_48.png)![UI_AD_1 AssegnaAssociazioniUtente](images/fig_49.png)![UI_AD_1 AssegnaAssociazioniUtente](images/fig_50.png)
+### 3.4.36. UI_TT_1 Compila Questionario Medico
 
-### 3.4.33. UI_TT_1 Compila Questionario Medico
+![UI_TT_1 Compila Questionario Medico](images/fig_50.png)
 
 ![UI_TT_1 Compila Questionario Medico](images/fig_51.png)
 
@@ -3212,21 +3205,21 @@ Link visualizzazione: [clicca qui](https://viewer.diagrams.net/?tags=%7B%7D&ligh
 
 ![UI_TT_1 Compila Questionario Medico](images/fig_53.png)
 
-![UI_TT_1 Compila Questionario Medico](images/fig_54.png)
+### 3.4.37. UI_TT_2 CercaCentriEAttivita
 
-### 3.4.34. UI_TT_2 CercaCentriEAttivita
+![UI_TT_2 CercaCentriEAttivita](images/fig_54.png)
 
-![UI_TT_2 CercaCentriEAttivita](images/fig_55.png)
+### 3.4.38. UI_MD_2 CreazionePianoStimolazione
 
-### 3.4.35. UI_MD_2 CreazionePianoStimolazione
+![UI_MD_2 CreazionePianoStimolazione](images/fig_55.png)![UI_MD_2 CreazionePianoStimolazione](images/fig_56.png)![UI_MD_2 CreazionePianoStimolazione](images/fig_57.png)![UI_MD_2 CreazionePianoStimolazione](images/fig_58.png)
 
-![UI_MD_2 CreazionePianoStimolazione](images/fig_56.png)![UI_MD_2 CreazionePianoStimolazione](images/fig_57.png)![UI_MD_2 CreazionePianoStimolazione](images/fig_58.png)![UI_MD_2 CreazionePianoStimolazione](images/fig_59.png)
+### 3.4.39. UI_PZ_1 SvolgiSessioneStimolazione
 
-### 3.4.36. UI_PZ_1 SvolgiSessioneStimolazione
+![UI_PZ_1 SvolgiSessioneStimolazione](images/fig_59.png)![UI_PZ_1 SvolgiSessioneStimolazione](images/fig_60.png)![UI_PZ_1 SvolgiSessioneStimolazione](images/fig_61.png)![UI_PZ_1 SvolgiSessioneStimolazione](images/fig_62.png)![UI_PZ_1 SvolgiSessioneStimolazione](images/fig_63.png)
 
-![UI_PZ_1 SvolgiSessioneStimolazione](images/fig_60.png)![UI_PZ_1 SvolgiSessioneStimolazione](images/fig_61.png)![UI_PZ_1 SvolgiSessioneStimolazione](images/fig_62.png)![UI_PZ_1 SvolgiSessioneStimolazione](images/fig_63.png)![UI_PZ_1 SvolgiSessioneStimolazione](images/fig_64.png)
+### 3.4.40. UI_NT_1 CreaPianoAlimentarePaziente
 
-### 3.4.37. UI_NT_1 CreaPianoAlimentarePaziente
+![UI_NT_1 CreaPianoAlimentarePaziente](images/fig_64.png)
 
 ![UI_NT_1 CreaPianoAlimentarePaziente](images/fig_65.png)
 
@@ -3234,13 +3227,11 @@ Link visualizzazione: [clicca qui](https://viewer.diagrams.net/?tags=%7B%7D&ligh
 
 ![UI_NT_1 CreaPianoAlimentarePaziente](images/fig_67.png)
 
-![UI_NT_1 CreaPianoAlimentarePaziente](images/fig_68.png)
+### 3.4.41. UI_MD_1 VisualizzaAndamentoPaziente
 
-### 3.4.38. UI_MD_1 VisualizzaAndamentoPaziente
+![UI_MD_1 VisualizzaAndamentoPaziente](images/fig_68.png)![UI_MD_1 VisualizzaAndamentoPaziente](images/fig_69.jpg)![UI_MD_1 VisualizzaAndamentoPaziente](images/fig_70.jpg)
 
-![UI_MD_1 VisualizzaAndamentoPaziente](images/fig_69.png)![UI_MD_1 VisualizzaAndamentoPaziente](images/fig_70.jpg)![UI_MD_1 VisualizzaAndamentoPaziente](images/fig_71.jpg)
-
-![UI_MD_1 VisualizzaAndamentoPaziente](images/fig_72.jpg)
+![UI_MD_1 VisualizzaAndamentoPaziente](images/fig_71.jpg)
 
 # 4. Glossario
 
@@ -3251,12 +3242,12 @@ Link visualizzazione: [clicca qui](https://viewer.diagrams.net/?tags=%7B%7D&ligh
 | **Andamento paziente (Storico e andamento)** | Insieme dei dati storici relativi alle sessioni di stimolazione cognitiva svolte dal paziente (punteggi ottenuti, numero di sessioni, frequenza, livello di difficoltà ed esiti delle risposte), consultabile da paziente, medico e tutore associato. |
 | **Area personale (Area riservata)** | Sezione della piattaforma accessibile previa autenticazione, profilata in base al ruolo dell'utente in modo da esporre esclusivamente le funzionalità e i dati di propria competenza. |
 | **ASL (Azienda Sanitaria Locale)** | Ente pubblico del Servizio Sanitario destinatario della piattaforma MindCompanion e fonte istituzionale di riferimento per i dati relativi a centri e attività territoriali. |
-| **Associazione tra utenti** | Legame configurato dall'amministratore tra un paziente già registrato e le relative figure di supporto secondo i seguenti vincoli di cardinalità: al massimo un medico (0...1), al massimo un nutrizionista (0...1) e zero o più tutori (0...\*) per ciascun paziente; un tutore può assistere zero o più pazienti (0...\*). Non sono consentite associazioni duplicate né associazioni tra utenti non pazienti. |
+| **Associazione tra utenti** | Legame configurato dall'amministratore tra un paziente già registrato e le relative figure di supporto secondo i seguenti vincoli di cardinalità: al massimo un medico (0..1), al massimo un nutrizionista (0..1) e zero o più tutori (0..\*) per ciascun paziente; un tutore può assistere zero o più pazienti (0..\*). Non sono consentite associazioni duplicate né associazioni tra utenti non pazienti. |
 | **Attività** | Iniziativa di natura fisica o sociale (Fisica, Sociale) offerta da un centro censito nel catalogo territoriale, descritta da nome, tipologia, descrizione ed eventuali date di inizio e conclusione. Le attività già concluse rispetto alla data corrente vengono automaticamente escluse dalle viste di ricerca e dettaglio del tutore (RF_TT_6). |
 | **Attore** | Ruolo esterno (umano) che interagisce con la piattaforma negli scenari, nei casi d'uso e nei diagrammi UML: Paziente, Tutore, Medico, Nutrizionista e Amministratore. |
 | **Autenticazione** | Procedura di accesso (login) e disconnessione (logout) alla piattaforma mediante le credenziali personali associate all'account creato dall'amministratore. |
 | **Boundary** | Categoria di oggetti del modello ad oggetti e dei Sequence Diagram che rappresenta i componenti di interfaccia tra gli attori e il sistema (pagine, form, pulsanti e finestre di dialogo). |
-| **Bozza (Salvataggio in bozza)** | Stato intermedio di compilazione di un questionario informativo o alimentare (DaCompletare / Bozza salvata) che conserva manualmente o automaticamente in background le risposte parziali, proteggendole da disconnessioni di rete e mantenendole visibili esclusivamente a chi compila fino all'invio definitivo. |
+| **Bozza (Salvataggio in bozza)** | Stato intermedio di compilazione di un questionario informativo o alimentare (Da completare) che conserva manualmente o automaticamente in background le risposte parziali, proteggendole da disconnessioni di rete e mantenendole visibili esclusivamente a chi compila fino all'invio definitivo. |
 | **BSON (Binary JSON)** | Formato binario di rappresentazione dei documenti utilizzato dal DBMS NoSQL MongoDB per l'archiviazione persistente dei dati della piattaforma (RNF_IMP_1). |
 | **Cambio password al primo accesso** | Procedura obbligatoria con cui l'utente, al primo login con la password temporanea, imposta una nuova password personale prima di poter usare la piattaforma. È distinta dal cambio password volontario dall'area personale (RF_UE_3) (RF_UE_4). |
 | **Catalogo territoriale** | Archivio centralizzato dei centri specializzati e delle relative attività fisiche e sociali disponibili sul territorio, gestito dall'amministratore e ricercabile dal tutore mediante filtri geografici (comune, provincia o regione). |
@@ -3275,17 +3266,17 @@ Link visualizzazione: [clicca qui](https://viewer.diagrams.net/?tags=%7B%7D&ligh
 | **Esercizio** | Singola prova di stimolazione cognitiva generata dal sistema e calibrata sui parametri del piano assegnato. Appartiene a una delle aree previste (Memoria, Attenzione, Linguaggio) ed è composta da livello di difficoltà, quesito, opzioni di risposta e un'unica risposta esatta univoca. |
 | **Esportazione credenziali** | Funzionalità con cui l'amministratore, al termine della registrazione di un nuovo utente, apre una pagina stampabile con l'e-mail e la password temporanea, da stampare o salvare come PDF dal browser e consegnare all'utente. Il sistema non conserva copie in chiaro delle credenziali esportate (RF_AD_12). |
 | **Feedback empatico (Feedback graduale gentile)** | Messaggio rassicurante e non punitivo mostrato al paziente in caso di errore durante un esercizio, privo di allarmi sonori invasivi e selezionato da un catalogo approvato (RNF_USA_1). |
-| **Ingrandimento testo** | Funzionalità di accessibilità dell'interfaccia paziente che permette di modificare in modo immediato la dimensione dei caratteri tra tre livelli disponibili: Normale, Grande e MoltoGrande (RF_PZ_7). |
+| **Ingrandimento testo** | Funzionalità di accessibilità dell'interfaccia paziente che permette di modificare in modo immediato la dimensione dei caratteri tra tre livelli disponibili: Normale, Grande e Molto Grande (RF_PZ_7). |
 | **Malattia di Alzheimer** | La forma più diffusa di demenza; patologia neurodegenerativa irreversibile e progressiva che compromette gradualmente memoria, funzioni cognitive e autonomia personale. |
 | **Medico (MD)** | Professionista sanitario associabile ai pazienti dall'amministratore (al massimo uno per paziente). Ha facoltà di creare, inviare e consultare il questionario informativo, monitorare l'andamento delle sessioni e creare, revisionare, sospendere, riattivare o eliminare il piano di stimolazione cognitiva. |
 | **MindCompanion** | Piattaforma web responsive integrata finalizzata alla prevenzione, al contrasto e al monitoraggio del decadimento cognitivo lieve e delle forme di demenza, attraverso stimolazione cognitiva personalizzata, gestione nutrizionale, condivisione con i tutori e catalogo territoriale. |
 | **Mock-up (UI)** | Rappresentazione grafica prototipale delle schermate del sistema (identificata dal prefisso UI), realizzata per illustrare la disposizione degli elementi e i flussi di interazione utente. |
 | **MongoDB** | DBMS NoSQL orientato ai documenti adottato per la persistenza dei dati della piattaforma in formato BSON (RNF_IMP_1). |
-| **Navigation Path (NP)** | Diagramma dei percorsi di navigazione che descrive le schermate e le possibili transizioni di navigazione previste per ciascun ruolo utente (NP_AD, NP_NT, NP_PZ, NP_TT, NP_MD). |
+| **Navigational Path (NP)** | Diagramma dei percorsi di navigazione che descrive le schermate e le possibili transizioni di navigazione previste per ciascun ruolo utente (NP_AD, NP_NT, NP_PZ, NP_TT, NP_MD). |
 | **Next.js / React / TypeScript** | Stack tecnologico (framework, libreria UI e linguaggio tipizzato) individuato per l'implementazione della piattaforma web MindCompanion (RNF_IMP_2). |
 | **Nutrizionista (NT)** | Professionista specializzato associabile ai pazienti dall'amministratore (al massimo uno per paziente). Può inviare il questionario alimentare a tutti i tutori o, in loro assenza, al paziente, consultarne le risposte definitive e creare, modificare, visualizzare o eliminare il piano alimentare personalizzato. |
 | **Password temporanea** | Password generata casualmente dal sistema alla registrazione di un nuovo utente, lunga almeno 12 caratteri e salvata solo come hash. Vale soltanto per il primo accesso, dopo il quale l'utente deve sostituirla (RF_AD_1, RF_UE_4, RNF_FUN_5). |
-| **Pasto** | Singola unità alimentare del piano nutrizionale, identificata dal giorno della settimana (lunedì–domenica), dalla tipologia (Colazione, Pranzo, Cena, Spuntino/Spuntini), dagli alimenti e dalle relative porzioni. |
+| **Pasto** | Singola unità alimentare del piano nutrizionale, identificata dal giorno della settimana (lunedì–domenica), dalla tipologia (Colazione, Pranzo, Cena, Spuntini), dagli alimenti e dalle relative porzioni. |
 | **Paziente (PZ)** | Utente destinatario del percorso assistenziale e di prevenzione. Svolge le sessioni di stimolazione cognitiva prescritte, consulta il proprio andamento e il proprio piano alimentare, regola la dimensione del testo e compila i questionari quando inviati direttamente a lui. |
 | **Persistenza progressiva** | Proprietà di affidabilità del sistema che garantisce il salvataggio incrementale degli esercizi già confermati in una sessione e dell'ultima bozza salvata di un questionario in caso di interruzione di rete (RNF_AFF_1, RNF_AFF_2). |
 | **Piano alimentare** | Programma nutrizionale personalizzato redatto, pubblicato ed eventualmente aggiornato o eliminato dal nutrizionista per il paziente associato. Include i pasti settimanali e le raccomandazioni idriche e nutrizionali, ed è consultabile dal paziente e dal tutore in vista giornaliera e settimanale. |
@@ -3294,12 +3285,12 @@ Link visualizzazione: [clicca qui](https://viewer.diagrams.net/?tags=%7B%7D&ligh
 | **Questionario informativo (Questionario medico)** | Modulo conoscitivo creato dal medico e inviato a tutti i tutori associati (o al paziente stesso in assenza di tutori) per raccogliere informazioni sullo stato clinico, sulle terapie e sulle abitudini del paziente utili a calibrare il piano di stimolazione. Una volta inviato definitivamente diviene immodificabile. |
 | **RAD (*Requirement Analysis Document*)** | Documento di analisi dei requisiti che descrive obiettivi, ambito, sistema corrente, sistema proposto, requisiti funzionali e non funzionali, modelli di sistema (scenari, casi d'uso, modello ad oggetti e dinamico) e interfacce utente. |
 | **Requisito Funzionale (RF)** | Descrizione di una funzionalità o servizio che il sistema deve fornire agli utenti, identificata con notazione RF\_\[attore\]\_\[numero\] e classificata per priorità (Alta, Media, Bassa). |
-| **Requisito Non Funzionale (RNF)** | Criterio qualitativo o vincolo relativo a funzionalità trasversali, usabilità, affidabilità, prestazioni, sostenibilità, implementazione o operazione, identificato con notazione RNF\_\[categoria\]\_\[numero\]. |
+| **Requisito Non Funzionale (RNF)** | Criterio qualitativo o vincolo relativo a funzionalità trasversali, usabilità, affidabilità, prestazioni, supportabilità, implementazione o operazione, identificato con notazione RNF\_\[categoria\]\_\[numero\]. |
 | **Responsive (Interfaccia responsive)** | Capacità dell'interfaccia web di adattarsi automaticamente alle dimensioni dello schermo, garantendo la fruibilità su PC e tablet (schermi con larghezza a partire da 768 px, RNF_SO_1). |
 | **Risposta esercizio** | Entità che memorizza la risposta fornita dal paziente a un esercizio durante una sessione di stimolazione, indicando correttezza, livello di aiuto progressivo erogato e stato di conferma. |
 | **RSA (*Residenza Sanitaria Assistenziale*)** | Struttura sociosanitaria per l'assistenza a persone anziane o non autosufficienti, tra i principali destinatari del sistema MindCompanion. |
 | **Scenario (SC)** | Descrizione narrativa concreta del flusso di interazioni tra uno o più attori specifici e il sistema per illustrare l'esecuzione di una funzionalità. |
-| **Sessione di stimolazione** | Singola esecuzione della sequenza di esercizi prevista dal piano di stimolazione attivo del paziente. Registra data, punteggio e stato (InSvolgimento, Sospesa, Completata, Interrotta). |
+| **Sessione di stimolazione** | Singola esecuzione della sequenza di esercizi prevista dal piano di stimolazione attivo del paziente. Registra data, punteggio e stato (In Svolgimento, Sospesa, Completata, Interrotta). |
 | **SOW (*Statement of Work*)** | Documento preliminare di commessa che definisce gli obiettivi generali, il perimetro e i riferimenti progettuali del sistema. |
 | **Stimolazione cognitiva** | Insieme strutturato di esercizi cognitivi calibrati (su memoria, attenzione e linguaggio) mirati a mantenere attive le funzioni cerebrali, prevenire o rallentare il declino cognitivo e preservare l'autonomia del paziente. |
 | **Tutore (TT)** | Figura di supporto (familiare o caregiver) associata dall'amministratore a zero o più pazienti. Può consultare l'andamento delle attività e il piano alimentare del paziente associato, compilare i questionari e ricercare centri specializzati e attività sul territorio. |
