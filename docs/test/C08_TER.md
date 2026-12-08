@@ -215,15 +215,15 @@ Colonne di esito: **Chrome** = Chrome desktop · **2° browser** = secondo brows
 
 | Frame | Da verificare | Chrome | 2° browser | Tablet | Note | Bug |
 | --- | --- | --- | --- | --- | --- | --- |
-| TC_NT_1.1 | scheda di P04 con "Accesso negato: il paziente non è associato al tuo profilo." | | | | | |
-| TC_NT_1.2 | scheda di P02 con solo "Apri piano alimentare", nessun "Crea piano alimentare" | | | | | |
-| TC_NT_1.3 | "Annulla": scheda con "Il paziente non ha ancora un piano alimentare."; modulo vuoto alla riapertura | | | | | |
-| TC_NT_1.4 | "Il piano non è stato pubblicato: 1 punto da correggere." con il messaggio del TP | | | | | |
-| TC_NT_1.5 | come 1.4; scheda di Lunedì aperta e "Colazione di lunedì" in rosso | | | | | |
-| TC_NT_1.6 | alimento e porzione limitati a 200 caratteri | | | | | |
-| TC_NT_1.7 | raccomandazioni limitate a 2000 caratteri | | | | | |
-| TC_NT_1.8 | rete assente: "Servizio non raggiungibile, controlla la connessione e riprova.", dati conservati, pubblicazione riuscita al ritorno della rete | | | | | |
-| TC_NT_1.9 | "Piano alimentare pubblicato." con testo e "Torna ai pazienti"; scheda con "Apri piano alimentare"; piano visibile da P01 e T01 | | | | | |
+| TC_NT_1.1 | scheda di P04 con "Accesso negato: il paziente non è associato al tuo profilo." | Pass | Pass | Pass | 08/12/2026; 2° browser: Edge; scheda aperta digitando l'indirizzo | |
+| TC_NT_1.2 | scheda di P02 con solo "Apri piano alimentare", nessun "Crea piano alimentare" | Pass | Pass | Pass | 08/12/2026 | |
+| TC_NT_1.3 | "Annulla": scheda con "Il paziente non ha ancora un piano alimentare."; modulo vuoto alla riapertura | Pass | Pass | Pass | 08/12/2026 | |
+| TC_NT_1.4 | "Il piano non è stato pubblicato: 1 punto da correggere." con il messaggio del TP | Pass | Pass | Pass | 08/12/2026 | |
+| TC_NT_1.5 | come 1.4; scheda di Lunedì aperta e "Colazione di lunedì" in rosso | Pass | Pass | Pass | 08/12/2026 | |
+| TC_NT_1.6 | alimento e porzione limitati a 200 caratteri | Pass | Pass | Pass | 08/12/2026 | |
+| TC_NT_1.7 | raccomandazioni limitate a 2000 caratteri | Pass | Pass | Pass | 08/12/2026 | |
+| TC_NT_1.8 | rete assente: "Servizio non raggiungibile, controlla la connessione e riprova.", dati conservati, pubblicazione riuscita al ritorno della rete | Pass | Pass | Pass | 08/12/2026; rete Offline dagli strumenti per sviluppatori | |
+| TC_NT_1.9 | "Piano alimentare pubblicato." con testo e "Torna ai pazienti"; scheda con "Apri piano alimentare"; piano visibile da P01 e T01 | Pass | Pass | Pass | 08/12/2026 | |
 
 ### 5.8 Controllo degli accessi per ruolo (RNF_FUN_3)
 
@@ -247,7 +247,7 @@ Autenticato con ogni ruolo, si apre direttamente l'indirizzo della home degli al
 | TC_MD_4 | 9 | 9 | 0 | 0 | 0 |
 | TC_PZ_1 | 10 | 10 | 0 | 0 | 0 |
 | TC_TT_8 | 7 | 7 | 0 | 0 | 0 |
-| TC_PZ_4 | 6 | | | | |
-| TC_NT_1 | 9 | | | | |
+| TC_PZ_4 | 6 | 6 | 0 | 0 | 0 |
+| TC_NT_1 | 9 | 9 | 0 | 0 | 0 |
 | RNF_FUN_3 | 6 | | | | |
 | **Totale** | **64** | | | | |
