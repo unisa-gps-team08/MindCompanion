@@ -192,13 +192,13 @@ Colonne di esito: **Chrome** = Chrome desktop · **2° browser** = secondo brows
 
 | Frame | Da verificare | Chrome | 2° browser | Tablet | Note | Bug |
 | --- | --- | --- | --- | --- | --- | --- |
-| TC_TT_8.1 | "Questionario inviato correttamente. Le informazioni sono ora disponibili per il medico." | | | | | |
-| TC_TT_8.2 | come 8.1, con i valori del frame | | | | | |
-| TC_TT_8.4 | "Compila Questionario Medico" assente nella pagina "Questionari" di P02 | | | | | |
-| TC_TT_8.5 | "Il questionario è già stato completato" e modulo in sola lettura | | | | | |
-| TC_TT_8.6 | rete assente durante l'invio: disconnessione segnalata, bozza ripristinata al ritorno della rete | | | | | |
-| TC_TT_8.7 | campi in rosso con i messaggi del TP e banner "Compila tutti i campi obbligatori prima di inviare il questionario." | | | | | |
-| TC_TT_8.8 | campo data in rosso con il messaggio di formato del TP | | | | | |
+| TC_TT_8.1 | "Questionario completato il gg/mm/aaaa. Le risposte non sono più modificabili." con i campi in sola lettura; risposte visibili al medico | Pass | Pass | Pass | 08/12/2026; 2° browser: Edge | |
+| TC_TT_8.2 | come 8.1, con la nota facoltativa vuota | Pass | Pass | Pass | 08/12/2026 | |
+| TC_TT_8.4 | "Compila Questionario Medico" assente nella pagina "Questionari" di P02 | Pass | Pass | Pass | 08/12/2026 | |
+| TC_TT_8.5 | "Il questionario è già stato completato" e modulo in sola lettura con le risposte del primo tutore | Pass | Pass | Pass | 08/12/2026; al secondo tutore compare anche il riquadro verde "Questionario completato il …" in alto, mentre il messaggio "già completato" è solo in fondo alla pagina | |
+| TC_TT_8.6 | rete assente durante l'invio: disconnessione segnalata, bozza conservata e ripristinata al ritorno della rete, stato "Da completare" | Pass | Pass | Pass | 08/12/2026; rete Offline dagli strumenti per sviluppatori | |
+| TC_TT_8.7 | campi in rosso ("Questa risposta è obbligatoria." / "Scegli una risposta.") e "Il questionario non è stato inviato: 3 risposte da correggere." | Pass | Pass | Pass | 08/12/2026 | |
+| TC_TT_8.8 | campo data in rosso con "Inserisci una data valida (GG/MM/AAAA)." e "Il questionario non è stato inviato: 1 risposta da correggere." | Pass | Pass | Pass | 08/12/2026 | |
 
 ### 5.6 TC_PZ_4 (C08_TP §7.3.2)
 
@@ -246,7 +246,7 @@ Autenticato con ogni ruolo, si apre direttamente l'indirizzo della home degli al
 | TC_MD_1 | 8 | 8 | 0 | 0 | 0 |
 | TC_MD_4 | 9 | 9 | 0 | 0 | 0 |
 | TC_PZ_1 | 10 | 10 | 0 | 0 | 0 |
-| TC_TT_8 | 7 | | | | |
+| TC_TT_8 | 7 | 7 | 0 | 0 | 0 |
 | TC_PZ_4 | 6 | | | | |
 | TC_NT_1 | 9 | | | | |
 | RNF_FUN_3 | 6 | | | | |
