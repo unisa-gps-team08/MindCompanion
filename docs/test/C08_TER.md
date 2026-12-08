@@ -136,15 +136,15 @@ Colonne di esito: **Chrome** = Chrome desktop · **2° browser** = secondo brows
 
 | Frame | Da verificare | Chrome | 2° browser | Tablet | Note | Bug |
 | --- | --- | --- | --- | --- | --- | --- |
-| TC_AD_8.1 | "Associazione creata correttamente."; solo dati anagrafici mostrati | | | | | |
-| TC_AD_8.2 | "Associazione creata correttamente."; solo dati anagrafici mostrati | | | | | |
-| TC_AD_8.3 | "Associazione creata correttamente."; solo dati anagrafici mostrati | | | | | |
-| TC_AD_8.4 | "Associazione creata correttamente."; solo dati anagrafici mostrati | | | | | |
-| TC_AD_8.8 | "Associa" disabilitato senza utente selezionato | | | | | |
-| TC_AD_8.10 | "Nessun utente registrato con ruolo nutrizionista."; "Utente da associare" e "Associa" disabilitati | | | | | |
-| TC_AD_8.11 | messaggio di errore del TP per tutore già associato | | | | | |
-| TC_AD_8.12 | messaggio di errore del TP per medico già associato | | | | | |
-| TC_AD_8.13 | messaggio di errore del TP per nutrizionista già associato | | | | | |
+| TC_AD_8.1 | "Associazione creata correttamente."; solo dati anagrafici mostrati | Pass | Pass | Pass | 08/12/2026; 2° browser: Edge; primo tentativo dal pulsante della riga, poi rinominato in "Modifica associazioni" (#213) | |
+| TC_AD_8.2 | "Associazione creata correttamente."; solo dati anagrafici mostrati | Pass | Pass | Pass | 08/12/2026 | |
+| TC_AD_8.3 | "Associazione creata correttamente."; solo dati anagrafici mostrati | Pass | Pass | Pass | 08/12/2026 | |
+| TC_AD_8.4 | "Associazione creata correttamente."; solo dati anagrafici mostrati | Pass | Pass | Pass | 08/12/2026 | |
+| TC_AD_8.8 | "Associa" disabilitato senza utente selezionato | Pass | Pass | Pass | 08/12/2026 | |
+| TC_AD_8.10 | "Nessun utente registrato con ruolo nutrizionista."; "Utente da associare" e "Associa" disabilitati | Pass | Pass | Pass | 08/12/2026 | |
+| TC_AD_8.11 | messaggio di errore del TP per tutore già associato | Pass | Pass | Pass | 08/12/2026 | |
+| TC_AD_8.12 | messaggio di errore del TP per medico già associato | Pass | Pass | Pass | 08/12/2026 | |
+| TC_AD_8.13 | messaggio di errore del TP per nutrizionista già associato | Pass | Pass | Pass | 08/12/2026 | |
 
 ### 5.2 TC_MD_1 (C08_TP §7.2.1)
 
@@ -242,7 +242,7 @@ Autenticato con ogni ruolo, si apre direttamente l'indirizzo della home degli al
 
 | TC | Frame | Pass | Fail | Non eseguiti | Bug aperti |
 | --- | --- | --- | --- | --- | --- |
-| TC_AD_8 | 9 | | | | |
+| TC_AD_8 | 9 | 9 | 0 | 0 | 0 |
 | TC_MD_1 | 8 | | | | |
 | TC_MD_4 | 9 | | | | |
 | TC_PZ_1 | 10 | | | | |
