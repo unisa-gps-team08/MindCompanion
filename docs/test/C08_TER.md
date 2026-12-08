@@ -177,16 +177,16 @@ Colonne di esito: **Chrome** = Chrome desktop · **2° browser** = secondo brows
 
 | Frame | Da verificare | Chrome | 2° browser | Tablet | Note | Bug |
 | --- | --- | --- | --- | --- | --- | --- |
-| TC_PZ_1.1 | "Nessun piano di stimolazione" con il testo del TP; nessun "Inizia sessione" | | | | | |
-| TC_PZ_1.2 | "Piano sospeso" con il testo del TP; nessun "Inizia sessione" | | | | | |
-| TC_PZ_1.3 | "Hai già completato la sessione di oggi" con il testo del TP | | | | | |
-| TC_PZ_1.4 | "Conferma" disabilitato finché non si seleziona un'opzione | | | | | |
-| TC_PZ_1.5 | "Suggerimento (Aiuto 1 di 2):" con frase del catalogo empatico, titolo "Secondo tentativo", nessun suono né messaggio punitivo | | | | | |
-| TC_PZ_1.6 | "Suggerimento (Aiuto 2 di 2):", titolo "Terzo tentativo", nessun suono né messaggio punitivo | | | | | |
-| TC_PZ_1.7 | aiuti esauriti: messaggio empatico del catalogo ed esercizio successivo | | | | | |
-| TC_PZ_1.8 | finestra "Vuoi uscire dalla sessione?" con testo e pulsanti del TP; dopo "Conferma uscita" area personale con il pulsante utilizzabile | | | | | |
-| TC_PZ_1.9 | rete assente: "Connessione interrotta, risposte confermate salvate", poi "Connessione ristabilita: riprendi dall'esercizio corrente", "Riprova", ripresa dal primo esercizio non confermato | | | | | |
-| TC_PZ_1.10 | messaggio del catalogo dopo ogni risposta corretta; "Sessione completata correttamente", "I tuoi risultati sono stati salvati nello storico." e punteggio | | | | | |
+| TC_PZ_1.1 | "Nessun piano di stimolazione" con il testo del TP; nessun "Inizia sessione" | Pass | Pass | Pass | 08/12/2026; 2° browser: Edge | |
+| TC_PZ_1.2 | "Piano sospeso" con il testo del TP; nessun "Inizia sessione" | Pass | Pass | Pass | 08/12/2026 | |
+| TC_PZ_1.3 | "Hai già completato la sessione di oggi" con il testo del TP | Pass | Pass | Pass | 08/12/2026 | |
+| TC_PZ_1.4 | "Conferma" disabilitato finché non si seleziona un'opzione | Pass | Pass | Pass | 08/12/2026 | |
+| TC_PZ_1.5 | "Suggerimento (Aiuto 1 di 2):" con frase del catalogo empatico, titolo "Secondo tentativo", nessun suono né messaggio punitivo | Pass | Pass | Pass | 08/12/2026 | |
+| TC_PZ_1.6 | "Suggerimento (Aiuto 2 di 2):", titolo "Terzo tentativo", nessun suono né messaggio punitivo | Pass | Pass | Pass | 08/12/2026 | |
+| TC_PZ_1.7 | aiuti esauriti: messaggio empatico del catalogo ed esercizio successivo | Pass | Pass | Pass | 08/12/2026 | |
+| TC_PZ_1.8 | finestra "Vuoi uscire dalla sessione?" con testo e pulsanti del TP; dopo "Conferma uscita" area personale con il pulsante utilizzabile | Pass | Pass | Pass | 08/12/2026; la sessione interrotta non si riprende e "Inizia sessione" ne avvia una nuova, come previsto da UC_PZ_1 5.a4 | |
+| TC_PZ_1.9 | rete assente: "Connessione interrotta, risposte confermate salvate", poi "Connessione ristabilita: riprendi dall'esercizio corrente", "Riprova", ripresa dal primo esercizio non confermato | Pass | Pass | Pass | 08/12/2026; rete Offline dagli strumenti per sviluppatori | |
+| TC_PZ_1.10 | messaggio del catalogo dopo ogni risposta corretta; "Sessione completata correttamente", "I tuoi risultati sono stati salvati nello storico." e punteggio | Pass | Pass | Pass | 08/12/2026 | |
 
 ### 5.5 TC_TT_8 (C08_TP §7.3.1)
 
@@ -245,7 +245,7 @@ Autenticato con ogni ruolo, si apre direttamente l'indirizzo della home degli al
 | TC_AD_8 | 9 | 9 | 0 | 0 | 0 |
 | TC_MD_1 | 8 | 8 | 0 | 0 | 0 |
 | TC_MD_4 | 9 | 9 | 0 | 0 | 0 |
-| TC_PZ_1 | 10 | | | | |
+| TC_PZ_1 | 10 | 10 | 0 | 0 | 0 |
 | TC_TT_8 | 7 | | | | |
 | TC_PZ_4 | 6 | | | | |
 | TC_NT_1 | 9 | | | | |
