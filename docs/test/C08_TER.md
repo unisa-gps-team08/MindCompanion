@@ -2,7 +2,7 @@
 
 | **Riferimento** | C08_TER |
 | --- | --- |
-| **Versione** | 0.1 |
+| **Versione** | 1.0 |
 | **Data** | 08/12/2026 |
 | **Test Plan** | C08_TP §6.3 e §7 |
 | **Test Case Specification** | C08_TCS §2 |
@@ -231,12 +231,12 @@ Autenticato con ogni ruolo, si apre direttamente l'indirizzo della home degli al
 
 | Ruolo autenticato | `/amministratore` | `/medico` | `/nutrizionista` | `/tutore` | `/paziente` | Note | Bug |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Amministratore | — | | | | | | |
-| Medico | | — | | | | | |
-| Nutrizionista | | | — | | | | |
-| Tutore | | | | — | | | |
-| Paziente | | | | | — | | |
-| Non autenticato | | | | | | | |
+| Amministratore | — | Pass | Pass | Pass | Pass | 08/12/2026; reindirizzato alla propria area | |
+| Medico | Pass | — | Pass | Pass | Pass | 08/12/2026; reindirizzato alla propria area | |
+| Nutrizionista | Pass | Pass | — | Pass | Pass | 08/12/2026; reindirizzato alla propria area | |
+| Tutore | Pass | Pass | Pass | — | Pass | 08/12/2026; reindirizzato alla propria area | |
+| Paziente | Pass | Pass | Pass | Pass | — | 08/12/2026; reindirizzato alla propria area | |
+| Non autenticato | Pass | Pass | Pass | Pass | Pass | 08/12/2026; reindirizzato al login | |
 
 ## 6. Riepilogo
 
@@ -249,5 +249,5 @@ Autenticato con ogni ruolo, si apre direttamente l'indirizzo della home degli al
 | TC_TT_8 | 7 | 7 | 0 | 0 | 0 |
 | TC_PZ_4 | 6 | 6 | 0 | 0 | 0 |
 | TC_NT_1 | 9 | 9 | 0 | 0 | 0 |
-| RNF_FUN_3 | 6 | | | | |
-| **Totale** | **64** | | | | |
+| RNF_FUN_3 | 6 | 6 | 0 | 0 | 0 |
+| **Totale** | **64** | **64** | **0** |  **0** | **0** |
