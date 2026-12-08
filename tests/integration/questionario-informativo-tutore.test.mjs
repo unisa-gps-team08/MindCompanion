@@ -457,39 +457,33 @@ test("TC_TT_8.7 – campi obbligatori mancanti: invio bloccato (400) e stato inv
   assert.deepEqual(dopo, prima);
 });
 
-test(
-  "TC_TT_8.8 – data non valida (32/13/2026) in Data della diagnosi: invio bloccato (400) e stato invariato DA_COMPLETARE",
-  {
-    skip: "In attesa di fix (bug collegato a #186): validaRisposte non valida il formato data e accetta '32/13/2026' con 200 invece di 400",
-  },
-  async () => {
-    const prima = await leggiGrezzo(qidDataNonValida);
+test("TC_TT_8.8 – data non valida (32/13/2026) in Data della diagnosi: invio bloccato (400) e stato invariato DA_COMPLETARE", async () => {
+  const prima = await leggiGrezzo(qidDataNonValida);
 
-    const risposta = await tutoreT01.post(percorsoInvio(qidDataNonValida), {
-      risposte: [
-        "32/13/2026",
-        "Malattia di Alzheimer, fase lieve",
-        "Donepezil 10 mg, una volta al giorno",
-        "Nessuna",
-        "",
-      ],
-    });
+  const risposta = await tutoreT01.post(percorsoInvio(qidDataNonValida), {
+    risposte: [
+      "32/13/2026",
+      "Malattia di Alzheimer, fase lieve",
+      "Donepezil 10 mg, una volta al giorno",
+      "Nessuna",
+      "",
+    ],
+  });
 
-    assert.equal(risposta.status, 400);
-    assert.equal(risposta.headers.get("cache-control"), "no-store");
-    const corpo = await risposta.json();
-    assert.equal(corpo.errore, "Controlla i campi evidenziati.");
-    assert.ok(
-      typeof corpo.campi?.["risposte.0"] === "string" &&
-        corpo.campi["risposte.0"].length > 0,
-      "Atteso un messaggio di errore di formato su risposte.0 (Data della diagnosi)",
-    );
+  assert.equal(risposta.status, 400);
+  assert.equal(risposta.headers.get("cache-control"), "no-store");
+  const corpo = await risposta.json();
+  assert.equal(corpo.errore, "Controlla i campi evidenziati.");
+  assert.ok(
+    typeof corpo.campi?.["risposte.0"] === "string" &&
+      corpo.campi["risposte.0"].length > 0,
+    "Atteso un messaggio di errore di formato su risposte.0 (Data della diagnosi)",
+  );
 
-    const dopo = await leggiGrezzo(qidDataNonValida);
-    assert.equal(dopo.stato, "DA_COMPLETARE");
-    assert.deepEqual(dopo, prima);
-  },
-);
+  const dopo = await leggiGrezzo(qidDataNonValida);
+  assert.equal(dopo.stato, "DA_COMPLETARE");
+  assert.deepEqual(dopo, prima);
+});
 
 test("Validazione aggiuntiva – opzione fuori elenco e testo oltre 2000 caratteri: invio bloccato (400) e stato invariato", async () => {
   const prima = await leggiGrezzo(qidFormatoRisposte);
