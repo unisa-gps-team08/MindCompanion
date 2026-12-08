@@ -3023,7 +3023,7 @@ L'activity diagram del sistema proposto è composto dalle seguenti attività pri
 | InserisciUtenteForm | Boundary | Form per registrare un nuovo utente indicandone ruolo e dati anagrafici (senza alcun campo password) (RF_AD_1). |
 | ModificaUtenteForm | Boundary | Form per aggiornare i dati di un account utente esistente (RF_AD_2). |
 | EliminaUtenteButton | Boundary | Pulsante che permette all'amministratore di eliminare un utente dal sistema (RF_AD_3). |
-| GestioneAssociazioniPage | Boundary | Pagina aperta dal pulsante "Gestisci associazioni" dell'Elenco utenti: permette di selezionare un paziente, vederne i dati anagrafici e le associazioni attuali e assegnargli una nuova figura di supporto (RF_AD_8). |
+| AssegnaAssociazioniUtentePage | Boundary | Pagina aperta dal pulsante "Gestisci associazioni" dell'Elenco utenti: permette di selezionare un paziente, vederne i dati anagrafici e le associazioni attuali e assegnargli una nuova figura di supporto (RF_AD_8). |
 | ModificaAssociazioniPage | Boundary | Pagina aperta dal pulsante "Modifica associazioni" accanto a ogni paziente dell'Elenco utenti: mostra le associazioni attuali del paziente e permette di sostituirle o rimuoverle (RF_AD_10, RF_AD_11). |
 | AssociaButton | Boundary | Pulsante "Associa" che conferma la nuova associazione tra utenti (RF_AD_8). |
 | ModificaAssociazioneForm | Boundary | Form per sostituire il professionista di riferimento o variare i tutori associati a un paziente (RF_AD_10). |
