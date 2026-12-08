@@ -9,7 +9,10 @@ export const INTERVALLO_BOZZA_AUTOMATICA_MS = 30_000;
 export const MESSAGGIO_GIA_COMPLETATO = "Il questionario è già stato completato.";
 export const MESSAGGIO_DATA_NON_VALIDA = "Inserisci una data valida (GG/MM/AAAA).";
 
-const REGEX_DATA_IT = /^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$/;
+// Senza un tipo esplicito nel modello DomandaQuestionario, il controllo di calendario si applica
+// solo alle domande che chiedono una data, per evitare falsi positivi sui campi di testo libero.
+const REGEX_DOMANDA_DATA = /\bdata\b/i;
+const REGEX_DATA_IT = /^(\d{1,2})([/-])(\d{1,2})\2(\d{4})$/;
 const REGEX_DATA_ISO = /^(\d{4})-(\d{1,2})-(\d{1,2})$/;
 
 /** Questionario come lo vede chi lo compila: tipo, domande e risposte (bozza o inviate). */
@@ -36,11 +39,17 @@ export function risposteVuote(domande: readonly DomandaQuestionario[]): string[]
   return domande.map(() => "");
 }
 
+function isDomandaData(testo: string): boolean {
+  return REGEX_DOMANDA_DATA.test(testo);
+}
+
 function isDataCalendarioValida(giorno: number, mese: number, anno: number): boolean {
-  if (anno < 1000 || mese < 1 || mese > 12 || giorno < 1 || giorno > 31) {
+  if (anno < 1 || mese < 1 || mese > 12 || giorno < 1 || giorno > 31) {
     return false;
   }
-  const data = new Date(Date.UTC(anno, mese - 1, giorno));
+  // setUTCFullYear evita l'offset automatico +1900 di Date.UTC per gli anni 0-99.
+  const data = new Date(0);
+  data.setUTCFullYear(anno, mese - 1, giorno);
   return (
     data.getUTCFullYear() === anno &&
     data.getUTCMonth() === mese - 1 &&
@@ -51,7 +60,7 @@ function isDataCalendarioValida(giorno: number, mese: number, anno: number): boo
 function isFormatoDataNonValido(risposta: string): boolean {
   const matchIt = REGEX_DATA_IT.exec(risposta);
   if (matchIt) {
-    return !isDataCalendarioValida(Number(matchIt[1]), Number(matchIt[2]), Number(matchIt[3]));
+    return !isDataCalendarioValida(Number(matchIt[1]), Number(matchIt[3]), Number(matchIt[4]));
   }
   const matchIso = REGEX_DATA_ISO.exec(risposta);
   if (matchIso) {
@@ -61,7 +70,7 @@ function isFormatoDataNonValido(risposta: string): boolean {
 }
 
 // Controlli sul formato, validi anche per la bozza: un elenco di testi lungo quanto le domande,
-// scelte multiple ristrette alle opzioni previste e controllo di calendario sulle risposte in formato data.
+// scelte multiple ristrette alle opzioni previste e controllo di calendario sulle domande di tipo data.
 function leggiRisposte(domande: readonly DomandaQuestionario[], dati: unknown, errori: ErroriRisposte): string[] {
   const elenco = typeof dati === "object" && dati !== null && "risposte" in dati ? dati.risposte : undefined;
   if (!Array.isArray(elenco) || elenco.length !== domande.length || elenco.some((voce) => typeof voce !== "string")) {
@@ -75,7 +84,7 @@ function leggiRisposte(domande: readonly DomandaQuestionario[], dati: unknown, e
       errori[`risposte.${indice}`] = `Scrivi al massimo ${MAX_LUNGHEZZA_RISPOSTA} caratteri.`;
     } else if (risposta !== "" && domanda.opzioni && !domanda.opzioni.includes(risposta)) {
       errori[`risposte.${indice}`] = "Scegli una delle opzioni indicate.";
-    } else if (risposta !== "" && !domanda.opzioni && isFormatoDataNonValido(risposta)) {
+    } else if (risposta !== "" && !domanda.opzioni && isDomandaData(domanda.testo) && isFormatoDataNonValido(risposta)) {
       errori[`risposte.${indice}`] = MESSAGGIO_DATA_NON_VALIDA;
     }
     return risposta;
