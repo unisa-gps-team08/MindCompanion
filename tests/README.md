@@ -110,3 +110,6 @@ Ogni issue `[Test]` aggiunge qui le righe dei propri frame.
 | TC_NT_1.1–TC_NT_1.9 | `tests/integration/crea-piano-alimentare.test.mjs` | #185 |
 | TC_MD_4.1–TC_MD_4.14 (TC_MD_4.4 e TC_MD_4.13 saltati: solo interfaccia, #140) | `tests/integration/tc-md-4-revisione-piano.test.mjs` | #182 |
 | TC_PZ_4.1–TC_PZ_4.4 (unità sul servizio condiviso incluse) | `tests/integration/tc-pz-4-questionario-alimentare.test.mjs`, `tests/unit/compilazione-questionario.test.mjs` | #192 |
+| Flusso Associazioni → Nutrizionale (RF_AD_8, RF_NT_1, RF_PZ_3, RF_TT_1, RF_AD_11) | `tests/integration/flussi/associazioni-nutrizionale.test.mjs` | #139 |
+| Flusso Stimolazione cognitiva (RF_AD_8, RF_MD_1, RF_PZ_1, RF_PZ_6, RF_MD_4) | `tests/integration/flussi/stimolazione-cognitiva.test.mjs` | #139 |
+| Flusso Sospensione (RF_MD_1, RF_MD_5, RF_MD_6, RF_PZ_1) | `tests/integration/flussi/sospensione-piano.test.mjs` | #139 |
