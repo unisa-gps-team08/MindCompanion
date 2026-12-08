@@ -78,7 +78,7 @@ All'interno dell'**Area Amministratore** (sezione **Gestione Utenti**), l'ammini
 
 - **Eliminare un utente:** rimuovere definitivamente un account dal sistema tramite il pulsante di eliminazione, previa conferma esplicita nella finestra di dialogo.
 
-- **Gestire le associazioni dei pazienti:** aprire la sezione **Gestione associazioni** per un paziente registrato, al fine di assegnare, modificare (sostituire) o rimuovere le figure di supporto associate tra gli utenti già presenti in piattaforma:
+- **Gestire le associazioni dei pazienti:** per assegnare una nuova figura di supporto premere **Gestisci associazioni** in alto nell'Elenco utenti e scegliere il paziente; per sostituire o rimuovere le figure già associate premere **Modifica associazioni** nella riga del paziente. In entrambi i casi si scelgono gli utenti già presenti in piattaforma, nel rispetto dei limiti:
 
   - al massimo **un Medico**;
 
@@ -268,11 +268,13 @@ Una volta effettuato l'accesso, ogni utente opera all'interno di un'area riserva
 
 ### **Amministratore**
 
-- **Elenco degli utenti (*Gestione Utenti*):** schermata principale dell'Area Amministratore. Presenta una tabella paginata con i soli dati anagrafici degli utenti registrati, affiancata da una barra di ricerca testuale (per nome, cognome, codice fiscale o e-mail), da un filtro per ruolo e dal pulsante per aggiungere un nuovo utente. Su ciascuna riga sono disponibili le azioni rapide per modificare i dati, eliminare l'account e, per i profili di tipo *Paziente*, accedere alla gestione delle associazioni.
+- **Elenco degli utenti (*Gestione Utenti*):** schermata principale dell'Area Amministratore. Presenta una tabella paginata con i soli dati anagrafici degli utenti registrati, affiancata da una barra di ricerca testuale (per nome, cognome, codice fiscale o e-mail), da un filtro per ruolo e dal pulsante per aggiungere un nuovo utente. In alto, il pulsante **Gestisci associazioni** apre l'assegnazione delle figure di supporto. Su ciascuna riga sono disponibili le azioni rapide per modificare i dati, eliminare l'account e, per i profili di tipo *Paziente*, **Modifica associazioni**.
 
 - **Inserimento nuovo utente e Finestra delle Credenziali:** modulo dedicato alla creazione di un nuovo account con selezione del ruolo e inserimento dei dati anagrafici. Al salvataggio si apre una schermata riepilogativa con l'e-mail e la password temporanea generata dal sistema, dotata del pulsante **Esporta credenziali**, che apre una versione pulita e pronta per la stampa o il salvataggio in PDF da consegnare all'utente.
 
-- **Gestione associazioni del paziente:** schermata dedicata al singolo paziente che mostra le figure attualmente collegate e consente, tramite menu di selezione filtrati per ruolo, di assegnare, sostituire o rimuovere **Medico**, **Nutrizionista** e **Tutori** nel rispetto delle regole di cardinalità.
+- **Gestione associazioni utenti:** schermata aperta dal pulsante **Gestisci associazioni**, con i campi *Paziente*, *Figura da associare* e *Utente da associare*: mostra le associazioni attuali del paziente scelto e, con il pulsante **Associa**, gli assegna un **Medico**, un **Nutrizionista** o un **Tutore** nel rispetto delle regole di cardinalità.
+
+- **Modifica associazioni:** schermata dedicata al singolo paziente, aperta dal pulsante **Modifica associazioni** nella sua riga, che mostra le figure attualmente collegate e consente di sostituirle o rimuoverle.
 
 ![Amministratore](images/fig_14.png)
 

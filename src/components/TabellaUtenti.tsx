@@ -95,14 +95,14 @@ function creaColonneUtenti(
                 Elimina
               </Button>
             )}
-            {/* Gestisci associazioni è previsto solo per gli utenti con ruolo Paziente. */}
+            {/* Modifica associazioni (RF_AD_10, RF_AD_11) è previsto solo per gli utenti con ruolo Paziente. */}
             {utente.ruolo === "PAZIENTE" && (
               <Link
                 href={`/amministratore/pazienti/${utente.id}/associazioni`}
-                aria-label={`Gestisci associazioni di ${utente.nome} ${utente.cognome}`}
+                aria-label={`Modifica associazioni di ${utente.nome} ${utente.cognome}`}
                 className={buttonVariants({ variant: "outline", size: "sm" })}
               >
-                Gestisci associazioni
+                Modifica associazioni
               </Link>
             )}
           </div>

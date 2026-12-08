@@ -125,7 +125,7 @@ function ricavaSottoPagina(pathname: string): string | undefined {
     return "Modifica utente";
   }
   if (PATTERN_ASSOCIAZIONI_PAZIENTE.test(pathname)) {
-    return "Gestione associazioni";
+    return "Modifica associazioni";
   }
   if (PATTERN_QUESTIONARI_TUTORE.test(pathname)) {
     return "Questionari";
