@@ -1538,32 +1538,32 @@ L'activity diagram del sistema proposto è composto dalle seguenti attività pri
 <td style="text-align: center;"><strong>SISTEMA</strong></td>
 </tr>
 <tr>
-<td style="text-align: center;">Giovanni, amministratore della piattaforma, deve collegare il profilo del nuovo paziente "Mario Rossi" al suo medico di riferimento. Giovanni apre l'Elenco utenti, trova Mario Rossi e clicca "Gestisci Associazioni".</td>
+<td style="text-align: center;">Giovanni, amministratore della piattaforma, deve collegare il profilo del nuovo paziente "Mario Rossi" al suo medico di riferimento. Giovanni apre l'Elenco utenti e clicca "Gestisci associazioni" in alto nella pagina.</td>
 <td style="text-align: center;"></td>
 </tr>
 <tr>
 <td style="text-align: center;"></td>
-<td style="text-align: center;">Il sistema mostra la pagina Gestione associazioni con i dati anagrafici di Mario Rossi, le sue associazioni attuali (nessun medico, nessun nutrizionista, nessun tutore) e il pulsante "Nuova Associazione".</td>
+<td style="text-align: center;">Il sistema mostra la pagina Gestione associazioni utenti con i campi "Paziente", "Figura da associare" e "Utente da associare".</td>
 </tr>
 <tr>
 <td style="text-align: center;"></td>
-<td style="text-align: center;">Giovanni clicca "Nuova Associazione"; vede le associazioni attuali, sceglie la nuova associazione e il ruolo medico.</td>
-<td style="text-align: center;"></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;">Il sistema mostra l'elenco dei medici registrati, con una barra di ricerca.</td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: center;">Giovanni cerca "Giuseppe Verdi", lo seleziona e clicca "Associa".</td>
+<td style="text-align: center;">Giovanni seleziona Mario Rossi nel campo "Paziente" e Medico nel campo "Figura da associare"; vede le associazioni attuali di Mario Rossi (nessun medico, nessun nutrizionista, nessun tutore).</td>
 <td style="text-align: center;"></td>
 </tr>
 <tr>
 <td style="text-align: center;"></td>
 <td style="text-align: center;"></td>
-<td style="text-align: center;">Il sistema verifica che le regole di cardinalità siano rispettate, registra l'associazione nel database e mostra il messaggio di conferma "Associazione completata con successo".</td>
+<td style="text-align: center;">Il sistema mostra nel campo "Utente da associare" l'elenco dei medici registrati.</td>
+</tr>
+<tr>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">Giovanni seleziona "Giuseppe Verdi" e clicca "Associa".</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">Il sistema verifica che le regole di cardinalità siano rispettate, registra l'associazione nel database e mostra il messaggio di conferma "Associazione creata correttamente.".</td>
 </tr>
 </tbody>
 </table>
@@ -2685,12 +2685,12 @@ L'activity diagram del sistema proposto è composto dalle seguenti attività pri
 <tr>
 <td style="text-align: center;">1</td>
 <td style="text-align: center;">Amministratore</td>
-<td colspan="2" style="text-align: center;">L'amministratore, dall'Elenco utenti, clicca su "Gestisci associazioni" accanto al paziente (include VisualizzaElencoUtenti (RF_AD_7)).</td>
+<td colspan="2" style="text-align: center;">L'amministratore, dall'Elenco utenti, clicca su "Gestisci associazioni" in alto nella pagina e seleziona il paziente nel campo "Paziente" (include VisualizzaElencoUtenti (RF_AD_7)). Il pulsante "Modifica associazioni" accanto a ogni paziente porta invece alla modifica e alla rimozione delle associazioni esistenti (RF_AD_10, RF_AD_11).</td>
 </tr>
 <tr>
 <td style="text-align: center;">2</td>
 <td style="text-align: center;">Sistema</td>
-<td colspan="2" style="text-align: center;">Il sistema mostra la pagina Gestione associazioni con i dati anagrafici del paziente e le associazioni attuali.</td>
+<td colspan="2" style="text-align: center;">Il sistema mostra nella pagina Gestione associazioni utenti i dati anagrafici del paziente selezionato e le sue associazioni attuali.</td>
 </tr>
 <tr>
 <td style="text-align: center;">3</td>
@@ -3023,7 +3023,8 @@ L'activity diagram del sistema proposto è composto dalle seguenti attività pri
 | InserisciUtenteForm | Boundary | Form per registrare un nuovo utente indicandone ruolo e dati anagrafici (senza alcun campo password) (RF_AD_1). |
 | ModificaUtenteForm | Boundary | Form per aggiornare i dati di un account utente esistente (RF_AD_2). |
 | EliminaUtenteButton | Boundary | Pulsante che permette all'amministratore di eliminare un utente dal sistema (RF_AD_3). |
-| GestioneAssociazioniPage | Boundary | Mostra i dati anagrafici e le associazioni attuali del paziente e permette di aggiungerne, sostituirne o rimuoverne (RF_AD_8, RF_AD_10, RF_AD_11). |
+| GestioneAssociazioniPage | Boundary | Pagina aperta dal pulsante "Gestisci associazioni" dell'Elenco utenti: permette di selezionare un paziente, vederne i dati anagrafici e le associazioni attuali e assegnargli una nuova figura di supporto (RF_AD_8). |
+| ModificaAssociazioniPage | Boundary | Pagina aperta dal pulsante "Modifica associazioni" accanto a ogni paziente dell'Elenco utenti: mostra le associazioni attuali del paziente e permette di sostituirle o rimuoverle (RF_AD_10, RF_AD_11). |
 | AssociaButton | Boundary | Pulsante "Associa" che conferma la nuova associazione tra utenti (RF_AD_8). |
 | ModificaAssociazioneForm | Boundary | Form per sostituire il professionista di riferimento o variare i tutori associati a un paziente (RF_AD_10). |
 | RimuoviAssociazioneButton | Boundary | Pulsante che permette di rimuovere un'associazione esistente senza cancellare gli account (RF_AD_11). |

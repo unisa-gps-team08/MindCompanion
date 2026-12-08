@@ -21,7 +21,7 @@ type RispostaElencoUtenti = {
 };
 
 // ElencoUtentiPage (RF_AD_7): vista principale dell'area amministratore con ricerca testuale,
-// filtro per ruolo e azioni per riga (Modifica Utente, Elimina, Gestisci associazioni).
+// filtro per ruolo e azioni per riga (Modifica Utente, Elimina, Modifica associazioni).
 export function ElencoUtentiPage() {
   const router = useRouter();
   const [utenti, setUtenti] = useState<UtenteAnagrafico[]>([]);
