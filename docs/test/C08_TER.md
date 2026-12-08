@@ -163,15 +163,15 @@ Colonne di esito: **Chrome** = Chrome desktop · **2° browser** = secondo brows
 
 | Frame | Da verificare | Chrome | 2° browser | Tablet | Note | Bug |
 | --- | --- | --- | --- | --- | --- | --- |
-| TC_MD_4.2 | "Nessun piano di stimolazione attivo o sospeso"; "Modifica piano di stimolazione" non raggiungibile | | | | | |
-| TC_MD_4.3 | piano sospeso: "Modifica piano di stimolazione" non disponibile, "Riattiva piano" e avviso del flusso 4.a1 | | | | | |
-| TC_MD_4.4 | "Esci senza salvare": modifiche scartate, scheda con livello 2 e 8 esercizi | | | | | |
-| TC_MD_4.9 | avviso "Compila correttamente tutti i parametri obbligatori prima di salvare." e campo esercizi in rosso con il messaggio del TP | | | | | |
-| TC_MD_4.10 | come 4.9, con il messaggio del frame | | | | | |
-| TC_MD_4.11 | come 4.9, con il messaggio del frame | | | | | |
-| TC_MD_4.12 | come 4.9, con il messaggio del frame | | | | | |
-| TC_MD_4.13 | rete assente: "Errore di connessione: salvataggio fallito, piano invariato.", valori conservati | | | | | |
-| TC_MD_4.14 | finestra "Piano aggiornato correttamente" con il riepilogo del TP; "OK" riporta alla scheda | | | | | |
+| TC_MD_4.2 | "Nessun piano di stimolazione attivo o sospeso"; "Modifica piano di stimolazione" non raggiungibile | Pass | Pass | Pass | 08/12/2026; 2° browser: Edge | |
+| TC_MD_4.3 | piano sospeso: "Modifica piano di stimolazione" non disponibile, "Riattiva piano" e avviso del flusso 4.a1 | Pass | Pass | Pass | 08/12/2026 | |
+| TC_MD_4.4 | "Esci senza salvare": modifiche scartate, scheda con livello 2 e 8 esercizi | Pass | Pass | Pass | 08/12/2026 | |
+| TC_MD_4.9 | avviso "Compila correttamente tutti i parametri obbligatori prima di salvare." e campo esercizi in rosso con il messaggio del TP | Pass | Pass | Pass | 08/12/2026 | |
+| TC_MD_4.10 | come 4.9, con il messaggio del frame | Pass | Pass | Pass | 08/12/2026 | |
+| TC_MD_4.11 | come 4.9, con il messaggio del frame | Pass | Pass | Pass | 08/12/2026 | |
+| TC_MD_4.12 | come 4.9, con il messaggio del frame | Pass | Pass | Pass | 08/12/2026 | |
+| TC_MD_4.13 | rete assente: "Errore di connessione: salvataggio fallito, piano invariato.", valori conservati | Pass | Pass | Pass | 08/12/2026; rete Offline dagli strumenti per sviluppatori | |
+| TC_MD_4.14 | finestra "Piano aggiornato correttamente" con il riepilogo del TP; "OK" riporta alla scheda | Pass | Pass | Pass | 08/12/2026 | |
 
 ### 5.4 TC_PZ_1 (C08_TP §7.2.3)
 
@@ -244,7 +244,7 @@ Autenticato con ogni ruolo, si apre direttamente l'indirizzo della home degli al
 | --- | --- | --- | --- | --- | --- |
 | TC_AD_8 | 9 | 9 | 0 | 0 | 0 |
 | TC_MD_1 | 8 | 8 | 0 | 0 | 0 |
-| TC_MD_4 | 9 | | | | |
+| TC_MD_4 | 9 | 9 | 0 | 0 | 0 |
 | TC_PZ_1 | 10 | | | | |
 | TC_TT_8 | 7 | | | | |
 | TC_PZ_4 | 6 | | | | |
