@@ -204,12 +204,12 @@ Colonne di esito: **Chrome** = Chrome desktop · **2° browser** = secondo brows
 
 | Frame | Da verificare | Chrome | 2° browser | Tablet | Note | Bug |
 | --- | --- | --- | --- | --- | --- | --- |
-| TC_PZ_4.1 | "Compila questionario alimentare" assente senza questionario | | | | | |
-| TC_PZ_4.2 | questionario completato in sola lettura, solo "Torna alla home", nessun "Conferma e Invia" | | | | | |
-| TC_PZ_4.3 | finestra "Conferma uscita" con testo e pulsanti del TP; riaprendo, bozza ripristinata | | | | | |
-| TC_PZ_4.4 | rete assente: avviso "Sei offline…", "Servizio non raggiungibile…" all'invio, poi "Bozza salvata alle hh:mm." | | | | | |
-| TC_PZ_4.5 | "Il questionario non è stato inviato: 2 risposte da correggere.", messaggi in rosso sotto le due domande, cursore sul primo campo da correggere | | | | | |
-| TC_PZ_4.7 | conferma "Questionario completato il gg/mm/aaaa…" in sola lettura; "Compila questionario alimentare" non compare più; N01 lo vede tra i "Completati" | | | | | |
+| TC_PZ_4.1 | "Compila questionario alimentare" assente senza questionario | Pass | Pass | Pass | 08/12/2026; 2° browser: Edge | |
+| TC_PZ_4.2 | questionario completato in sola lettura, solo "Torna alla home", nessun "Conferma e Invia" | Pass | Pass | Pass | 08/12/2026 | |
+| TC_PZ_4.3 | finestra "Conferma uscita" con testo e pulsanti del TP; riaprendo, bozza ripristinata | Pass | Pass | Pass | 08/12/2026 | |
+| TC_PZ_4.4 | rete assente: avviso "Sei offline…", "Servizio non raggiungibile…" all'invio, poi "Bozza salvata alle hh:mm." | Pass | Pass | Pass | 08/12/2026; rete Offline dagli strumenti per sviluppatori | |
+| TC_PZ_4.5 | "Il questionario non è stato inviato: 2 risposte da correggere.", messaggi in rosso sotto le due domande, cursore sul primo campo da correggere | Pass | Pass | Pass | 08/12/2026 | |
+| TC_PZ_4.7 | conferma "Questionario completato il gg/mm/aaaa…" in sola lettura; "Compila questionario alimentare" non compare più; N01 lo vede tra i "Completati" | Pass | Pass | Pass | 08/12/2026 | |
 
 ### 5.7 TC_NT_1 (C08_TP §7.4.1)
 
