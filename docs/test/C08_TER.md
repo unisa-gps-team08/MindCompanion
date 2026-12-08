@@ -150,14 +150,14 @@ Colonne di esito: **Chrome** = Chrome desktop · **2° browser** = secondo brows
 
 | Frame | Da verificare | Chrome | 2° browser | Tablet | Note | Bug |
 | --- | --- | --- | --- | --- | --- | --- |
-| TC_MD_1.2 | "Aggiungi piano stimolazione" assente nella scheda del paziente con piano | | | | | |
-| TC_MD_1.3 | avviso "Compila correttamente tutti i parametri obbligatori prima di confermare." e campo in rosso con il messaggio del TP | | | | | |
-| TC_MD_1.7 | come 1.3, con il campo e il messaggio del frame | | | | | |
-| TC_MD_1.8 | come 1.3, con il campo e il messaggio del frame | | | | | |
-| TC_MD_1.9 | come 1.3, con il campo e il messaggio del frame | | | | | |
-| TC_MD_1.10 | come 1.3, con il campo e il messaggio del frame | | | | | |
-| TC_MD_1.11 | rete assente al salvataggio: messaggio del TP, valori 3 e 10 conservati nel modulo | | | | | |
-| TC_MD_1.12 | messaggio di piano creato nello stato "Attivo" | | | | | |
+| TC_MD_1.2 | "Aggiungi piano stimolazione" assente nella scheda del paziente con piano | Pass | Pass | Pass | 08/12/2026; 2° browser: Edge | |
+| TC_MD_1.3 | avviso "Compila correttamente tutti i parametri obbligatori prima di confermare." e campo in rosso con il messaggio del TP | Pass | Pass | Pass | 08/12/2026 | |
+| TC_MD_1.7 | come 1.3, con il campo e il messaggio del frame | Pass | Pass | Pass | 08/12/2026 | |
+| TC_MD_1.8 | come 1.3, con il campo e il messaggio del frame | Pass | Pass | Pass | 08/12/2026 | |
+| TC_MD_1.9 | come 1.3, con il campo e il messaggio del frame | Pass | Pass | Pass | 08/12/2026 | |
+| TC_MD_1.10 | come 1.3, con il campo e il messaggio del frame | Pass | Pass | Pass | 08/12/2026 | |
+| TC_MD_1.11 | rete assente al salvataggio: messaggio del TP, valori 3 e 10 conservati nel modulo | Pass | Pass | Pass | 08/12/2026; rete Offline dagli strumenti per sviluppatori | |
+| TC_MD_1.12 | messaggio di piano creato nello stato "Attivo" | Pass | Pass | Pass | 08/12/2026 | |
 
 ### 5.3 TC_MD_4 (C08_TP §7.2.2)
 
@@ -243,7 +243,7 @@ Autenticato con ogni ruolo, si apre direttamente l'indirizzo della home degli al
 | TC | Frame | Pass | Fail | Non eseguiti | Bug aperti |
 | --- | --- | --- | --- | --- | --- |
 | TC_AD_8 | 9 | 9 | 0 | 0 | 0 |
-| TC_MD_1 | 8 | | | | |
+| TC_MD_1 | 8 | 8 | 0 | 0 | 0 |
 | TC_MD_4 | 9 | | | | |
 | TC_PZ_1 | 10 | | | | |
 | TC_TT_8 | 7 | | | | |
