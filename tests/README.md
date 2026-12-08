@@ -113,3 +113,5 @@ Ogni issue `[Test]` aggiunge qui le righe dei propri frame.
 | Flusso Associazioni → Nutrizionale (RF_AD_8, RF_NT_1, RF_PZ_3, RF_TT_1, RF_AD_11) | `tests/integration/flussi/associazioni-nutrizionale.test.mjs` | #139 |
 | Flusso Stimolazione cognitiva (RF_AD_8, RF_MD_1, RF_PZ_1, RF_PZ_6, RF_MD_4) | `tests/integration/flussi/stimolazione-cognitiva.test.mjs` | #139 |
 | Flusso Sospensione (RF_MD_1, RF_MD_5, RF_MD_6, RF_PZ_1) | `tests/integration/flussi/sospensione-piano.test.mjs` | #139 |
+| Flusso Questionario informativo (RF_MD_7, RF_MD_9, RF_TT_8, RF_MD_8) | `tests/integration/flussi/questionario-informativo.test.mjs` | #139 |
+| Flusso Questionario alimentare (RF_NT_3, RF_PZ_4, RF_NT_2) | `tests/integration/flussi/questionario-alimentare.test.mjs` | #139 |
