@@ -1953,7 +1953,7 @@ Questo documento mostra la specifica e la pianificazione dei Test Case individua
 <td colspan="4" style="text-align: center;"><strong>Oracolo</strong></td>
 </tr>
 <tr>
-<td colspan="4" style="text-align: center;">Salvataggio definitivo bloccato (UC_TT_1 6.e1-6.e2, UI_TT_1); campi obbligatori vuoti evidenziati in rosso ("Questa risposta è obbligatoria." / "Scegli una risposta.") con il messaggio "Controlla i campi evidenziati."; stato invariato ("DA_COMPLETARE").</td>
+<td colspan="4" style="text-align: center;">Salvataggio definitivo bloccato (UC_TT_1 6.e1-6.e2, UI_TT_1); campi obbligatori vuoti evidenziati in rosso ("Questa risposta è obbligatoria." / "Scegli una risposta.") con il messaggio "Il questionario non è stato inviato: 3 risposte da correggere."; se la richiesta arriva comunque al server, è rifiutata (HTTP 400) con messaggio "Controlla i campi evidenziati."; stato invariato ("DA_COMPLETARE").</td>
 </tr>
 </tbody>
 </table>
@@ -1988,7 +1988,7 @@ Questo documento mostra la specifica e la pianificazione dei Test Case individua
 <td colspan="4" style="text-align: center;"><strong>Oracolo</strong></td>
 </tr>
 <tr>
-<td colspan="4" style="text-align: center;">Salvataggio definitivo bloccato (UC_TT_1 passo 6 e 6.e1-6.e2); campo <em>Data della diagnosi</em> evidenziato in rosso con messaggio "Inserisci una data valida (GG/MM/AAAA)."; stato invariato ("DA_COMPLETARE").</td>
+<td colspan="4" style="text-align: center;">Salvataggio definitivo bloccato (UC_TT_1 passo 6 e 6.e1-6.e2); campo <em>Data della diagnosi</em> evidenziato in rosso con messaggio "Inserisci una data valida (GG/MM/AAAA)." e il messaggio "Il questionario non è stato inviato: 1 risposta da correggere."; stato invariato ("DA_COMPLETARE").</td>
 </tr>
 </tbody>
 </table>
@@ -2160,7 +2160,7 @@ Questo documento mostra la specifica e la pianificazione dei Test Case individua
 <td colspan="4" style="text-align: center;"><strong>Oracolo</strong></td>
 </tr>
 <tr>
-<td colspan="4" style="text-align: center;">Salvataggio definitivo interrotto: compare "Il questionario non è stato inviato: 2 risposte da correggere."; sotto la domanda a risposta libera compare in rosso "Questa risposta è obbligatoria." (campo con bordo rosso) e sotto quella a scelta multipla "Scegli una risposta."; il cursore si sposta sul primo campo da correggere; il questionario resta "Da completare" (6.e1–6.e2).</td>
+<td colspan="4" style="text-align: center;">Salvataggio definitivo interrotto: compare "Il questionario non è stato inviato: 2 risposte da correggere."; sotto la domanda a risposta libera compare in rosso "Questa risposta è obbligatoria." (campo con bordo rosso) e sotto quella a scelta multipla "Scegli una risposta."; il cursore si sposta sul primo campo da correggere; il questionario resta "Da completare" (5.e1–5.e2).</td>
 </tr>
 </tbody>
 </table>
@@ -2194,7 +2194,7 @@ Questo documento mostra la specifica e la pianificazione dei Test Case individua
 <td colspan="4" style="text-align: center;"><strong>Oracolo</strong></td>
 </tr>
 <tr>
-<td colspan="4" style="text-align: center;">L'invio è rifiutato (HTTP 400) con messaggio "Controlla i campi evidenziati." e, per la domanda a scelta multipla, "Scegli una delle opzioni indicate."; con una risposta di 2001 caratteri l'invio è rifiutato (HTTP 400) con "Scrivi al massimo 2000 caratteri."; il questionario resta "Da completare" (6.e1–6.e2).</td>
+<td colspan="4" style="text-align: center;">L'invio è rifiutato (HTTP 400) con messaggio "Controlla i campi evidenziati." e, per la domanda a scelta multipla, "Scegli una delle opzioni indicate."; con una risposta di 2001 caratteri l'invio è rifiutato (HTTP 400) con "Scrivi al massimo 2000 caratteri."; il questionario resta "Da completare" (5.e1–5.e2).</td>
 </tr>
 </tbody>
 </table>

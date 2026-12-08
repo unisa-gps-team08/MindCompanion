@@ -256,7 +256,7 @@ Verifica i controlli applicativi di integrità referenziale, corrispondenza ruol
 </ol></td>
 <td style="text-align: center;"><ol type="1">
 <li><p>"Associa" non abilitato (UC_AD_1 passo 6)</p></li>
-<li><p>Controllo del ruolo previsto al passo 10</p></li>
+<li><p>Controllo del ruolo previsto al passo 8</p></li>
 <li><p>Classe valida</p></li>
 </ol></td>
 </tr>
@@ -971,21 +971,21 @@ Verifica l'accesso al paziente associato e la compilazione del questionario info
 <td colspan="2" style="text-align: center;">CO1 [ERROR]</td>
 <td style="text-align: center;">risposte = ["", "", "Donepezil 10 mg, una volta al giorno", "", ""] (campi obbligatori mancanti); tutore associato, stato = "DA_COMPLETARE", connessione attiva.</td>
 <td style="text-align: center;"><strong>Errore</strong></td>
-<td style="text-align: center;">Salvataggio definitivo bloccato (UC_TT_1 6.e1–6.e2, UI_TT_1); campi obbligatori vuoti evidenziati in rosso ("Questa risposta è obbligatoria." / "Scegli una risposta.") con il messaggio "Controlla i campi evidenziati."; stato invariato ("DA_COMPLETARE").</td>
+<td style="text-align: center;">Salvataggio definitivo bloccato (UC_TT_1 6.e1–6.e2, UI_TT_1); campi obbligatori vuoti evidenziati in rosso ("Questa risposta è obbligatoria." / "Scegli una risposta.") con il messaggio "Il questionario non è stato inviato: 3 risposte da correggere."; se la richiesta arriva comunque al server, è rifiutata (HTTP 400) con messaggio "Controlla i campi evidenziati."; stato invariato ("DA_COMPLETARE").</td>
 </tr>
 <tr>
 <td style="text-align: center;">TC_TT_8.8</td>
 <td colspan="2" style="text-align: center;">CO2 [ERROR]</td>
 <td style="text-align: center;">risposte = ["32/13/2026", "Malattia di Alzheimer, fase lieve", "Donepezil 10 mg, una volta al giorno", "Nessuna", ""] (data malformata); tutore associato, stato = "DA_COMPLETARE", connessione attiva.</td>
 <td style="text-align: center;"><strong>Errore</strong></td>
-<td style="text-align: center;">Salvataggio definitivo bloccato (UC_TT_1 passo 6 e 6.e1–6.e2); campo Data della diagnosi evidenziato in rosso con messaggio "Inserisci una data valida (GG/MM/AAAA)."; stato invariato ("DA_COMPLETARE").</td>
+<td style="text-align: center;">Salvataggio definitivo bloccato (UC_TT_1 passo 6 e 6.e1–6.e2); campo Data della diagnosi evidenziato in rosso con messaggio "Inserisci una data valida (GG/MM/AAAA)." e il messaggio "Il questionario non è stato inviato: 1 risposta da correggere."; stato invariato ("DA_COMPLETARE").</td>
 </tr>
 </tbody>
 </table>
 
 ### 7.3.2. TC_PZ_4: Compilazione e invio del questionario alimentare da parte del paziente
 
-Verifica la compilazione del questionario alimentare inviato dal Nutrizionista al Paziente (UC_PZ_2, RF_PZ_4): la disponibilità del questionario (inviato e non ancora compilato), l'uscita volontaria con salvataggio della bozza (4.a1–4.a4, RNF_AFF_2), la conservazione delle risposte in caso di interruzione di rete (E1.1–E1.2, RNF_AFF_2), il controllo dei campi obbligatori e della validità delle risposte (6.e1–6.e3) e l'invio definitivo con salvataggio cifrato delle risposte (RNF_FUN_4). Unità funzionale da testare: invia() e salvaBozza() di Questionario (Class Diagram).
+Verifica la compilazione del questionario alimentare inviato dal Nutrizionista al Paziente (UC_PZ_2, RF_PZ_4): la disponibilità del questionario (inviato e non ancora compilato), l'uscita volontaria con salvataggio della bozza (4.a1–4.a4, RNF_AFF_2), la conservazione delle risposte in caso di interruzione di rete (E1.1–E1.2, RNF_AFF_2), il controllo dei campi obbligatori e della validità delle risposte (5.e1–5.e3) e l'invio definitivo con salvataggio cifrato delle risposte (RNF_FUN_4). Unità funzionale da testare: invia() e salvaBozza() di Questionario (Class Diagram).
 
 <table>
 <thead>
